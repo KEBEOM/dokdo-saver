@@ -197,7 +197,7 @@ function play(index,target){
  };
  let hit=(n,t=1)=>{
   if((victim.id===4||victim.id===13)&&victim.armor>0)thorn=2;
-  for(let i=0;i<t;i++)frames.push({hits:[one(victim,Math.max(0,n+b.power-(b.ink?2:0)))]})
+  for(let i=0;i<t;i++)frames.push({hits:[one(victim,directAmount(n,b))]})
  };
  switch(id){
  case 0:case 15:hit(first);break;
@@ -226,7 +226,7 @@ function play(index,target){
  case 26:{
   const targets=living(b);
   if(targets.some(f=>[4,13].includes(f.id)&&f.armor))thorn=2;
-  frames.push({hits:targets.map(f=>one(f,Math.max(0,first+b.power-(b.ink?2:0))))});break
+  frames.push({hits:targets.map(f=>one(f,directAmount(first,b)))});break
  }
  case 27:b.lamp=(b.lamp||0)+first;break;
  }
@@ -249,7 +249,7 @@ function endTurn(){
  if(b.hp===0){victory();return {poison,skipped:true}}
  const event={...a,poison,loss:0,retaliate:false};
  b.armor=a.a;b.ink=0;
- if(a.r){b.hp=Math.min(b.max,b.hp+a.r);if(b.id===7)b.fury=(b.fury||0)+2}
+ if(a.r){event.restored=Math.min(b.max-b.hp,a.r);b.hp+=event.restored;if(b.id===7)b.fury=(b.fury||0)+2}
  if(b.pollen){b.pollen--;event.tick=loseHealth(2);if(!g.hp)return {...event,skipped:true}}
  event.hits=a.d?strikesAgainstHero(a.per,a.count):[];
  event.loss=event.hits.reduce((n,h)=>n+h.loss,0);event.revived=event.hits.some(h=>h.revive);
@@ -294,7 +294,7 @@ function canVisit(i){
 }
 function visit(i){
  if(!canVisit(i))return;
- picked=null;mapScroll=null;
+ picked=null;delete g.destination;mapScroll=null;
  let type=g.route[++g.stage][i];g.path.push(i);
  if(['fight','elite','boss'].includes(type))startTrial(type);
  else if(type==='cache'){g.phase='cache';g.find=relicPick()}
@@ -336,7 +336,7 @@ function render(){
  $('tide').innerHTML=tideMeter(b);
  $('controls').innerHTML='<button class="energy" data-do="energy" aria-label="기력 '+b.energy+'">'+icon('bolt')+'<strong>'+b.energy+'</strong><span>/ 3</span></button><div class="finish"><small>'+b.turn+'턴</small>'+btn('턴 종료','end','gold',locked)+'</div>';
  let deal=g.stage+'-'+b.turn; $('hand').classList.toggle('deal',$('hand').dataset.turn!==deal); $('hand').dataset.turn=deal;
- $('hand').innerHTML=b.hand.map((c,i)=>card(c,'play:'+i,locked||cards[c%CARD_COUNT][2]>b.energy,i,b.hand.length)).join('');
+ $('hand').innerHTML=b.hand.map((c,i)=>card(c,'play:'+i,locked||cards[c%CARD_COUNT][2]>b.energy||c%CARD_COUNT===20&&g.hp<=5,i,b.hand.length)).join('');
  $('piles').innerHTML=pileButtons();
  save();overlay();showPulses();if(lesson&&g.phase==='battle'&&!sub)coach()
 }
@@ -372,7 +372,7 @@ function overlay(){
  if(sub==='saveSlots'||sub==='loadSlots')return slotPanel(sub==='saveSlots');
  if(sub==='overwrite'||sub==='restoreSlot')return slotConfirm();
  if(sub==='route')return mapView(true);
- if(sub==='settings')return modal('항해 설정','<div class="list">'+Seasound.controls()+btn('저장하기','saveSlots')+btn('불러오기','loadSlots')+btn('전투 방법','help')+btn('유물 보기 · '+g.relic.length,'relic')+btn('메인 화면','home')+'</div><p>이 브라우저에 진행 상황이 자동 저장돼요.</p>'+row(btn('계속하기','close','gold')),false,true);
+ if(sub==='settings')return modal('항해 설정','<div class="list">'+Seasound.controls()+btn('저장하기','saveSlots')+btn('불러오기','loadSlots')+btn('전투 방법','help')+btn('유물 보기 · '+g.relic.length,'relic')+btn('메인 화면','home')+'</div><p>'+(autoProblem?autoHint():'이 브라우저에 진행 상황이 자동 저장돼요.')+'</p>'+row(btn('계속하기','close','gold')),false,true);
  
  if(sub==='relic')return modal('보유 유물 · '+g.relic.length,'<div class="list">'+(g.relic.map(relicInfo).join('')||'<p>출항 선물과 상점, 보물, 정예 전투에서 얻어요.</p>')+'</div>'+row(btn('유물 도감','collection'),btn('닫기','close')),false,true);
  if(sub==='guide')return modal('항로 안내',statLine()+'<div class="help"><div>아래에서 위로 이동해요. 진하게 표시된 지점을 눌러 목적지를 살펴본 뒤 이동하세요.</div><div><b>전투</b>　정령의 어둠을 0으로 줄이면 금화를 얻고 카드를 고른 뒤 능력 하나를 올려요.</div><div><b>지속 정화</b>　잔불과 침식은 방어를 무시해요. 정령이 움직이기 직전에 어둠이 줄어요.</div><div><b>전투 전 퀴즈</b>　일반·정예는 정답 시 30% 확률로 축복, 오답 시 쇠약이에요. 보스는 3문제 중 2개를 맞히면 쇠약을 피하고 모두 맞히면 축복을 받아요.</div><div><b>정예</b>　정예 정령을 구하면 유물도 얻어요.</div><div><b>기록</b>　독도 문제를 풀면 추가 보상을 받아요.</div><div><b>상점</b>　카드와 유물을 사고 덱을 정리해요.</div><div><b>쉼터</b>　체력을 회복하거나 카드를 강화해요.</div><div><b>보물</b>　유물이나 금화를 얻어요.</div><div><b>수호령</b>　9층에서 강치를 구하고, 이후 9층마다 잔영과 싸워요. 오를수록 정령의 어둠과 공격력이 높아져요. 새 항해를 시작하면 성장이 초기화돼요.</div></div>'+row(btn('닫기','close')),false,true);
@@ -527,13 +527,13 @@ function act(action){
   locked=true;sound('draw');
   sailTo(i,()=>{locked=false;visit(i);sub='';render()});return
  }
- if(k==='home'){sub='';atHome=true;inMap=false;save();return homeView()}
- if(k==='resume'||k==='restore'){if(k==='restore'){[g,suspended]=[suspended,g];picked=null;mapScroll=null}sub='';atHome=false;started=true;sound('draw');if(!g.gift&&!g.relic.length&&g.phase==='battle')sub='gift';return render()}
+ if(k==='home'){sub='';atHome=true;inMap=false;if(!autoProblem)save();return homeView()}
+ if(k==='resume'||k==='restore'){if(k==='restore'&&!suspended)return;if(k==='restore'){[g,suspended]=[suspended,g];picked=null;mapScroll=null}picked=g.destination??null;sub='';atHome=false;started=true;sound('draw');if(!g.gift&&!g.relic.length&&g.phase==='battle')sub='gift';return render()}
  if(k==='new'){if(ongoing()){sub='newrun';return overlay()}return act('fresh')}
  if(k==='pick'){
   let [j,pos]=v.split(',').map(Number);
   if(j!==g.stage+1||!canVisit(pos)||inMap){return msg(placeAt(j)+' · '+previewNode(j,pos)[0])}
-  picked=pos;sound('tap');return paintMap(false)
+  picked=pos;g.destination=pos;save();sound('tap');return paintMap(false)
  }
  if(k==='returnMap'){sub='';inMap=false;return overlay()}
  if(k==='close'&&['restoreSlot','overwrite'].includes(sub)){sub=sub==='restoreSlot'?'loadSlots':'saveSlots';return overlay()}
@@ -628,7 +628,7 @@ document.addEventListener('keydown',ev=>{
  else if($('veil').hidden&&ev.key.toLowerCase()==='e')act('end')
 });
 $('sky').innerHTML='<div class="relics"></div>'+Array.from({length:30},()=>'<i style="left:'+rand(100)+'%;top:'+(44+rand(36))+'%;animation-delay:-'+rand(60)/10+'s"></i>').join('');
-try{let state=JSON.parse(localStorage.getItem(key));if(validVoyage(state?.g)){g=state.g;started=true;suspended=validVoyage(state.backup)?state.backup:null}muted=!!state?.muted}catch{}
+try{lastAutoRaw=localStorage.getItem(key);let state=JSON.parse(lastAutoRaw);if(validVoyage(state?.g)){g=state.g;started=true;suspended=validVoyage(state.backup)?state.backup:null}muted=!!state?.muted}catch{}
 for(const run of [g,suspended]){
  if(!run)continue;upgradeSave(run);if(run.studyVersion===15)continue;
  run.studyVersion=15;run.recentTrials=[];

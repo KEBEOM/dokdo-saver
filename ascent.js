@@ -58,7 +58,7 @@ function crossings(a,b){
 function chartRun(){
  const pick=a=>a[rand(a.length)];
  const row=(a,b,other)=>mix([a,b,...(rand(3)?[pick(other)]:[])]);
- g.stage=-1;g.path=[];g.nav=3;g.questions=mix(questions.map((_,i)=>i));
+ g.stage=-1;delete g.destination;g.path=[];g.nav=3;g.questions=mix(questions.map((_,i)=>i));
  g.route=[
   mix(['fight','fight',pick(['fight','quiz','shop'])]),
   row('fight','quiz',['shop','fight']),

@@ -30,8 +30,8 @@ function ailmentView(){
 function intentView(a){
  let b=g.b,freeze=b.weak&&a.d;
  if(dotDue(b)>=b.hp)return '<button class="intent intentV" data-do="intent">지속 정화 예정</button>';
- let data=[a.trait,freeze?'약화 '+b.weak+'턴':'',b.fury?'힘 +'+b.fury:'',b.id===4&&b.armor?'가시 2':''].filter(Boolean);
- return '<button class="intent intentV" data-do="intent"><span>'+icon(a.d?'sword':a.r?'heart':'shield')+a.name+' <strong>'+(a.count>1?a.per+'×'+a.count:a.d||a.a||a.r)+'</strong></span>'+(data.length?'<small>'+data.join(' · ')+'</small>':'')+'</button>'
+ let data=[a.trait,a.rage&&a.effect?'격노 +3':'',freeze?'약화 '+b.weak+'턴':'',b.fury?'힘 +'+b.fury:'',b.id===4&&b.armor?'가시 2':''].filter(Boolean);
+ return '<button class="intent intentV" data-do="intent"><span>'+icon(a.d?'sword':a.r?'heart':'shield')+a.name+' <strong>'+(a.count>1?a.per+'×'+a.count:a.d||a.a||Math.min(a.r,b.max-b.hp+dotDue(b)))+'</strong></span>'+(data.length?'<small>'+data.join(' · ')+'</small>':'')+'</button>'
 }
 function explainMove(){
  const a=intent(),b=g.b,resolve=forecast(a);
@@ -98,7 +98,7 @@ function enemyTurn(e){
   if(e.retaliate)setTimeout(()=>{impact('foe','정화 5','#8bfff1');burst(76,49,'#9dfcfa');motion('foe','hurt')},520+(e.hits.length-1)*beatMs)
  }else{
   const col=e.r?'#86ffc6':'#80e0ff';
-  sound(e.r?'heal':'guard');impact('foe',e.r?'어둠 +'+e.r:'방어 +'+e.a,col);
+  sound(e.r?'heal':'guard');impact('foe',e.r?'어둠 +'+(e.restored??e.r):'방어 +'+e.a,col);
   fxNode('<svg viewBox="0 0 100 100">'+motifs[id]+'</svg>','boon',76,52,620,[{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:.92},{transform:'scale(1.4)',opacity:0}]);
   burst(76,55,col,13)
  }

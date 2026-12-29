@@ -70,9 +70,22 @@ function valuesFor(c,mod){
  const id=c%CARD_COUNT,desc=cards[id][c>=CARD_COUNT?4:3];
  return Array.from(desc.matchAll(/(정화|방어|잔불|침식|기력|회복|정화력|약화|뽑기) *[+]?([0-9]+)/g),m=>Number(m[2])+(mod>0?1:mod<0&&(m[1]==='방어'||m[1]==='정화'&&id!==10)?-1:0))
 }
+// Same per-hit value as the resolver, before the target's guard and remaining darkness.
+function directAmount(base,b=g.b){return Math.max(0,base+b.power-(b.ink?2:0))}
 function battleText(c){
- const mod=g.b.boon||0,desc=cards[c%CARD_COUNT][c>=CARD_COUNT?4:3];
- if(!mod)return desc;
- const values=valuesFor(c,mod);
- return desc.replace(/(정화|방어|잔불|침식|기력|회복|정화력|약화|뽑기) *[+]?[0-9]+/g,m=>m.replace(/[0-9]+/,values.shift()))
+ const b=g.b,id=c%CARD_COUNT,values=valuesFor(c,b.boon),first=values[0];
+ const desc=cards[id][c>=CARD_COUNT?4:3];
+ const boosted=desc.replace(/(정화|방어|잔불|침식|기력|회복|정화력|약화|뽑기) *[+]?[0-9]+/g,m=>m.replace(/[0-9]+/,values.shift()));
+ if(id===20&&g.hp<=5)return '체력 부족\n6 이상 필요';
+ if(id===8)return '방어 '+first+'\n정화 '+directAmount(first+b.block);
+ if(id===21)return '방어 전부 사용\n정화 '+directAmount(first+2*b.block);
+ if(id===18){
+  const foes=living(b),embers=foes[0]?.poison||0;
+  if(foes.every(f=>f.poison===embers))return '정화 '+directAmount(first+3*embers)+'\n잔불 소모';
+  return '정화 '+directAmount(first)+'\n+잔불 ×3'
+ }
+ if(id===5&&b.tideReady)return '정화 '+directAmount(first)+' × 2\n만조 발동';
+ if(id===23)return '정화 '+directAmount(first)+(g.hp*2<=g.max?' × 3\n역전 발동':'\n절반↓ 3회');
+ if([0,2,3,5,7,11,13,15,20,26].includes(id))return boosted.replace(/정화 [0-9]+/,'정화 '+directAmount(first));
+ return boosted
 }

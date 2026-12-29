@@ -18,10 +18,10 @@ function homeView(){
  </div>
  <div class="menu">
  <button class="sail" data-do="${again?'resume':'new'}"><span>${again?'이어하기':'새 항해'}</span></button>
- ${again?'<div class="saved">'+(g.stage<0&&!g.lap?'출항 준비':placeAt(Math.max(0,g.stage))+'　·　'+floorAt(Math.max(0,g.stage))+'층')+'</div>':''}
+ ${again?'<div class="saved">'+(g.phase==='map'?floorAt(g.stage+1)+'층 출발 전 · '+placeAt(g.stage+1):placeAt(g.stage)+' · '+floorAt(g.stage)+'층')+'</div>':''}
  <button class="loadVoyage" data-do="loadSlots">불러오기</button>
  <div class="options">${again?'<button data-do="new">'+compassArt()+'새 항해</button><i></i>':''}<button data-do="book">${icon('book')}정령 도감</button><i></i><button data-do="practice">${icon('sword')}튜토리얼</button></div>
- ${suspended?'<button class="backup" data-do="restore">이전 기록 · '+(placeAt(suspended.stage,suspended)||'출항 준비')+'</button>':''}
+ ${suspended&&suspended.phase!=='lost'?'<button class="backup" data-do="restore">이전 기록 · '+(floorAt(suspended.stage+(suspended.phase==='map'?1:0),suspended)+'층 · '+placeAt(suspended.stage+(suspended.phase==='map'?1:0),suspended))+'</button>':''}
  </div></section>`;
 }
 function compassArt(){
@@ -53,7 +53,7 @@ function mapView(read){
  <header class="mapbar">
  ${'<div class="chartname">'+compassArt()+'<span>'+(g.lap?'잔영 추적':'독도 항로')+'</span></div>'}
  <nav class="nav"><span class="health">${icon('heart')} ${g.hp}<small> / ${g.max}</small></span><span class="stat">${icon('coin')}${g.coins}</span>
- ${!lesson&&!read?'<button class="mapSave" data-do="saveSlots" aria-label="저장하기">저장하기</button>':''}
+ ${!lesson&&!read?'<button class="mapSave" data-do="saveSlots" aria-label="저장하기">'+(autoProblem?'저장 확인':'저장하기')+'</button>':''}
  <button data-do="relic" class="mapGem" aria-label="보유 유물"><img alt="" src="media/r${g.relic[0]??0}.webp"><small>${g.relic.length}</small></button><button data-do="deck" aria-label="덱 보기">${icon('deck')} 덱 ${g.deck.length}</button><button data-do="guide" aria-label="항로 안내">${icon('book')}<span>안내</span></button>
  <button data-do="${read?'returnMap':'home'}" aria-label="${read?'항로 닫기':'메인 화면'}">${read?'×':'<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></svg>'}</button></nav></header>
  <div class="chartscroll"><div class="paper"><div id="chart"></div></div></div>

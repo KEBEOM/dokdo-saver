@@ -56,7 +56,7 @@ const cardDetails=[
 function cardPage(live){
  const choices=sub==='gift'?[]:g.phase==='reward'&&!atHome?g.offers:g.phase==='shop'&&!atHome?g.shop.filter(c=>c!=null):live?g.b.hand:[];
  const ids=[...new Set([...choices,...Array.from({length:CARD_COUNT},(_,i)=>i).filter(id=>!choices.some(c=>c%CARD_COUNT===id))])];
- return '<p>손에 든 카드를 길게 누르면 설명이 커져요. 아래 목록은 퀴즈 효과를 제외한 수치예요. 아래에서 카드 이름을 누르면 강화 수치도 볼 수 있어요. <b>소멸</b>한 카드는 이번 전투에서만 빠져요.</p>'+
+ return '<p>손패의 정화 수치는 정화력과 먹물까지 반영해요. 적의 방어와 만조 추가 정화는 따로 계산해요. 길게 누르면 자세히 볼 수 있어요. 아래는 기본 수치예요. 아래에서 카드 이름을 누르면 강화 수치도 볼 수 있어요. <b>소멸</b>한 카드는 이번 전투에서만 빠져요.</p>'+
  ids.map((c,i)=>{const id=c%CARD_COUNT,[name,,cost,base,plus]=cards[id];return '<details '+(i===0?'open':'')+'><summary><img src="c'+id+'.webp" alt="">'+name+(c>=CARD_COUNT?'+':'')+'<span>기력 '+cost+'</span></summary><div>'+cardDetails[id]+'<small>기본　'+base.replace('\n',' · ')+'<br>강화　'+plus.replace('\n',' · ')+'</small></div></details>'}).join('')+
  rule('덱과 손패','내 카드 전체가 덱, 지금 손에 든 카드가 손패예요. 턴이 끝나면 남은 손패를 버려요. 뽑을 카드가 없으면 버린 카드를 섞어 다시 뽑아요.')+
  rule('강화와 제거','쉼터에서 강화한 카드에는 +가 붙어요. 상점에서 제거한 카드는 이번 항해 동안 덱에서 빠져요.')
@@ -105,4 +105,5 @@ function readHandCard(el){
 function cardText(c,inHand=false){
  const id=c%CARD_COUNT,desc=inHand?battleText(c):cards[id][c>=CARD_COUNT?4:3];
  return desc.replace(' · ','\n').replace('\n이번 전투 소멸','')
+  .replace('방어 전부 사용','방어 소모').replace('다음 기력 −1','다음 턴 −1').replace('체력 절반↓ ×3','절반↓ 3회')
 }
