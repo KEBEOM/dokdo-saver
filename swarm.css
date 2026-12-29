@@ -1,0 +1,86 @@
+.packSize{position:absolute;right:-11px;top:-6px;background:#743621;color:#fff6cf;border:1px solid #fbe1a6;padding:1px 4px;border-radius:12px;font:900 13px/1.25 system-ui;box-shadow:0 1px 2px #331e16}
+#mobLine,#aimPath{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+#aimPath{z-index:9;filter:drop-shadow(0 2px 2px #0a0f1c)}
+#squadNote{display:none}
+#game:is([data-size="2"],[data-size="3"]) #squadNote{display:flex;align-items:center;gap:9px;position:absolute;top:5%;left:50%;transform:translateX(-50%);color:#fff0ce;background:#121e34d4;border:1px solid #c49d65;box-shadow:0 3px 12px #0005;z-index:3;border-radius:24px;padding:6px 17px;font-size:clamp(14px,1.18vw,20px);white-space:nowrap}
+#game #squadNote.active{background:#722921ee;border-color:#ffe39d}
+#squadNote b{font-size:.87em;border-left:1px solid #ffdda699;padding-left:9px}
+#game:is([data-size="2"],[data-size="3"]) #hero{left:18%;width:min(21vw,31dvh);height:40%}
+#game:is([data-size="2"],[data-size="3"]) #sky .relics{max-width:34%;flex-wrap:wrap}
+.minor{--dir:-1;position:absolute;pointer-events:auto;bottom:17%;transform:translateX(-50%);width:min(17.7vw,29dvh);height:min(16vw,26dvh);overflow:visible;text-shadow:0 1px 2px #010616,0 0 5px #000;cursor:help}
+.minor.pos0{left:55%}.minor.pos1{left:81%}
+[data-size="3"] .minor.pos0{left:45%}
+[data-size="3"] .minor.pos1{left:66%}
+[data-size="3"] .minor.pos2{left:87%}
+.minor:before{content:'';position:absolute;width:83%;left:9%;height:10%;bottom:-3%;background:#02091694;border-radius:50%;filter:blur(3px)}
+.minor .unit{display:block;pointer-events:none}
+.minor .unit img{filter:drop-shadow(0 3px 2px #08091980)}
+.minor:is(.species10,.species15,.species16,.species13,.species14) .unit img{animation:float 2.7s ease-in-out infinite;object-position:center;position:relative;bottom:5%}
+.minor.pos1 .unit img{animation-delay:-.8s}.minor.pos2 .unit img{animation-delay:-1.7s}
+.miniStatus,.tell{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px}
+.tell{bottom:111%;color:#ffcc99;font-size:clamp(14px,1.18vw,21px);font-weight:900;text-shadow:0 0 6px #000,0 2px 2px #000,1px 1px 0 #1f131c}
+.tell strong{font-size:1.3em;color:#fff5df}.tell.buff{color:#acffeb}.tell svg{font-size:1.18em;filter:drop-shadow(0 2px 2px #081325)}
+.miniStatus{width:84%;top:105%;flex-direction:column;gap:3px;font-size:clamp(14px,1.1vw,20px);font-weight:900;color:#fff6d7;line-height:1.25}
+.lifeBar{position:relative;display:grid;place-items:center;width:100%;height:clamp(13px,1.94dvh,20px);border-radius:22px;border:1px solid #ffe2b4;background:#241327;box-shadow:0 0 0 2px #100e1b,0 2px 4px #0009}
+.lifeBar i{position:absolute;inset:0 auto 0 0;border-radius:22px;background:linear-gradient(#ff9384,#db443e 36%,#9f202f)}
+.lifeBar b{z-index:1;line-height:1;color:white;font-size:.96em}
+.miniStatus small{color:#9fffe6;background:#08192cdd;padding:2px 7px;border-radius:9px;line-height:1.1}.miniStatus small:empty{display:none}
+#game.targeting .minor{cursor:crosshair}
+#game.targeting .minor:after{content:'';position:absolute;inset:-3% -2%;border-radius:45%;border:2px dashed #ffda83c9;box-shadow:0 0 11px #ffcf704f,inset 0 0 16px #ffd36838;pointer-events:none;animation:targetGlow 1s alternate infinite}
+@keyframes targetGlow{to{border-color:#fff6d4;box-shadow:0 0 20px #ffce6b9c,inset 0 0 25px #ffcb714a}}
+#game.targeting .minor:is(:hover,.focused,:focus-visible) .unit{filter:drop-shadow(2px 0 #fff2a4) drop-shadow(-2px 0 #ffddb0) drop-shadow(0 0 12px #ff613f)}
+#game.targeting .minor:is(:hover,.focused,:focus-visible):after{border:3px solid #ff7b54}
+#game #hand .card.chosen{z-index:8;transform:translateY(-21%) scale(1.12);box-shadow:0 0 0 3px #fff4a0,0 0 17px #ff8e4b}
+#game.tracking #hand .card.chosen{transform:translateY(-12%) scale(1.03)}
+#game #hand .card.chosen .face>*{padding-right:0}
+#game .minorHit{font-size:clamp(18px,2vw,37px)}
+.vanish{animation:dissolve .4s ease-in both}
+@keyframes dissolve{0%{filter:brightness(2)}100%{opacity:0;transform:scale(.35) translateY(-50%);filter:brightness(3) blur(6px)}}
+.packrow{display:flex;text-align:left;align-items:center;gap:14px;padding:10px;background:#0a1930a6;border-radius:8px;margin:8px 0;color:#ffdf9a}
+.packrow img{width:clamp(55px,9dvh,95px)}.packrow small{display:block;color:white;margin-top:4px;font-size:14px}
+@media(max-height:550px) and (orientation:landscape){
+ #game:is([data-size="2"],[data-size="3"]) #squadNote{font-size:12px;padding:3px 11px;top:3%}
+ #game:is([data-size="2"],[data-size="3"]) #hero,.minor{bottom:20%}
+ .tell{font-size:12px;gap:3px}.miniStatus{font-size:12px;gap:2px;width:95%}.lifeBar{height:11px}
+ .miniStatus small{font-size:11px;position:absolute;top:0;transform:translateY(-115%)}
+ .minor{height:min(15vw,25dvh)}
+ .packrow{padding:5px}
+}
+@media(orientation:portrait),(max-width:590px){
+ #game:is([data-size="2"],[data-size="3"]) #squadNote{top:13%;font-size:13px;padding:4px 12px}
+ #game:is([data-size="2"],[data-size="3"]) #hero{left:17%;width:32vw;height:min(34vw,31%);bottom:20%}
+ #game:is([data-size="2"],[data-size="3"]) #hero .status{width:27vw}
+ .minor{width:26vw;height:min(26vw,20%);bottom:20%}
+ .minor.pos0{left:51%}.minor.pos1{left:83.5%}
+ [data-size="3"] .minor.pos0{left:50%}
+ [data-size="3"] .minor.pos1{left:67%;bottom:60%;height:min(21vw,14%);width:24vw}
+ [data-size="3"] .minor.pos2{left:84%}
+ .miniStatus{font-size:13px;gap:3px;width:93%}
+ .lifeBar{height:14px}
+ .tell{font-size:12px;gap:3px;bottom:108%}.tell strong{font-size:1.2em}
+ .tell span{display:none}
+ #game .minor .miniStatus small{font-size:11px;line-height:1;padding:1px 4px}
+ [data-size="3"] .pos1 .miniStatus small{position:absolute;bottom:calc(100% + 5px)}
+ #game .minorHit{font-size:18px}
+ #game:is([data-size="2"],[data-size="3"]) #sky .relics{max-width:28%}
+ #game.targeting #hand .card.chosen{transform:translate(calc(-9% * var(--offset)),-17%) scale(1.13)}
+ #game.targeting.tracking #hand .card.chosen{transform:translateY(-5%)}
+}
+@media(orientation:portrait) and (max-height:740px){
+ #game:is([data-size="2"],[data-size="3"]) #squadNote{top:14%;font-size:12px;padding:3px 10px}
+ [data-size="3"] .minor.pos1{bottom:59%;height:12%}
+ #game:is([data-size="2"],[data-size="3"]) #hero,.minor{bottom:22%}
+}
+/* Keep the tide meter between the hero and the nearest enemy. */
+@media(orientation:landscape) and (min-width:591px){
+ #game:is([data-size="2"],[data-size="3"]) #tide{left:32%}
+ #game:is([data-size="2"],[data-size="3"]) .meter{padding:.32em .55em;gap:.32em}
+ #game:is([data-size="2"],[data-size="3"]) .miniStatus small{position:absolute;bottom:calc(100% + 6px)}
+}
+@media(orientation:landscape) and (max-width:800px){
+ #game:is([data-size="2"],[data-size="3"]) .meter svg{display:none}
+}
+@media(orientation:portrait) and (max-height:750px){
+ #game[data-size="3"] #squadNote{top:15.7%}
+ #game[data-size="3"] .pos1 .tell{bottom:35%;left:-37%}
+}

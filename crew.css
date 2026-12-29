@@ -1,0 +1,71 @@
+#roster{margin:auto;width:min(1110px,96vw);max-width:none;max-height:96dvh;overflow-y:auto;padding:clamp(16px,3.7dvh,40px) clamp(15px,2.3vw,34px);text-align:center;border:1px solid #e0c994;border-radius:14px;color:#fffaed;background:linear-gradient(#132937f2,#0b202cf9),url(arena.webp) center/cover;box-shadow:inset 0 0 0 5px #112330,inset 0 0 0 6px #b89d6966,0 18px 50px #0008;word-break:keep-all;overscroll-behavior:contain}
+#roster::backdrop{background:#020d18c7;backdrop-filter:blur(6px)}
+#roster h2{font-size:clamp(23px,2.25vw,36px);margin:7px 0 clamp(16px,3.6dvh,34px);line-height:1.35;letter-spacing:-.045em}
+#roster h2 span{color:#ffdc96}
+.crewLabel{display:flex;align-items:center;justify-content:center;gap:14px;font-size:15px;letter-spacing:.12em;font-weight:800;color:#ffdaa2}
+.crewLabel:before,.crewLabel:after{content:'';width:64px;height:1px;background:linear-gradient(90deg,transparent,#dfb071)}
+.crewLabel:after{transform:rotate(180deg)}
+.crewGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(9px,1.1vw,16px)}
+.award .crewGrid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.crewCard{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:5px 5px 10px 10px;border:2px solid #bba780;box-shadow:inset 0 0 0 2px #f7ebd8,0 4px 6px #0004;overflow:hidden;padding:0 0 12px;color:#1a2732;background:linear-gradient(#fff6df96,#ffefd4ce),url(paper.webp) center/cover}
+.crewArt{position:relative;display:block;width:100%;height:min(15.2vw,30dvh,203px);margin-bottom:3px;background:linear-gradient(transparent 76%,#594f401e);isolation:isolate}
+.award .crewArt{height:min(19vw,35dvh,239px)}
+.crewArt:before{content:'';position:absolute;width:65%;max-width:23dvh;aspect-ratio:1;top:44%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:var(--tint);opacity:.38;mix-blend-mode:multiply}
+.crewArt img{position:absolute;width:96%;height:95%;left:2%;bottom:1%;object-fit:contain;object-position:50% 92%;filter:drop-shadow(0 3px 2px #392f2138)}
+.crewCard strong{font-size:clamp(19px,1.5vw,24px);font-weight:900;line-height:1.25}
+.crewJob{font-weight:700;font-size:14px;line-height:1.4;color:#514538}
+.crewCard[aria-pressed=true]{box-shadow:0 0 0 3px #ffdc85,0 0 16px #ffdc854b;border-color:#804821}
+.crewCard[aria-pressed=true]:after{content:'✓';position:absolute;top:5px;right:5px;color:#fffbe5;background:#8e3727;border:1px solid #fff3bf;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;font-size:16px;font-weight:900}
+#roster button:focus-visible{outline:2px solid #fff;outline-offset:4px}
+#roster p,#crewSkill{margin:clamp(16px,3dvh,28px) 0;font-size:clamp(16px,1.34vw,21px);line-height:1.5}
+#crewSkill{display:flex;align-items:center;justify-content:center;gap:.9em}
+#crewSkill strong{color:#ffdb8e}
+#crewSkill span{padding-left:.9em;border-left:1px solid #d7c29388}
+.choiceButtons{display:flex;gap:12px;justify-content:center}
+#roster .btn{min-width:125px}
+#atlas .crewSwitch{display:flex;align-items:center;gap:6px;color:#ffecc5;font-size:16px;font-weight:850;white-space:nowrap}
+.crewSwitch img{width:38px;height:38px;object-fit:contain}
+.crewSwitch b{border:1px solid #ded2b0;color:#ffe5ae;font-size:.9em;border-radius:6px;padding:3px 6px;background:#0e1d2caa}
+.crewCaption{color:#f2dbab;font-size:16px;font-weight:750;margin:0 auto 12px}
+#game #hero[data-keeper="5"] .unit img{animation:float 3.5s ease-in-out infinite}
+@media(hover:hover){.crewCard[aria-pressed=false]:hover{transform:translateY(-3px);filter:brightness(1.05)}}
+@media(orientation:portrait),(max-width:740px) and (min-height:530px){
+ #roster{max-width:720px;padding:22px 15px}
+ .crewGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 9px}
+ .award .crewGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .award .crewCard{grid-column:span 2}
+ .award .crewCard:nth-child(4){grid-column:2/span 2}
+ .crewArt,.award .crewArt{height:min(28vw,20dvh)}
+ .crewCard{padding-bottom:7px}
+ .crewCard strong{font-size:18px}
+ .crewJob{font-size:13px}
+ #roster h2 span{display:block}
+ .crewCard[aria-pressed=true]:after{width:20px;height:20px;font-size:14px;right:2px;top:2px}
+}
+@media(max-width:600px),(max-height:500px){
+ #atlas .crewSwitch{gap:4px;font-size:14px}
+ .crewSwitch img{width:29px;height:29px}
+ .crewSwitch b{padding:3px 4px}
+}
+@media(max-width:365px){.crewSwitch img{display:none}#roster .btn{min-width:0;padding:10px 15px}}
+@media(orientation:landscape) and (max-height:530px){
+ #roster{padding:12px 16px;width:min(96vw,930px)}
+ #roster h2{font-size:20px;margin:0 0 10px}
+ .crewLabel{display:none}
+ .crewArt,.award .crewArt{height:min(14vw,32dvh);margin:0}
+ .crewCard{gap:0;padding-bottom:4px}
+ .crewCard strong{font-size:16px}
+ .crewJob{font-size:12px}
+ #roster p,#crewSkill{margin:9px 0;font-size:15px}
+ #roster .btn{font-size:15px;padding:8px 15px}
+ #roster p br{display:none}
+}
+@media(prefers-reduced-motion: no-preference){
+ #roster[open] .crewCard{animation:revealCrew .35s ease-out}
+ #roster.award[open] .crewCard:nth-child(2){animation-delay:.07s}
+ #roster.award[open] .crewCard:nth-child(3){animation-delay:.14s}
+ #roster.award[open] .crewCard:nth-child(4){animation-delay:.21s}
+ #roster.award[open] .crewCard:nth-child(5){animation-delay:.28s}
+ #roster.award[open] .crewCard{animation-fill-mode:backwards}
+}
+@keyframes revealCrew{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}

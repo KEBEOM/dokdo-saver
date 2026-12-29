@@ -1,0 +1,91 @@
+/* Keep the coastline legible but reserve the strongest values for the cast. */
+#field .sea{filter:saturate(.76) brightness(.9)}
+#field[data-hour=late] .sea{filter:sepia(.2) hue-rotate(-14deg) saturate(.88) brightness(.87)}
+#game #field:before{background:linear-gradient(transparent 13%,#04132c21 30%,#030c25a3 53%,#02091b52 67%,#03071530 72%,#030713bd),radial-gradient(ellipse at 50% 38%,transparent 28%,#0608204f 90%)}
+#game #field[data-hour=storm]:before{background:linear-gradient(#140d2f55,#09133133 31%,#030b2380 56%,#090d2633 70%,#060919d9)}
+#game .unit:before{content:'';position:absolute;inset:-19% -21% -13%;background:radial-gradient(ellipse,#030b22df 0%,#02102b94 39%,transparent 71%);pointer-events:none}
+#game .unit img{position:relative;filter:drop-shadow(0 2px 1px #070718) drop-shadow(0 3px 5px #070814aa)}
+#game :is(#foe,.minor) .unit img{filter:drop-shadow(0 1px 1px #100f1dde) drop-shadow(0 4px 4px #040619b3)}
+#game #foe:not([data-id="5"]) .unit{inset:-4% -6% 0}
+#game .minor .unit{inset:-7% -6% 0}
+#game .minor:before,#game #foe:before{width:98%;left:1%;bottom:-6%;height:14%;background:radial-gradient(ellipse,#020611 12%,#04081ae6 48%,transparent 73%);filter:none}
+#game .tell,#game #foe .intent{background:linear-gradient(#241f30f5,#100e1ff2);border:1px solid #cf8a65aa;box-shadow:0 2px 5px #01051196;border-radius:9px;padding:.2em .6em;color:#ffbc94;line-height:1.25;z-index:1}
+#game .tell.buff{color:#b1ffef;border-color:#7bedd3a6}
+#game .tell{bottom:119%}
+#game #foe .intent{bottom:107%}
+#game #foe[data-id="5"] .intent{bottom:122%}
+#game #foe[data-id="2"] .intent{bottom:113%}
+#game .miniStatus>b{padding:1px .55em;border-radius:8px;background:#07101fc9}
+#game.targeting .minor:after{inset:-9% -6% -2%}
+#game.targeting .minor:is(.focused,:hover,:focus-visible,.teach) .unit{filter:drop-shadow(1.5px 0 #fff2bf) drop-shadow(-1.5px 0 #f9d697) drop-shadow(0 0 7px #f3bd7e)}
+#game.targeting .minor:is(.focused,:hover,:focus-visible,.teach):after{border-color:#ffe68e;box-shadow:0 0 13px #ffc84b95,inset 0 0 10px #ffc84b45}
+#game .meter{font-weight:800;color:#b1f8ff;background:#092342f5;border-color:#639caa;gap:.4em;font-variant-numeric:tabular-nums}
+#game .meter.ready{color:#ffed9e;border-color:#ffd27c;background:#482d23;box-shadow:0 0 12px #ffbd5350}
+.hintMark,.meter b{border:1px solid currentColor;border-radius:50%;font:900 1.05em/1 Georgia,serif;display:inline-grid;place-items:center;width:1.3em;height:1.3em;color:#ffe6af}
+#rules{color:#e9f4fb;background:radial-gradient(ellipse at 55% 0,#1d4056,#0b192e 94%);width:min(610px,95vw);max-width:96vw;max-height:94dvh;overflow:hidden;padding:20px;border:1px solid #f1cd8a;border-radius:16px;box-shadow:0 0 0 3px #061326,0 15px 60px #01091de6;line-height:1.55}
+#rules[open]{display:flex;flex-direction:column;gap:16px}
+#rules::backdrop{background:#020917b8;backdrop-filter:blur(4px)}
+#rules .topics{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #91b8bb50}
+#rules .topics button{color:#bed3df;padding:7px 0 10px;font-weight:800;font-size:16px}
+#rules .topics button[aria-pressed=true]{color:#ffe097;box-shadow:inset 0 -3px #ffc663}
+#rules section{overscroll-behavior:contain;overflow-y:auto;scrollbar-width:thin;min-height:0;padding:3px 8px 6px;outline:none;font-size:16px}
+#rules h3{color:#ffdd92;font-size:1.18em;line-height:1.45;margin:0 0 9px}
+#rules p{margin:0 0 14px}
+#rules .rule{padding:10px 0;border-top:1px solid #8ca7b52b}
+#rules .rule:last-child{padding-bottom:0}
+#rules .rule b,#rules p b{color:#91f1ed}
+#rules .rule div{margin-top:3px;color:#e3ecf6}
+#rules .btn{align-self:center;min-width:148px;flex-shrink:0}
+#rules .surge{display:flex;gap:10px;align-items:center;margin:0 0 12px;color:#96faff;font-size:18px}
+#rules .surge span{display:flex;gap:8px;margin-left:5px}
+#rules .surge i{width:15px;height:15px;transform:rotate(45deg);border:2px solid #7fabb9}
+#rules .surge i.on{background:#5afcf2;box-shadow:0 0 10px #28faff88;border-color:#e9ffff}
+#rules .calc{background:#09192d;border-radius:10px;padding:6px 14px;margin-bottom:12px}
+#rules .calc div,#rules summary{display:flex;align-items:center;gap:10px}
+#rules .calc div+div{border-top:1px solid #d5eeff30}
+#rules .calc span{font-size:15px;color:#bccede;margin-left:auto}
+#rules .calc b{color:#ffdc95}
+#rules .calc img{width:52px;height:54px;object-fit:contain;padding:4px}
+#rules summary{list-style:none;cursor:pointer;padding:8px 0;color:#ffe3aa}
+#rules summary::-webkit-details-marker{display:none}
+#rules summary span{margin-left:auto;color:#92e5f4;font-size:14px}
+#rules summary:after{content:'+';font-size:22px;text-align:center;width:20px}
+#rules details[open] summary:after{content:'−'}
+#rules summary img{width:44px;height:38px;object-fit:cover;border-radius:6px}
+#rules details{border-top:1px solid #aac7ce40}
+#rules details div{padding:2px 0 12px}
+#rules details small{display:block;color:#bbdbe3;font-size:15px;margin-top:5px}
+@media (max-width:760px),(max-height:550px){
+ #game .tell,#game #foe .intent{padding:.15em .38em}
+ #game .meter{font-size:13px}
+ #hud .nav{gap:9px}
+}
+@media(orientation:portrait),(max-width:590px){
+ #game .meter{font-size:14px;padding:5px 8px}
+ #game .minor .unit{inset:-6% -5% 0}
+ #game .tell{bottom:116%}
+ #game[data-size="3"] .pos1 .tell{left:-34%;bottom:40%}
+ #game[data-size="3"] #squadNote{top:14%;left:31%}
+ #game[data-size="3"] #squadNote.active{top:15%;left:50%}
+}
+@media (max-width:510px){
+ #rules{padding:13px 9px}
+ #rules .topics button{font-size:14px}
+ #rules .calc{padding:4px 8px}
+ #rules .calc div{font-size:14px;gap:5px}
+ #rules .calc span{font-size:13px}
+ #rules .calc img{width:34px;height:44px}
+ #rules section{padding:2px 5px 6px}
+ #rules[open]{gap:11px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #rules[open]{gap:8px;padding:10px 15px;width:min(740px,94vw)}
+ #rules .topics button{padding:1px 0 6px;font-size:14px}
+ #rules .btn{padding:7px 12px;font-size:15px}
+ #rules .surge{float:right;font-size:15px;gap:6px}
+ #rules .surge i{width:11px;height:11px}
+ #rules h3{font-size:17px}
+ #rules .calc img{width:38px;height:36px}
+ #game .meter{font-size:12px}
+}
+@media(max-width:365px){#game .meter svg,#hud .sailstats strong{display:none}#game .meter{font-size:12px}}

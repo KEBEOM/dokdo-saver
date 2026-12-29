@@ -1,0 +1,69 @@
+#home .helpRound{right:calc(3% + 58px);font:900 24px/1 Georgia,serif}
+#home [data-do=practice]{color:#fff1c1}
+.rookie{color:#ffda95;font-weight:700}
+.rookie>svg,.rookie>img{width:clamp(70px,11dvh,100px);height:auto;filter:drop-shadow(0 4px 5px #0005)}
+.rookie small{display:block;line-height:1.45;color:#adcada}
+.rookie b{color:#ffdf8b}
+#coach{position:fixed;z-index:8;top:8.2dvh;left:50%;transform:translateX(-50%);display:flex;width:min(90vw,610px);align-items:center;gap:14px;padding:13px 16px;border:1px solid #f8d58f;border-radius:14px;background:linear-gradient(110deg,#122c42f7,#0a1d31fa 75%);box-shadow:0 0 0 3px #09111fc4,inset 0 0 0 3px #88c4c815,0 5px 18px #040b21aa;color:#fffae5;text-align:left;font-size:16px;font-weight:650}
+#coach[hidden]{display:none}
+#coach .teachNumber{color:#93fff1;font-size:23px;border-right:1px solid #abdfde6b;padding-right:13px;white-space:nowrap;font-weight:900}
+.teachNumber small{font-size:.65em;color:#c0d6df}
+.teachLine{flex:1;line-height:1.5}
+.teachLine b{color:#ffda80}
+#coach button{font-size:.88em;padding:6px 9px;border-radius:6px;border:1px solid #92a9b46b;color:#e1edf1;background:#142d44;white-space:nowrap}
+.learning #game #squadNote{top:21%;padding:3px 13px}
+.learning #game #squadNote.active{display:none}
+.learning #game #hud .nav,.learning .mapbar .nav,.learning .legend{visibility:hidden}
+.learning .mapbar .chartname:after{content:'연습';font:800 14px/1.4 system-ui;color:#e0ecef}
+.learning #sky .activated{display:none}
+.learning .chartscroll{overflow:hidden}
+.learning #hud:after{content:'연습 전투';color:#ffdf96;font-size:14px;position:absolute;right:4%}
+.learning #chart .stop:not(.teach):not(.selected){opacity:.5}
+.learning #atlas #chart .stop.teach{background:#ffea9b;box-shadow:0 0 0 6px #ffcd4f,0 0 0 8px #9f4c15,0 0 25px 14px #ffcc45a6}
+.learning .teach{animation:beacon 1.3s ease-in-out infinite alternate!important}
+@keyframes beacon{from{filter:drop-shadow(0 0 3px #ffe4a7)}to{filter:brightness(1.13) drop-shadow(0 0 10px #ffcf47)}}
+.learning #game #hand .card.teach{z-index:3;box-shadow:0 0 0 3px #fff5ae,0 0 16px #ffc33c;translate:0 -5%}
+.learning #game #hand .card:disabled{filter:saturate(.46) brightness(.62);pointer-events:none}
+.learning #game.targeting .minor:not(.teach){opacity:.68}
+.learning #game.targeting .minor:not(.teach):after{display:none}
+.learning #game.targeting .minor.teach:after{border:3px dashed #ffed90;box-shadow:0 0 8px #ffe577}
+.learning .treasure.teach{border-color:#ffef9a;background:#284663}
+.learning .treasure:disabled{opacity:.57}
+.learning #toast{top:27%;font-size:14px}
+.learning #dock .teach{color:#fff5ac}
+.learning #dock .teach:before{background:linear-gradient(#d26233,#94371e)}
+.learning .panel .tutorCards .card{height:calc(var(--cw)*1.43)}
+@media(orientation:portrait){
+ #home .helpRound{right:calc(5% + 50px);font-size:21px}
+ #coach{width:min(94%,550px);top:calc(52px + 1dvh);padding:10px;gap:10px;font-size:14px;min-height:68px}
+ #coach .teachNumber{font-size:20px;padding-right:8px}
+ .teachNumber small{font-size:13px}
+ #coach button{padding:8px 5px}
+ .learning #hud .progress{display:none}
+ .learning #game #squadNote{top:calc(105px + 4dvh)}
+ .learning #game #sky .relics{top:calc(105px + 4dvh);left:5%}
+ .learning #game #sky .relics img{width:36px}
+ .learning #toast{top:30%}
+ .learning .panel .tutorCards{gap:8px;--cw:min(26.4vw,143px);margin:17px 0 8px}
+ .learning .tutorCards .card{padding:2px}
+ .learning .tutorCards .face b{font-size:clamp(12px,12cqw,18px)}
+ .learning .tutorCards .face small{font-size:clamp(11px,11cqw,15px)}
+ .learning .tutorCards .art{height:46%}
+}
+@media(max-height:550px) and (orientation:landscape){
+ #home .helpRound{right:calc(3% + 46px);font-size:20px}
+ #coach{top:44px;gap:10px;font-size:13px;width:min(76%,550px);padding:5px 10px}
+ #coach .teachNumber{font-size:16px;padding-right:10px}
+ #coach button{padding:6px 9px}
+ .learning #game #squadNote{top:26%;left:32%}
+ .learning #toast{top:30%}
+ .learning .panel{padding:12px 18px}
+ .learning .panel h2{font-size:20px;margin-bottom:6px}
+ .learning .panel p,.learning .panel .row{font-size:14px;margin:6px 0}
+ .learning .panel .tutorCards{--cw:min(31dvh,140px);margin:10px auto}
+ .learning .panel .tutorCards .face small{font-size:12px}
+ .learning .panel .tutorCards .art{height:44%}
+ .learning .panel .tutorCards .face b{font-size:13px}
+ .learning .gifts .treasure{padding:10px 6px}
+}
+@media(prefers-reduced-motion:reduce){.learning .teach{animation:none!important}}

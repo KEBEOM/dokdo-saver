@@ -1,0 +1,56 @@
+.mixer{display:grid;gap:14px;padding:12px;border:1px solid #4e6682;background:#091b33;border-radius:10px}
+.mixer label{display:flex;align-items:center;gap:10px;line-height:1.5;font-size:15px;color:#ffedcc}
+.mixer output{font-variant-numeric:tabular-nums;width:44px;color:#8fe7f8;text-align:right}
+.mixer input{flex:1;width:0;min-width:72px;accent-color:#ffc876;height:28px;cursor:pointer}
+.mixer>div{display:flex;gap:8px}
+.mixer>div .btn{flex:1;min-width:0;padding:11px 4px;justify-content:center;font-size:15px;background:linear-gradient(#294363,#192945);text-align:center}
+.gifts,.catalogue{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.treasure{display:flex;gap:14px;align-items:center;background:radial-gradient(ellipse at 50% 24%,#293c5c,#0b1a32 80%);box-shadow:inset 0 0 0 3px #0a152a;border:1px solid #456280;border-radius:12px;padding:13px;text-align:left}
+.gifts .treasure{flex-direction:column;justify-content:start;color:#fff2c9;border:2px solid #dbad65;text-align:center;padding:24px 8px;transition:.18s}
+.gifts .treasure:hover,.treasure.owned{border-color:#ffe09a;box-shadow:0 0 18px #ffc56436,inset 0 0 10px #ddc47a25}
+.treasure img{border-radius:50%;width:58px;aspect-ratio:1;box-shadow:0 0 0 2px #061323,0 0 0 3px #bb945b,0 4px 12px #0007}
+.gifts img{width:min(15vw,134px);margin-bottom:8px}
+.treasure b{display:block;color:#ffe4a6;font-size:16px}.gifts .treasure b{font-size:21px}
+.treasure small{display:block;color:#d6e9fa;font-size:14px;margin-top:6px;line-height:1.4}.gifts .treasure small{font-size:16px}
+.moveInfo{display:flex;justify-content:center;align-items:center;gap:18px;text-align:left}
+.moveInfo img{width:100px}.moveInfo b{display:block;color:#ffd785;margin-bottom:5px;font-size:18px}
+.panel p.effects{padding:9px;background:#172c4a;border-radius:8px;color:#b1efff}
+.intentV{display:grid;gap:0;padding:6px 12px;min-width:100px}
+.intentV>span{display:flex;align-items:center;gap:6px;justify-content:center}
+.intentV small{font-size:14px;color:#ffe291;margin:2px 0 0}
+.intent.ailment{color:#f3d3ff;font-size:14px;border-color:#c885e1}
+#sky .relics{max-width:29%;flex-wrap:wrap;z-index:3;top:4%}
+#sky .relics img{width:clamp(33px,3.4vw,54px)}
+.shining{animation:glint 1s ease-out}
+@keyframes glint{22%{scale:1.19;filter:brightness(1.6) drop-shadow(0 0 8px #ffcf5f)}}
+.activated{position:absolute;top:calc(5% + clamp(40px,3.6vw,57px));left:3%;display:flex;flex-wrap:wrap;gap:3px;max-width:30%;animation:bless 1.6s both;z-index:4}
+.activated span{border-radius:4px;font-weight:800;font-size:14px;color:#ffe391;background:#17182be8;padding:4px 9px}
+@keyframes bless{0%{opacity:0;transform:translateY(-6px)}13%,78%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(9px)}}
+.missile,.streak,.arc,.boon{position:absolute;translate:-50% -50%;display:flex;pointer-events:none}
+.missile svg,.arc svg,.boon svg{width:100%;height:auto;filter:drop-shadow(0 2px 7px #051e48aa)}
+.missile{width:clamp(42px,6vw,103px)}.missile.m5,.missile.m8,.boon{width:clamp(84px,12vw,195px)}
+.streak i{width:17px;height:4px;border-radius:100%}
+.arc{width:clamp(114px,22vw,335px);filter:drop-shadow(0 0 6px #ffc55f)}
+.mapbar .nav .mapGem img{width:29px;border-radius:50%;border:1px solid #ffce78}
+.nav .mapGem{position:relative}
+.mapGem small{position:absolute;bottom:0;right:-4px;color:#ffdc95;background:#091929;padding:0 3px;font-size:12px;border-radius:6px}
+@media(max-width:810px){
+ .gifts,.catalogue{grid-template-columns:1fr;gap:10px}
+ .gifts .treasure,.treasure{flex-direction:row;justify-content:start;gap:17px;padding:12px 14px;text-align:left}
+ .gifts img{width:clamp(59px,9dvh,85px);margin:0}
+ .gifts .treasure b{font-size:18px}
+ .gifts .treasure small{font-size:14px}
+ #sky .relics{max-width:24%;gap:4px}
+ #sky .relics img{width:26px}
+ .intentV{padding:4px 7px;gap:0;font-size:14px}
+ .intentV small{font-size:12px}
+ .intentV>span{gap:4px}
+ .activated{top:calc(4% + 34px);max-width:40%}.activated span{font-size:12px;padding:3px 5px}
+ #atlas .mapbar .nav{gap:8px}
+ .mapbar .nav .mapGem img{width:24px}
+ .chartname svg{display:none}
+ #foe[data-id="5"] .intentV{bottom:113%}
+ #foe[data-id="5"] .unit{inset:-8% -10% 0}
+}
+@media(max-width:380px){#atlas .mapbar .nav{gap:6px}.chartname{font-size:23px}#atlas .mapbar .nav svg{width:17px}.intentV{font-size:13px}}
+@media(max-height:600px) and (orientation:landscape){.gifts{grid-template-columns:repeat(3,1fr)}.gifts .treasure{flex-direction:column;text-align:center;gap:4px}.gifts img{width:55px}.intentV{padding:3px 5px;font-size:12px}.intentV small{font-size:12px}.activated{display:none}}
