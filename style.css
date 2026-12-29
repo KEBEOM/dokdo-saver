@@ -1442,3 +1442,39 @@ header{padding:0 3%}
 @media(max-height:380px) and (orientation:landscape){
  #home .menu:has(.backup) .saved{display:none}
 }
+/* Status pulses keep numbers readable above bright or dark backgrounds. */
+#fx .sealFX,#fx .moteFX{position:absolute;translate:-50% -50%;pointer-events:none}
+#fx .sealFX{width:clamp(42px,min(10vw,14dvh),134px);aspect-ratio:1;filter:drop-shadow(0 1px 2px #101926bd)}
+#fx .sealFX.ember{filter:drop-shadow(0 0 6px #ff7b32c9)}
+#fx .sealFX svg{display:block;width:100%;height:100%}
+#fx .moteFX i{display:block;width:6px;height:8px;box-shadow:0 0 6px #fff8;border-radius:100% 10%}
+#fx .moteFX.rain i{border-radius:50%;background:#86dfef}
+#fx .strikeLabel{position:absolute;z-index:4;display:grid;gap:1px;pointer-events:none;text-align:center;transform:translate(-50%,-80%);background:#0d1b28f5;border:1px solid currentColor;box-shadow:0 2px 5px #07111e66;border-radius:7px;padding:.22em .48em;font-size:clamp(14px,min(2vw,3.2dvh),32px);line-height:1.18;font-variant-numeric:tabular-nums;white-space:nowrap;animation:inkHit .81s both}
+#fx .strikeLabel b{font-weight:900}
+#fx .strikeLabel.earlier{margin-top:-2.5em;z-index:3;filter:opacity(.68)}
+@keyframes inkHit{0%{opacity:0;translate:0 9px;scale:.88}14%{opacity:1;scale:1.05}26%,72%{opacity:1;scale:1;translate:0 -5px}100%{opacity:0;translate:0 -22px}}
+@media(max-width:620px){#fx .strikeLabel{font-size:clamp(13px,3.4vw,18px);padding:4px 5px}#fx .strikeLabel.tight{font-size:clamp(12px,3.15vw,16px);letter-spacing:-.045em;padding:3px}}
+@media(prefers-reduced-motion:reduce){#fx .strikeLabel{animation:none}#fx .strikeLabel.earlier{visibility:hidden}}
+#rules details .emberNote{color:#ffdeac;background:#342c25;padding:9px 12px;margin:8px 0;border-left:3px solid #d29c57}
+#readCard small{display:block;color:#ffe3ad;font-size:14px;margin-top:5px}
+#game #hand .card .face small.effectLines,#veil .cards .card .face small.effectLines{white-space:pre-line;font-size:clamp(11px,13cqw,19px);line-height:1.13;text-align:center;letter-spacing:-.04em}
+#game #hand .card .face small.lines3,#veil .cards .card .face small.lines3{font-size:clamp(11px,12.1cqw,17px);line-height:1.09}
+#game #hand .card:has(.lines3) .face .art,#veil .cards .card:has(.lines3) .face .art{height:36%}
+#game #hand .card .riskFlag{font-size:clamp(10px,10cqw,14px);padding-inline:3px}
+@media(max-height:500px) and (orientation:landscape){
+ #game #hand .card:has(.lines3) .face .art{height:29%}
+ #readCard{font-size:14px;max-height:75dvh}
+}
+@media(max-width:420px){
+ #game #hand .card .face small.effectLines{font-size:clamp(11px,15cqw,14px);line-height:1.1}
+ #game #hand .card .face .art{height:36%}
+ #game #hand .card:has(.lines3) .face .art{height:29%}
+ #game #hand .card .face b{height:24%}
+}
+@media(max-width:375px){
+ #game #hand .card:has(.lines3) .face .art{height:25%}
+ #game #hand .card .face small.effectLines{font-size:11px;letter-spacing:-.065em;line-height:1.08}
+ #game #hand .card .riskFlag{padding:0 1px;font-size:10px}
+}
+#readCard strong{color:#ffe5b1}
+#game #hand .card[data-type="22"] .riskFlag{display:none}

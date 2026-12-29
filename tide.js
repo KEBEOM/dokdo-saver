@@ -17,6 +17,15 @@ function offerCards(n){
 }
 const living=b=>(b.pack||[b]).filter(f=>f.hp>0);
 const dotDue=f=>(f.poison||0)+(g.b.lamp||0)+(f.erosion||[]).reduce((sum,r)=>sum+r.rate,0);
+function dotEvent(f){
+ const oldArmor=f.armor,embers=Math.min(f.hp,(f.poison||0)+(g.b.lamp||0));
+ const poison=resolveDots(f);
+ return {poison,embers,water:poison-embers,remaining:f.hp,max:f.max,oldArmor,dead:!f.hp}
+}
+function dotName(f){
+ const amount=Math.min(f.hp,dotDue(f));
+ return ((f.erosion||[]).length?(f.poison||g.b.lamp?'지속 ':'침식 '):'잔불 ')+amount
+}
 function resolveDots(f){
  const amount=Math.min(f.hp,dotDue(f));
  f.hp-=amount;
@@ -26,7 +35,7 @@ function resolveDots(f){
 }
 function dotInfo(f){
  const fragments=[f.poison&&'잔불 '+f.poison,g.b.lamp&&'등대불 +'+g.b.lamp,...(f.erosion||[]).map(e=>'침식 '+e.rate+' · '+e.left+'턴')].filter(Boolean);
- return fragments.length?'<div class="dotRead">'+fragments.join(' / ')+'<br>행동 전 정화 '+Math.min(f.hp,dotDue(f))+'</div>':''
+ return fragments.length?'<div class="dotRead">'+fragments.join(' / ')+'<br>적 행동 전 방어를 무시하고 '+Math.min(f.hp,dotDue(f))+' 정화'+(f.poison||g.b.lamp?'<br>잔불은 정화한 뒤 1씩 줄어요.':'')+'</div>':''
 }
 // Determine variants only from saved combat state, never reroll an announced attack.
 function extraMove(f,slot){
@@ -60,8 +69,8 @@ function extraMove(f,slot){
 }
 function afterImpact(f,a,loss,e){
  const effect=a.effect;if(!effect||!loss)return;
- if(effect.cold)g.b.cold=1;
- if(effect.rash)g.b.pollen=2;
+ if(effect.cold){g.b.cold=1;e.status='다음 기력 −1'}
+ if(effect.rash){g.b.pollen=2;e.status='꽃가루 2턴'}
  if(effect.drain){e.drained=Math.min(loss,8,f.max-f.hp);f.hp+=e.drained}
 }
 function scenery(kind){

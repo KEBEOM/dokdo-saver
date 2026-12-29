@@ -75,6 +75,9 @@ const Seasound=(()=>{
   let p=.95+Math.random()*.1;
   const run=(notes,interval=.073,amp=.11)=>notes.forEach((v,i)=>ping(v,i*interval,amp,.48));
   switch(kind){
+   case 'ember':sample('snap',.35,p*1.7);sample('snap',.18,p*2.2,.075);ping(560,0,.065,.18,.25);ping(1080,.09,.035,.2,.46);break;
+   case 'rain':sample('sea',.29,2.15);ping(830,0,.055,.19,.53);ping(620,.075,.045,.18,.51);break;
+   case 'pollen':run([660,494,330],.055,.046);break;
    case 'rescue':
     if(opt.page===1){sample('sea',.42,.96);run([294,440,587],.18,.06)}
     if(opt.page===2){dip();sample('sea',.42,.62);sample('hit',.43,.5);ping(98,.02,.08,1.5)}

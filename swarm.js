@@ -54,8 +54,7 @@ function packRound(){
  foes.forEach((f,i)=>{
   if(!f.hp)return;
   if(dotDue(f)){
-   const amount=resolveDots(f);
-   queue.push({i,poison:amount,dead:!f.hp})
+   queue.push({i,...dotEvent(f)})
   }
   f.armor=0
  });
@@ -74,7 +73,7 @@ function packRound(){
   else if(a.shield)f.armor+=5;
   else{
    e.hits=strikesAgainstHero(a.d/a.strikes,a.strikes);
-   if(a.ink&&e.hits.some(h=>h.loss))b.ink=1;
+   if(a.ink&&e.hits.some(h=>h.loss)){b.ink=1;e.status='먹물 · 정화 −2'}
    if(g.hp)afterImpact(f,a,e.hits.reduce((v,h)=>v+h.loss,0),e);
    if(has(8)&&e.hits.length===a.strikes&&e.hits.every(h=>h.blocked===h.per)){
     fire(8);e.counter=Math.min(5,f.hp);hurt(5,f);e.dead=!f.hp
@@ -100,7 +99,7 @@ function opponentList(){
  if(!b.pack){$('mobLine').innerHTML='';actor(false);return}
  $('mobLine').innerHTML=b.pack.map((f,i)=>{
   if(!f.hp)return '';
-  const a=plans(f),name=beasts[f.id][0],info=[f.armor?(f.id===13?'가시 2 · 방어 ':'방어 ')+f.armor:'',f.weak?'약화 '+f.weak:'',dotDue(f)?'지속 '+dotDue(f):''].filter(Boolean).join(' · ');
+  const a=plans(f),name=beasts[f.id][0],info=[f.armor?(f.id===13?'가시 2 · 방어 ':'방어 ')+f.armor:'',f.weak?'약화 '+f.weak:'',dotDue(f)?dotName(f):''].filter(Boolean).join(' · ');
   return `<button id="mob${i}" data-do="target:${i}" class="minor pos${i} species${f.id}" aria-label="${name} 어둠 ${f.hp}, ${packText(f)}">
     <span class="tell ${a.d?'':'buff'}" title="${packText(f)}">${a.skip?'정화 예정':icon(a.shield||a.team?'shield':a.heal?'heart':'sword')+'<span>'+a.name+'</span><strong>'+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d|| (a.heal?'+4':a.team?'+3':'+5'))+'</strong>'}</span>
     <span class="unit"><img draggable="false" src="s${f.id}.webp" alt=""></span>
@@ -128,11 +127,10 @@ function atMob(i){
  const r=$('mob'+i).getBoundingClientRect(),z=$('field').getBoundingClientRect();
  return [(r.left+r.width/2-z.left)*100/z.width,(r.top+r.height*.55-z.top)*100/z.height]
 }
-function mobImpact(i,label,col,dead=false,beat=false){
+function mobImpact(i,label,col,dead=false,beat=false,kind=''){
  const unit=$('mob'+i);if(!unit)return;
  let [x,y]=atMob(i);
- const text=document.createElement('b');text.className='float minorHit'+(beat?' beat':'');text.style.cssText='left:'+x+'%;top:'+(y-15)+'%;color:'+col;text.textContent=label;
- $('fx').append(text);setTimeout(()=>text.remove(),850);
+ strikeLabel('mob'+i,label,col,kind);
  burst(x,y,col,8);
  if(dead){
   const ghost=unit.querySelector('.unit img').cloneNode();
@@ -143,18 +141,18 @@ function mobImpact(i,label,col,dead=false,beat=false){
 function playQueue(list){
  let t=0;
  for(const e of list){
-  if(e.tick){setTimeout(()=>impact('hero',e.tick.revive?'부활!':e.tick.loss?'꽃가루 −'+e.tick.loss:'흡수!','#ff9acc'),t);t+=340;continue}
+  if(e.tick){setTimeout(()=>showHazard(e.tick,'flower'),t);t+=500;continue}
   setTimeout(()=>{
    const el=$('mob'+e.i);if(!el)return;
    let [x,y]=atMob(e.i);
-   if(e.poison)return mobImpact(e.i,'지속 정화 '+e.poison,'#acffab',e.dead);
+   if(e.poison)return showDots(e);
    const species=g.b.pack[e.i].id,id=hatchlings[species-9][4];
    sound('foe',{id:species>=13?species:id});
    if(e.heal||e.shield||e.team){
     sound(e.heal?'heal':'guard');
-    if(e.team)g.b.pack.forEach((o,k)=>{if($('mob'+k)?.style.visibility==='')mobImpact(k,'방어 +3','#9deaff')});
-    else if(e.shield)mobImpact(e.i,'방어 +5','#9deaff');
-    else e.healed.forEach((v,j)=>{if(v)mobImpact(j,'어둠 +'+v,'#81ffc0')});
+    if(e.team)g.b.pack.forEach((o,k)=>{if($('mob'+k)?.style.visibility==='')mobImpact(k,'방어 +3','#9deaff',false,false,'guard')});
+    else if(e.shield)mobImpact(e.i,'방어 +5','#9deaff',false,false,'guard');
+    else e.healed.forEach((v,j)=>{if(v)mobImpact(j,'어둠 +'+v,'#edb1ff',false,false,'drain')});
     return
    }
    const z=$('field').getBoundingClientRect(),h=$('hero').getBoundingClientRect();
@@ -164,12 +162,12 @@ function playQueue(list){
      motion('mob'+e.i,'rush');
      fxNode('<svg viewBox="0 0 100 100">'+(aquaticFX[species]||motifs[id])+'</svg>','missile',x,y,300,[{transform:'scale(.6)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-42)+'px)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.9)'}],0)
     },k*beatMs);
-    setTimeout(()=>{heroBeat(hit);burst(18,51,'#ffd4a1',6);
-     if(e.drained&&k===e.hits.length-1)mobImpact(e.i,'흡수 +'+e.drained,'#edb1ff');
-     if(e.counter&&k===e.hits.length-1)mobImpact(e.i,'정화 '+e.counter,'#84fff2',e.dead)
+    setTimeout(()=>{heroBeat(hit,e.effect,k===e.hits.length-1?e.status:'');burst(18,51,'#ffd4a1',6);
+     if(e.drained&&k===e.hits.length-1)mobImpact(e.i,'어둠 흡수 +'+e.drained,'#edb1ff',false,false,'drain');
+     if(e.counter&&k===e.hits.length-1)mobImpact(e.i,'반격 정화 '+e.counter,'#84fff2',e.dead,false,'thorn')
     },280+beatMs*k)
    });
-  },t);t+=e.poison?235:480+beatMs*((e.hits?.length||1)-1)
+  },t);t+=e.poison?470:480+beatMs*((e.hits?.length||1)-1)
  }
  finishDelay(t+240)
 }

@@ -4,9 +4,9 @@ const floorAt=(j,run=g)=>(run.lap||0)*9+j+1;
 const placeAt=(j,run=g)=>(run.lap?heights:places)[j];
 const foeScale=()=>1+(g.lap||0)*.55;
 const growthStats=[
- ['power','정화력',1,'매번 직접 정화량 증가','sword'],
+ ['power','정화력',1,'직접 정화할 때마다 적용','sword'],
  ['guard','방어',1,'매 턴 시작 시 획득','shield'],
- ['wave','만조 정화',3,'모든 대상 추가 정화','wave'],
+ ['wave','만조 정화',3,'만조 때마다 전체에 적용','wave'],
  ['max','최대 체력',10,'현재 체력도 10 회복','heart']
 ];
 function attribute(key){

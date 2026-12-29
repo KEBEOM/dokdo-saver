@@ -65,27 +65,45 @@ function trialPanel(){
  modal(n===3?'보스전 · 독도 탐구':topic,'<div class="trial">'+header+body+'</div>'+(lesson?'<button class="quitTrial" data-do="quitLesson">연습 종료</button>':''));
  const panel=$('veil').querySelector('.panel');panel.tabIndex=-1;panel.focus({preventScroll:true})
 }
-// Variable effect magnitudes, in printed order. Costs and repeat counts stay fixed.
-function valuesFor(c,mod){
- const id=c%CARD_COUNT,desc=cards[id][c>=CARD_COUNT?4:3];
- return Array.from(desc.matchAll(/(정화|방어|잔불|침식|기력|회복|정화력|약화|뽑기) *[+]?([0-9]+)/g),m=>Number(m[2])+(mod>0?1:mod<0&&(m[1]==='방어'||m[1]==='정화'&&id!==10)?-1:0))
+// Localized wording is independent of battle math. Repeat counts and costs stay fixed.
+function valuesFor(c,mod=0){
+ const spec=cards[c%CARD_COUNT],values=spec[c>=CARD_COUNT?4:3];
+ return values.map((v,i)=>v+(mod>0?1:mod<0?-spec[5][i]:0))
 }
-// Same per-hit value as the resolver, before the target's guard and remaining darkness.
 function directAmount(base,b=g.b){return Math.max(0,base+b.power-(b.ink?2:0))}
-function battleText(c){
- const b=g.b,id=c%CARD_COUNT,values=valuesFor(c,b.boon),first=values[0];
- const desc=cards[id][c>=CARD_COUNT?4:3];
- const boosted=desc.replace(/(정화|방어|잔불|침식|기력|회복|정화력|약화|뽑기) *[+]?[0-9]+/g,m=>m.replace(/[0-9]+/,values.shift()));
- if(id===20&&g.hp<=5)return '체력 부족\n6 이상 필요';
- if(id===8)return '방어 '+first+'\n정화 '+directAmount(first+b.block);
- if(id===21)return '방어 전부 사용\n정화 '+directAmount(first+2*b.block);
- if(id===18){
-  const foes=living(b),embers=foes[0]?.poison||0;
-  if(foes.every(f=>f.poison===embers))return '정화 '+directAmount(first+3*embers)+'\n잔불 소모';
-  return '정화 '+directAmount(first)+'\n+잔불 ×3'
+function battleText(c){return cardLabel(c,true)}
+function cardLabel(c,live=false){
+ const id=c%CARD_COUNT,b=live?g.b:null,[v,w]=valuesFor(c,b?.boon);
+ const hit=b?directAmount(v):v;
+ switch(id){
+ case 0:case 15:return '정화 '+hit;
+ case 1:case 6:case 14:return '이번 턴\n방어 +'+v;
+ case 2:return '정화 '+hit+'\n방어 +'+w;
+ case 3:return '한 대상에\n정화 '+hit+' × 3';
+ case 4:return '이번 턴\n기력 +'+v;
+ case 5:return b?.tideReady?'만조 상태\n정화 '+hit+' × 2':'정화 '+hit+'\n만조 때 2회';
+ case 7:return '정화 '+hit+'\n'+w+'장 뽑기';
+ case 8:return '방어 +'+v+' 후\n'+(b?'정화 '+directAmount(v+b.block):'방어만큼 정화');
+ case 9:return '이번 전투 동안\n정화력 +'+v;
+ case 10:return '이번 전투 동안\n만조 정화 +'+v;
+ case 11:return '즉시 정화 '+hit+'\n잔불 +'+w;
+ case 12:return '체력 +'+v+'\n방어 +'+w;
+ case 13:return '정화 '+hit+'\n약화 '+w+'턴';
+ case 16:return '잔불 +'+v+'\n행동 전 정화\n매 턴 1 감소';
+ case 17:return '전체 침식 '+v+'\n3턴 동안 지속';
+ case 18:{
+  const foes=b?living(b):[],embers=foes[0]?.poison||0;
+  if(foes.length&&foes.every(f=>f.poison===embers))return '잔불 다 쓰고\n정화 '+directAmount(v+3*embers);
+  return '정화 '+hit+'\n잔불 소모\n+ 잔불 ×3'
  }
- if(id===5&&b.tideReady)return '정화 '+directAmount(first)+' × 2\n만조 발동';
- if(id===23)return '정화 '+directAmount(first)+(g.hp*2<=g.max?' × 3\n역전 발동':'\n절반↓ 3회');
- if([0,2,3,5,7,11,13,15,20,26].includes(id))return boosted.replace(/정화 [0-9]+/,'정화 '+directAmount(first));
- return boosted
+ case 19:return '방어 +'+v+'\n먹물·꽃가루\n적의 힘 제거';
+ case 20:return b&&g.hp<=5?'체력 부족\n6 이상 필요':'내 체력 −5\n정화 '+hit;
+ case 21:return b?'방어 다 쓰고\n정화 '+directAmount(v+2*b.block):'정화 '+v+'\n방어 소모\n+ 방어 ×2';
+ case 22:return '지금 기력 +'+v+'\n다음 기력 −1';
+ case 23:return b&&g.hp*2<=g.max?'정화 '+hit+' × 3\n체력 절반 이하':'정화 '+hit+'\n내 체력 절반\n이하일 때 3회';
+ case 24:return '다음 턴부터\n3턴간 매번\n체력 +'+v;
+ case 25:return '방어 +'+v+'\n전체 약화 '+w+'턴';
+ case 26:return '전체 정화 '+hit;
+ case 27:return '전투 끝까지\n매 턴 전체에\n잔불 +'+v
+ }
 }
