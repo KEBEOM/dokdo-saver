@@ -40,3 +40,15 @@
  .trial .verdict,#veil .trial .row{margin:8px 0 0}
  .verdict b{font-size:16px}
 }
+
+#veil .trialTop b{font-size:clamp(14px,3vw,16px)}
+#veil .trialTop span{flex:none}
+#veil .trial .explanation small{color:#b8d4df}
+@media(max-width:430px){#veil .trialTop span{gap:3px} #veil .trialTop i{width:21px;height:21px} #veil .trialTop{flex-wrap:wrap}}
+
+#game .float.beat{animation:beatRise .34s ease-out both;font-size:clamp(16px,2vw,32px);white-space:nowrap}
+@keyframes beatRise{0%{transform:translate(-50%,12px) scale(.8)}18%{transform:translate(-50%,0) scale(1.08)}73%{opacity:1}100%{opacity:0;transform:translate(-50%,-36px)}}
+#game #foe .hp div,#game .lifeBar i{background:linear-gradient(#7b639e,#473862);transition:width .18s}
+#game #hero .hp div{transition:width .18s}
+#game .lifeBar b{white-space:nowrap}
+@media (max-width:600px){#game .lifeBar b{font-size:clamp(10px,2.8vw,13px)}}

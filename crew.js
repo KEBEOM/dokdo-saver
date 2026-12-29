@@ -2,10 +2,10 @@
 const guardians=[
  ['해랑','환도 검사','전투 첫 턴에 기력 +1','s0.webp','#af4530'],
  ['무진','수군 장수','매 턴 시작 시 방어 +3','media/crew1.webp','#ad5431'],
- ['서린','명궁','타격마다 피해 +1','media/crew2.webp','#27746e'],
+ ['서린','명궁','직접 정화량 +1','media/crew2.webp','#27746e'],
  ['운학','백발 도사','전투 첫 만조에 기력 +2','media/crew3.webp','#6f8363'],
- ['금옥','노련한 해녀','전투 승리 시 체력 6 회복','media/crew4.webp','#824657'],
- ['강치','바다 수호령','만조 피해 +4','media/crew5.webp','#375d80']
+ ['금옥','노련한 해녀','정화 완료 시 체력 6 회복','media/crew4.webp','#824657'],
+ ['강치','바다 수호령','만조 정화 +4','media/crew5.webp','#375d80']
 ];
 const crewKey='dokdo.guardians.v1';
 let crewOpen=false;

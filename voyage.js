@@ -30,7 +30,7 @@ function previewNode(j,i){
  const ids=formation(j,i);
  if(ids)return ['무리 전투 · '+ids.length+'마리',ids.map(id=>beasts[id][0]).join(' · ')];
  let kind=g.route[j][i],foe=beasts[foeAt(j,i)][0];
- return {fight:['전투 · '+foe,'금화 획득 · 카드 선택 · 능력 강화'],elite:['정예 · '+foe,'승리하면 유물과 강화 카드 선택지 획득'],quiz:['독도 기록','문제를 맞히면 체력과 금화 획득'],rest:['쉼터','체력 22 회복 또는 카드 한 장 강화'],shop:['해상 상점','카드와 유물 구매 또는 카드 제거'],cache:['보물 상자','유물 또는 금화 획득'],boss:g.lap?['강치의 잔영','어둠이 남긴 빈 껍데기 파괴']:['강치 수호령','강치를 뒤덮은 안개를 베고 불씨 되찾기']}[kind];
+ return {fight:['전투 · '+foe,'금화 획득 · 카드 선택 · 능력 강화'],elite:['정예 · '+foe,'정화하면 유물과 강화 카드 선택지 획득'],quiz:['독도 기록','문제를 맞히면 체력과 금화 획득'],rest:['쉼터','체력 22 회복 또는 카드 한 장 강화'],shop:['해상 상점','카드와 유물 구매 또는 카드 제거'],cache:['보물 상자','유물 또는 금화 획득'],boss:g.lap?['강치의 잔영','어둠이 남긴 빈 껍데기 파괴']:['강치 수호령','강치를 뒤덮은 안개를 베고 불씨 되찾기']}[kind];
 }
 const glyphs={
  fight:'<path d="M7 5l5 1 17 18-5 5L6 11zM33 5l-5 1-17 18 5 5 18-18z" fill="currentColor" stroke="#452a2a" stroke-width="1.4"/><path d="m8 21 10 10M22 31l10-10M13 26l-8 8m22-8 8 8" stroke-width="3.6"/>',

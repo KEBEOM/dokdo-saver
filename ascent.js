@@ -4,9 +4,9 @@ const floorAt=(j,run=g)=>(run.lap||0)*9+j+1;
 const placeAt=(j,run=g)=>(run.lap?heights:places)[j];
 const foeScale=()=>1+(g.lap||0)*.55;
 const growthStats=[
- ['power','공격력',1,'타격마다 피해 증가','sword'],
+ ['power','정화력',1,'매번 직접 정화량 증가','sword'],
  ['guard','방어',1,'매 턴 시작 시 획득','shield'],
- ['wave','만조 피해',3,'모든 적에게 추가 피해','wave'],
+ ['wave','만조 정화',3,'모든 대상 추가 정화','wave'],
  ['max','최대 체력',10,'현재 체력도 10 회복','heart']
 ];
 function attribute(key){
@@ -93,6 +93,6 @@ function chapter(){
  const first=!g.lap,level=floorAt(8);
  const title=first?'독도 등대가 다시 빛납니다':level+'층 · 잔영을 깨뜨렸다';
  const lines=first?'강치는 자유를 되찾았다. 그러나 어둠이 남긴 빈 껍데기가 구름 위로 달아났다.':'껍데기가 부서지자 갇혔던 정령들이 바다로 돌아갔다. 검은 조각 하나가 안개 위로 달아났다.';
- modal(title,'<img class="scene beaconEnd" src="media/rescue3.webp" alt="파도 계단"><p>'+lines+'</p>'+recap()+row(btn((first?'잔영 추적':'계속 오르기')+' · '+(level+1)+'층','ascend','gold'))+'<div class="gainNote">능력 강화 · 체력 전부 회복 · 덱과 유물 유지</div>'+row(btn('컷씬 다시 보기','replayRescue'),btn('메인 화면','home'),btn('새 항해','new'),btn('어려움 도전','hard')));
+ modal(title,'<img class="scene beaconEnd" src="media/rescue3.webp" alt="파도 계단"><p>'+lines+'</p>'+(first?'<div class="gainNote">실제 강치는 지금은 멸종한 바다사자의 한 종류예요.<br>게임 속 강치는 그 기억을 담은 수호령이에요. · 13쪽</div>':'')+recap()+row(btn((first?'잔영 추적':'계속 오르기')+' · '+(level+1)+'층','ascend','gold'))+'<div class="gainNote">능력 강화 · 체력 전부 회복 · 덱과 유물 유지</div>'+row(btn('컷씬 다시 보기','replayRescue'),btn('메인 화면','home'),btn('새 항해','new'),btn('어려움 도전','hard')));
  if(first&&!g.storySeen)showRescue()
 }

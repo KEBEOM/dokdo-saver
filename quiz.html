@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강치의 기억 · 독도 탐구</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102735;color:#142f39;font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;line-height:1.55}body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,#142c3f52,#062433aa 75%),url("sea.webp") center/cover;z-index:-1}main{width:min(660px,95%);margin:auto;padding:clamp(12px,6vh,72px) 0}header,.top,.act{display:flex;align-items:center;justify-content:space-between;gap:12px}header{color:white;margin:0 4px 14px;text-shadow:0 1px 5px #142e3c;font-weight:750;font-size:15px}button{font:inherit;cursor:pointer;border:1px solid #bfbdb0;background:#fffdf6;color:inherit;border-radius:9px;padding:12px 15px;font-weight:700;text-align:left}button:hover{border-color:#285a62;background:#eef6f4}button:focus-visible{outline:3px solid #cc7426;outline-offset:2px}header button{font-size:14px;background:#122f40df;color:white;border-color:#eee7cf88;padding:7px 12px}header button:hover,.dark:hover{background:#204e58}article{border-radius:17px;background:#faf6eb;box-shadow:0 14px 55px #05152655,inset 0 0 0 5px #d0b58562;padding:clamp(20px,4vw,36px)}h1,h2,p{margin:0}h1{font:900 clamp(26px,5vw,39px)/1.45 serif;letter-spacing:-.045em}h2{font-size:clamp(20px,4vw,26px);line-height:1.48;margin:22px 0}p{margin:9px 0 14px;color:#425b5e}.hero{display:flex;align-items:center;justify-content:space-between}.hero img{width:27%;max-height:132px;object-fit:contain}.list{display:grid;gap:9px}.list button{display:flex;align-items:center;gap:11px}.list button span{flex:1}small{font-size:14px;color:#516467}b,.top{color:#9a442b;font-weight:800}.pill{background:#e5eee9;color:#1e534e;border-radius:8px;padding:12px 15px;margin:16px 0}.bad{background:#fae7db;color:#7e3925}.dark{background:#143d47;color:white;border-color:#173a42;text-align:center}.act{margin-top:19px;flex-wrap:wrap}.act button{flex:auto;text-align:center}footer{text-align:center;margin-top:15px;color:white;text-shadow:0 2px 4px #071c27;font-size:14px}progress{width:100%;accent-color:#226257;height:9px}i{font-style:normal;color:#31615d;font-weight:800}.note{font-size:14px;margin:12px 0 0}select{font:inherit;color:#173b42;background:white;border:1px solid #bfbdb0;padding:10px;width:100%;border-radius:8px;margin:10px 0}details{padding:12px 0;border-top:1px solid #cac3ae}summary{cursor:pointer;font-weight:750}details p{margin-bottom:4px}
+</style>
+<main><header><span>독도　·　파도의 수호자</span><button onclick="home()">주제 선택</button></header><article aria-live="polite" id="app"></article><footer>6학년 사회과 학습 보완 자료　·　소중한 우리 땅, 독도</footer></main>
+<script>
+const trials=[
+["위치와 중요성", "독도를 이루는 두 큰 섬의 이름은?", "동도와 서도", "남도와 북도", "울릉도와 죽도", "동도와 서도 주위에는 크고 작은 바위섬도 있어요.", "6"],
+["위치와 중요성", "“독도에는 큰 섬 두 개만 있어.” 빠진 설명은?", "주변에 바위섬도 있어.", "울릉도도 독도에 속해.", "섬 사이가 육지로 이어져 있어.", "동도와 서도는 큰 두 섬이고, 주변 바위섬도 독도에 속해요.", "6"],
+["위치와 중요성", "동해에서 우리나라 영토의 동쪽 끝을 알리는 섬은?", "독도", "울릉도", "제주도", "독도는 동해에 있어 우리나라 영토의 동쪽 경계를 알려 줘요.", "3"],
+["위치와 중요성", "지도에서 독도를 찾고 있어요. 어느 방향으로 이동할까요?", "한반도에서 동쪽 바다로", "한반도에서 서쪽 바다로", "한반도에서 남쪽 바다로", "한반도 동쪽의 동해에서 울릉도와 독도를 찾아보세요.", "3"],
+["위치와 중요성", "포항에서 배를 타고 독도에 가요. 중간에 들를 섬은?", "울릉도", "거제도", "제주도", "독도에 가려면 울릉도를 거쳐요. 지도에서 뱃길을 따라가 보세요.", "3~5"],
+["위치와 중요성", "울릉도에서 87.4 km 떨어진 도착지는?", "독도", "포항", "강릉", "울릉도에서 독도까지의 거리는 87.4 km예요. 맑은 날에는 울릉도에서 독도를 볼 수 있어요.", "3~5"],
+["자연환경", "물속에 코를 담근 듯한 바위를 발견했어요. 이름은?", "코끼리바위", "독립문바위", "촛대바위", "코를 길게 내린 코끼리처럼 보이는 부분이 단서예요.", "6~7"],
+["자연환경", "바다 위로 가늘고 높게 솟은 모습에서 이름을 딴 바위는?", "촛대바위", "한반도바위", "코끼리바위", "촛대바위는 길게 서 있는 촛대의 모습을 닮았어요.", "6~7"],
+["자연환경", "해국과 사철나무를 도감의 어느 칸에 넣을까요?", "식물", "새", "바닷속 동물", "두 식물 모두 독도에서 자라요. 바다제비와 괭이갈매기는 새예요.", "8~9"],
+["자연환경", "괭이갈매기와 같은 ‘새’ 칸에 넣을 생물은?", "바다제비", "해국", "파랑돔", "바다제비는 새, 해국은 식물, 파랑돔은 물고기예요.", "8~9"],
+["자연환경", "독도 주변에 좋은 어장이 생기는 까닭은?", "따뜻한 물과 찬물이 만나서", "바닷물이 일 년 내내 얼어서", "바다가 민물로만 이루어져서", "성질이 다른 바닷물이 만나 여러 해양 생물이 살기 좋아요.", "9"],
+["자연환경", "탐사선이 찬물과 따뜻한 물이 만나는 곳에 왔어요. 무엇을 기대할 수 있나요?", "다양한 해양 생물이 사는 어장", "바닷물이 모두 사라진 땅", "생물이 전혀 살지 못하는 바다", "독도 주변은 여러 해양 생물이 살기 좋아 수산 자원이 풍부해요.", "9"],
+["옛 지도와 기록", "512년 신라 장군 이사부가 정벌한 나라는?", "우산국", "고구려", "백제", "우산국은 지금의 울릉도와 그 주변 섬을 다스렸어요.", "10"],
+["옛 지도와 기록", "『삼국사기』의 우산국 이야기에 등장하는 신라 장군은?", "이사부", "안용복", "홍순칠", "이사부가 우산국을 정벌한 일은 신라 지증왕 때의 일이에요.", "10"],
+["옛 지도와 기록", "『세종실록지리지』에 나오는 ‘우산’은 지금의 어느 섬일까요?", "독도", "울릉도", "제주도", "이 기록의 우산은 독도, 무릉은 울릉도를 가리켜요.", "10"],
+["옛 지도와 기록", "옛 기록에 우산과 무릉은 맑은 날 서로 보인다고 해요. 두 섬의 관계는?", "서로 거리가 멀지 않다.", "한 섬에 붙은 두 봉우리다.", "서로 다른 바다에 있다.", "『세종실록지리지』에는 서로 바라볼 수 있는 두 섬이 기록돼 있어요.", "10"],
+["옛 지도와 기록", "대한 제국 칙령 제41호에서 독도를 부른 이름은?", "석도", "무릉", "대섬", "이 칙령에서 석도는 독도예요. 죽도는 대섬을 가리켜요.", "11"],
+["옛 지도와 기록", "독도의 날인 10월 25일과 관련된 기록은?", "대한 제국 칙령 제41호", "『삼국사기』", "「팔도총도」", "1900년 10월 25일에 독도를 관할 구역에 포함한 칙령을 반포했어요.", "11"],
+["독도를 지킨 사람들", "조선 시대에 일본으로 두 차례 건너가 두 섬이 조선 땅이라고 밝힌 사람은?", "안용복", "최종덕", "홍순칠", "안용복은 울릉도와 독도가 조선의 영토라고 일본 관리에게 설명했어요.", "14"],
+["독도를 지킨 사람들", "안용복의 활동을 소개할 때 알맞은 제목은?", "일본에 건너가 조선의 영토를 알리다", "독도 최초로 주민 등록을 옮기다", "울릉도 청년들과 의용 수비대를 만들다", "최초 주민은 최종덕, 의용 수비대를 만든 이들은 홍순칠과 울릉도 청년들이에요.", "14"],
+["독도를 지킨 사람들", "울릉도 청년들과 함께 독도 의용 수비대를 만든 사람은?", "홍순칠", "이사부", "최종덕", "홍순칠과 청년들은 독도를 지키며 바위에 ‘한국령’을 새겼어요.", "14"],
+["독도를 지킨 사람들", "독도 의용 수비대가 바위에 ‘한국령’을 새긴 뜻은?", "독도가 우리나라 땅임을 알리려고", "배가 다니는 길을 표시하려고", "가장 높은 봉우리를 알려 주려고", "‘한국령’은 한국의 영토라는 뜻이에요.", "14"],
+["독도를 지킨 사람들", "여러 언어로 독도 자료를 제공하는 외교부 누리집의 목적은?", "세계에 독도를 올바르게 알리기", "독도에 들어가는 배를 예약하기", "관광객의 안전을 현장에서 지키기", "다른 나라 사람들도 독도 정보를 읽고 이해하도록 돕는 활동이에요.", "15~16"],
+["독도를 지킨 사람들", "인터넷에서 잘못된 독도 정보를 발견했어요. 반크의 활동과 가까운 행동은?", "근거를 찾아 수정을 요청한다.", "확인 없이 그대로 공유한다.", "해당 글을 사실로 받아들인다.", "반크는 독도 관련 오류를 바로잡고 독도를 알리는 활동을 해요.", "16"],
+["강치의 기억", "독도에 살았던 강치는 어떤 동물인가요?", "바다사자의 한 종류", "바다에서 사는 새", "도화새우의 한 종류", "강치는 한때 독도에 터를 잡고 살았던 바다사자의 일종이에요.", "13"],
+["강치의 기억", "게임에서 구한 강치를 실제 독도에서도 만날 수 있을까요?", "아니요. 강치는 현재 멸종했어요.", "네. 지금도 독도에 무리가 살아요.", "네. 매년 여름에만 돌아와요.", "우리가 구한 건 이야기 속 수호령이에요. 실제 강치는 지금은 멸종했어요.", "13"],
+["강치의 기억", "강치의 기억을 되찾았어요. 독도의 생태계를 보호하는 실제 조치는?", "독도 전체를 천연기념물로 지정하기", "등대 주위만 보호하기", "바위섬을 보호 구역에서 모두 빼기", "우리나라는 독도 전체를 천연기념물로 지정해 자연환경과 생태계를 보호해요.", "8, 13"],
+["기록을 삼킨 안개", "1900년 기록에 ‘울릉전도와 죽도, 석도’가 나와요. 어떤 문서일까요?", "대한 제국 칙령 제41호", "「태정관 지령」", "「돗토리번 답변서」", "대한 제국은 이 칙령에 울도군이 다스리는 지역을 적었어요.", "11"],
+["기록을 삼킨 안개", "그 문서에서 ‘석도’의 오늘날 이름을 찾아보세요.", "독도", "울릉도", "죽도", "석도는 독도예요. 이 문서에서는 죽도와 석도를 따로 적었어요.", "11"],
+["기록을 삼킨 안개", "이 칙령으로 가장 잘 뒷받침할 수 있는 설명은?", "대한 제국이 독도를 관할 구역에 넣었다.", "독도에서 화산이 폭발했다.", "독도에 경비대가 처음 생겼다.", "관할 구역을 적은 국가 문서이므로 당시 어느 지역을 다스렸는지 알 수 있어요.", "11"],
+["지도에 남은 빛", "1735년 프랑스 지리학자의 「조선왕국전도」에서 두 섬을 찾을 곳은?", "오늘날 경상북도 동쪽 바다", "오늘날 경상북도 서쪽 내륙", "오늘날 제주도 남쪽 바다", "울릉도와 독도는 한반도 동쪽 바다에 두 작은 섬으로 그려져 있어요.", "12"],
+["지도에 남은 빛", "「삼국접양지도」에서 독도가 어느 나라 땅으로 표시됐는지 확인할 단서는?", "독도와 각 나라에 칠한 색", "글씨의 크기와 글자 수", "지도의 종이 두께", "나라별 색을 비교하면 독도가 조선과 같은 색으로 표시된 것을 확인할 수 있어요.", "11"],
+["지도에 남은 빛", "「팔도총도」의 섬 위치가 오늘날과 달라도 옛 지도를 살펴보는 까닭은?", "당시 사람들이 영토를 어떻게 보았는지 알 수 있어서", "오늘날 뱃길을 정확히 찾을 수 있어서", "현재 독도의 기온을 알 수 있어서", "「팔도총도」는 우산도를 울릉도 서쪽에 그렸어요. 옛 지도는 당시의 영토 인식을 보여 줘요.", "10~12"],
+["이어지는 발자취", "1981년 독도로 주민 등록을 옮긴 최초의 주민은?", "최종덕", "안용복", "홍순칠", "최종덕은 우리 국민이 독도에서 살고 있다는 사실을 알리고자 했어요.", "14"],
+["이어지는 발자취", "오늘날 독도에 머물며 섬을 지키고 관광객을 보호하는 사람들은?", "독도 경비대", "조선의 관리", "독도 박물관 연구원", "정부는 독도에 경비대를 보내 주민과 관광객의 안전을 지켜요.", "15"],
+["이어지는 발자취", "독도 캠프 뒤에 학생들이 각국 대사관에 편지를 쓰려 했어요. 목적은?", "독도의 올바른 역사를 세계에 알리기", "외국의 항로를 조사하기", "해양 심층수를 판매하기", "학생도 정확한 근거를 담은 글로 독도를 알리는 일에 참여할 수 있어요.", "16"],
+["항로 기록", "독도를 소개할 주소에서 도와 군을 고르세요.", "경상북도 울릉군", "강원특별자치도 울릉군", "경상북도 울진군", "독도는 경상북도 울릉군에 속한 섬이에요.", "3"],
+["지형 기록", "독도의 봉우리와 섬을 바르게 연결하면?", "서도 대한봉 · 동도 우산봉", "서도 우산봉 · 동도 대한봉", "서도 대한봉 · 서도 우산봉", "서도의 가장 높은 봉우리는 대한봉, 동도는 우산봉이에요.", "6~7"],
+["자원 기록", "바다 밑에 묻힌 ‘불타는 얼음’의 이름은?", "가스 하이드레이트", "해양 심층수", "해조류", "가스 하이드레이트는 고체 형태의 천연가스예요. 해양 심층수는 깊은 바닷물이에요.", "9"],
+["지형 기록", "독도는 어떻게 만들어졌나요?", "바닷속에서 화산 활동이 일어나서", "강물이 모래를 쌓아서", "사람들이 바다를 메워서", "오래전 바닷속 화산 활동으로 만들어진 독도에는 독특한 지형이 많아요.", "6"],
+["탐방 기록", "강치 동상과 독도 박물관을 찾아가려면 어느 섬으로 가야 할까요?", "울릉도", "독도", "제주도", "독도를 소개하는 독도 박물관은 울릉도에 있어요. 박물관 이름과 위치를 구별해 보세요.", "13"],
+["바다 기록", "해양 경찰의 임무에 맞는 일을 골라 보세요.", "바다에서 사람을 구조하고 오염을 막기", "독도 모형을 만들어 교실에 전시하기", "옛 지도의 발행 연도 조사하기", "해양 경찰은 바다의 안전과 질서를 지키고 해양 환경을 보호해요.", "18"]
+];
+
+const app=document.getElementById('app'),groups=['위치와 섬','지형과 생물','옛 지도와 기록','독도를 지킨 사람들','강치의 기억','기록을 삼킨 안개','지도에 남은 빛','이어지는 발자취','독도 기록'];
+let seq=[],pos=0,wrong=[],picked=null,order=[],unit=4;
+function put(s){app.innerHTML=s;window.scrollTo(0,0)}
+function home(){
+put('<div class="hero"><div><b>6학년 사회　/　독도 탐구</b><h1>강치의 기억</h1><p>단서를 읽고 독도의 기억을 되찾아 보세요.</p></div><img src="media/crew5.webp" alt="이야기 속 강치 수호령"></div><div class="list"><button class="dark" onclick="start(4)"><span>첫 보스전 연습하기</span>3문제　→</button></div><p class="note">다른 주제 선택</p><select aria-label="탐구 주제" id="group">'+groups.map((t,i)=>'<option value="'+i+'">'+(i<4?'일반전':i<8?'보스전':'지도')+'　·　'+t+'　'+(i<4||i===8?6:3)+'문제</option>').join('')+'</select><div class="act"><button onclick="review()">교사용 해설 42개</button><button class="dark" onclick="start(+document.getElementById(\'group\').value)">선택한 주제 시작</button></div><p class="note">연습 결과는 게임 기록에 영향을 주지 않아요.</p>')
+}
+function start(i,items){unit=i;const offset=i<4?i*6:24+(i-4)*3;seq=items||Array.from({length:i<4||i===8?6:3},(_,j)=>offset+j);pos=0;wrong=[];ask()}
+function ask(){picked=null;order=[0,1,2];for(let j=2;j>0;j--){let k=Math.floor(Math.random()*(j+1));[order[j],order[k]]=[order[k],order[j]]}draw()}
+function answer(x){if(picked!==null)return;picked=x;if(x!==0)wrong.push(seq[pos]);draw()}
+function draw(){
+ const [topic,q,a,b,c,why,page]=trials[seq[pos]],right=picked===0;
+ let s='<div class="top"><span>'+groups[unit]+'</span><span>'+(pos+1)+' / '+seq.length+'</span></div><progress value="'+(pos+1)+'" max="'+seq.length+'"></progress><h2>'+q+'</h2>';
+ if(picked===null)s+='<div class="list">'+order.map((x,j)=>'<button onclick="answer('+x+')"><i>'+(j+1)+'</i><span>'+[a,b,c][x]+'</span></button>').join('')+'</div>';
+ else s+='<div class="pill '+(right?'':'bad')+'">'+(right?'정답이에요!':'다시 살펴봐요. 고른 답은 ‘'+[a,b,c][picked]+'’예요.')+'</div><b>정답　'+a+'</b><p>'+why+'</p><small>학습 보완 자료 '+page+'쪽</small><div class="act"><button class="dark" onclick="advance()">'+(pos===seq.length-1?'결과 보기':'다음 문제　→')+'</button></div>';
+ put(s)
+}
+function advance(){if(picked===null)return;if(++pos<seq.length)return ask();const n=seq.length-wrong.length;let msg=seq.length===3&&unit>=4&&unit<8?['쇠약 · 직접 정화량과 카드 방어 −1','쇠약 · 직접 정화량과 카드 방어 −1','능력치 유지','축복 · 모든 카드 효과 +1'][n]:'';
+ put('<b>'+groups[unit]+'</b><h2>'+seq.length+'문제 중 '+n+'개 정답</h2>'+(msg?'<div class="pill">게임에서 받을 효과　'+msg+'</div>':'')+'<p>짝에게 설명해 볼까요?</p><strong>'+['울릉도에서 독도까지 어떻게 갈까요?','독도 주변에 물고기가 많이 사는 까닭은 무엇일까요?','옛 기록에서 독도를 뜻하는 이름 두 가지를 찾아보세요.','안용복과 홍순칠은 각각 어떻게 독도를 지켰나요?','수호령 강치와 실제 강치는 어떻게 다를까요?','칙령의 어느 부분이 독도를 다스렸다는 근거가 될까요?','옛 지도에서 나라별 색을 비교하는 까닭은 무엇인가요?','우리 반은 어떻게 독도를 알릴 수 있을까요?','독도의 가치를 한 가지 골라 설명해 보세요.'][unit]+'</strong><div class="act"><button onclick="home()">주제 선택</button>'+(wrong.length?'<button class="dark" onclick="start(unit,wrong.slice())">틀린 문제 다시 풀기</button>':'<button class="dark" onclick="start((unit+1)%9)">다음 주제</button>')+'</div>')
+}
+function review(){put('<b>교사용 자료</b><h2>독도 탐구 문항과 해설</h2><p>문항을 누르면 정답과 관련 쪽수가 열립니다.</p>'+trials.map(([t,q,a,b,c,w,p],i)=>'<details><summary>'+(i+1)+'. '+q+'</summary><p><b>'+a+'</b>　·　'+p+'쪽</p>'+w+'</details>').join('')+'<div class="act"><button onclick="home()">주제 선택</button></div>')}
+home()
+</script></html>

@@ -16,7 +16,7 @@ function showPulses(){
   target.style.animationDelay=n*.12+'s';
  });
  if(!queue.length)return;
- const texts=['기력 +1','방어 +3','만조 +4','공격력 +2','회복 +6','물결 +2','피해 흡수','기력 +1','반격 5','금화 +12','중독 4','부활!'];
+ const texts=['기력 +1','방어 +3','만조 +4','정화력 +2','회복 +6','물결 +2','피해 흡수','기력 +1','반격 5','금화 +12','잔불 4','부활!'];
  const el=document.createElement('div');el.className='activated';
  el.innerHTML=queue.map(i=>'<span>'+relics[i][0]+' · '+texts[i]+'</span>').join('');
  $('sky').querySelector('.activated')?.remove();$('sky').append(el);setTimeout(()=>el.remove(),1600);
@@ -24,18 +24,18 @@ function showPulses(){
 }
 function ailmentView(){
  const b=g.b;
- let text=[b.ink?'먹물 · 타격 −2':'',b.pollen?'꽃가루 '+b.pollen+'턴':''].filter(Boolean).join(' ');
+ let text=[b.ink?'먹물 · 정화 −2':'',b.pollen?'꽃가루 '+b.pollen+'턴':''].filter(Boolean).join(' ');
  return text?'<button class="intent ailment" data-do="rules:3">'+text+'</button>':''
 }
 function intentView(a){
  let b=g.b,freeze=b.weak&&a.d;
- if(b.poison>=b.hp)return '<button class="intent intentV" data-do="intent">중독으로 행동 불가</button>';
+ if(b.poison>=b.hp)return '<button class="intent intentV" data-do="intent">잔불로 정화 예정</button>';
  let data=[a.trait,freeze?'약화 '+b.weak+'턴':'',b.fury?'힘 +'+b.fury:'',b.id===4&&b.armor?'가시 2':''].filter(Boolean);
  return '<button class="intent intentV" data-do="intent"><span>'+icon(a.d?'sword':a.r?'heart':'shield')+a.name+' <strong>'+(a.count>1?a.per+'×'+a.count:a.d||a.a||a.r)+'</strong></span>'+(data.length?'<small>'+data.join(' · ')+'</small>':'')+'</button>'
 }
 function explainMove(){
  const a=intent(),b=g.b,resolve=forecast(a);
- let details=[b.pollen?'꽃가루가 '+b.pollen+'턴 남았어요. 턴을 마칠 때 체력 2를 잃어요.':'',b.ink?'먹물 때문에 이번 턴 타격마다 피해가 2 줄어요.':'',b.weak?'적의 공격이 '+b.weak+'턴 동안 약해져요.':'',b.poison?'중독으로 적이 먼저 피해 '+b.poison+'을 받아요.':''].filter(Boolean).join(' ');
+ let details=[b.pollen?'꽃가루가 '+b.pollen+'턴 남았어요. 턴을 마칠 때 체력 2를 잃어요.':'',b.ink?'먹물 때문에 이번 턴 직접 정화량이 2씩 줄어요.':'',b.weak?'적의 공격이 '+b.weak+'턴 동안 약해져요.':'',b.poison?'잔불로 어둠 −'+b.poison+'.':''].filter(Boolean).join(' ');
  modal(a.name,'<div class="moveInfo"><img src="s'+b.id+'.webp" alt=""><div><b>'+beasts[b.id][0]+'</b><div>'+resolve+'</div></div></div><p>'+eco[b.id][3]+'</p>'+(details?'<p class="effects">'+details+'</p>':'')+row(btn('상태 효과','rules:3'),btn('전투로','close','gold')),false,true)
 }
 const hues=['#ffe391','#ff9e60','#b2efff','#efa9ff','#a7ef73','#83e8ff','#d49bff','#ffe774','#ffb764'];
@@ -81,26 +81,23 @@ function launch(id,delay,offset){
 }
 function enemyTurn(e){
  const b=g.b,id=b.id===17?5:b.id,hue=b.id===17?'#d3adff':hues[id];
- if(e.poison)impact('foe','독 −'+e.poison,'#acffbc');
+ if(e.poison)impact('foe','잔불 −'+e.poison,'#acffbc');
  if(e.tick)impact('hero',e.tick.revive?'부활!':e.tick.loss?'꽃가루 −'+e.tick.loss:'꽃가루 흡수!','#ffa5ef');
  if(e.skipped)return;
  sound('foe',{id});
  if(e.d){
-  motion('foe','rush');
-  for(let i=0;i<e.count;i++){
-   const t=i*103;
-   launch(id,t,(i-(e.count-1)/2)*7);
+  e.hits.forEach((hit,i)=>{
+   const t=i*beatMs;
+   setTimeout(()=>{motion('foe','rush');launch(id,0,(i-(e.count-1)/2)*7)},t);
    setTimeout(()=>{
-    burst(24,51,hue);motion('hero','hurt');
-    if(id===1||id===2||id===5)arc(24,i%2?48:-14,hue,0);
-    sound(e.loss?'crash':'parry');
-    if(i===e.count-1)impact('hero',e.revived?'부활!':e.loss?'−'+e.loss:'방어!',e.loss?'#ff9685':'#7cecff');
+    burst(24,51,hue);heroBeat(hit);
+    if(id===1||id===2||id===5)arc(24,i%2?48:-14,hue,0)
    },t+318)
-  }
-  if(e.retaliate)setTimeout(()=>{impact('foe','반격 −5','#8bfff1');burst(76,49,'#9dfcfa');motion('foe','hurt')},585)
+  });
+  if(e.retaliate)setTimeout(()=>{impact('foe','정화 5','#8bfff1');burst(76,49,'#9dfcfa');motion('foe','hurt')},520+(e.hits.length-1)*beatMs)
  }else{
   const col=e.r?'#86ffc6':'#80e0ff';
-  sound(e.r?'heal':'guard');impact('foe',e.r?'회복 +'+e.r:'방어 +'+e.a,col);
+  sound(e.r?'heal':'guard');impact('foe',e.r?'어둠 +'+e.r:'방어 +'+e.a,col);
   fxNode('<svg viewBox="0 0 100 100">'+motifs[id]+'</svg>','boon',76,52,620,[{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:.92},{transform:'scale(1.4)',opacity:0}]);
   burst(76,55,col,13)
  }
