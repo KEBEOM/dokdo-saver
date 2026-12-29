@@ -24,19 +24,19 @@ function showPulses(){
 }
 function ailmentView(){
  const b=g.b;
- let text=[b.ink?'먹물 · 정화 −2':'',b.pollen?'꽃가루 '+b.pollen+'턴':''].filter(Boolean).join(' ');
+ let text=[b.debt?'다음 기력 −'+b.debt:'',b.regen?.length?'재생':'',b.ink?'먹물 · 정화 −2':'',b.pollen?'꽃가루 '+b.pollen+'턴':''].filter(Boolean).join(' ');
  return text?'<button class="intent ailment" data-do="rules:3">'+text+'</button>':''
 }
 function intentView(a){
  let b=g.b,freeze=b.weak&&a.d;
- if(b.poison>=b.hp)return '<button class="intent intentV" data-do="intent">잔불로 정화 예정</button>';
+ if(dotDue(b)>=b.hp)return '<button class="intent intentV" data-do="intent">지속 정화 예정</button>';
  let data=[a.trait,freeze?'약화 '+b.weak+'턴':'',b.fury?'힘 +'+b.fury:'',b.id===4&&b.armor?'가시 2':''].filter(Boolean);
  return '<button class="intent intentV" data-do="intent"><span>'+icon(a.d?'sword':a.r?'heart':'shield')+a.name+' <strong>'+(a.count>1?a.per+'×'+a.count:a.d||a.a||a.r)+'</strong></span>'+(data.length?'<small>'+data.join(' · ')+'</small>':'')+'</button>'
 }
 function explainMove(){
  const a=intent(),b=g.b,resolve=forecast(a);
- let details=[b.pollen?'꽃가루가 '+b.pollen+'턴 남았어요. 턴을 마칠 때 체력 2를 잃어요.':'',b.ink?'먹물 때문에 이번 턴 직접 정화량이 2씩 줄어요.':'',b.weak?'적의 공격이 '+b.weak+'턴 동안 약해져요.':'',b.poison?'잔불로 어둠 −'+b.poison+'.':''].filter(Boolean).join(' ');
- modal(a.name,'<div class="moveInfo"><img src="s'+b.id+'.webp" alt=""><div><b>'+beasts[b.id][0]+'</b><div>'+resolve+'</div></div></div><p>'+eco[b.id][3]+'</p>'+(details?'<p class="effects">'+details+'</p>':'')+row(btn('상태 효과','rules:3'),btn('전투로','close','gold')),false,true)
+ let details=[b.pollen?'꽃가루가 '+b.pollen+'턴 남았어요. 턴을 마칠 때 체력 2를 잃어요.':'',b.ink?'먹물 때문에 이번 턴 직접 정화량이 2씩 줄어요.':'',b.weak?'적의 공격이 '+b.weak+'턴 동안 약해져요.':''].filter(Boolean).join(' ');
+ modal(a.name,'<div class="moveInfo"><img src="s'+b.id+'.webp" alt=""><div><b>'+beasts[b.id][0]+'</b><div>'+resolve+'</div></div></div><p>'+(a.effect?.tip||eco[b.id][3])+'</p>'+dotInfo(b)+(details?'<p class="effects">'+details+'</p>':'')+row(btn('상태 효과','rules:3'),btn('전투로','close','gold')),false,true)
 }
 const hues=['#ffe391','#ff9e60','#b2efff','#efa9ff','#a7ef73','#83e8ff','#d49bff','#ffe774','#ffb764'];
 const motifs=[
@@ -81,7 +81,7 @@ function launch(id,delay,offset){
 }
 function enemyTurn(e){
  const b=g.b,id=b.id===17?5:b.id,hue=b.id===17?'#d3adff':hues[id];
- if(e.poison)impact('foe','잔불 −'+e.poison,'#acffbc');
+ if(e.poison)impact('foe','지속 정화 '+e.poison,'#acffbc');
  if(e.tick)impact('hero',e.tick.revive?'부활!':e.tick.loss?'꽃가루 −'+e.tick.loss:'꽃가루 흡수!','#ffa5ef');
  if(e.skipped)return;
  sound('foe',{id});
@@ -94,6 +94,7 @@ function enemyTurn(e){
     if(id===1||id===2||id===5)arc(24,i%2?48:-14,hue,0)
    },t+318)
   });
+  if(e.drained)setTimeout(()=>impact('foe','흡수 +'+e.drained,'#edb1ff'),330);
   if(e.retaliate)setTimeout(()=>{impact('foe','정화 5','#8bfff1');burst(76,49,'#9dfcfa');motion('foe','hurt')},520+(e.hits.length-1)*beatMs)
  }else{
   const col=e.r?'#86ffc6':'#80e0ff';

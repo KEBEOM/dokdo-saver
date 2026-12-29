@@ -37,13 +37,15 @@ function deployPack(){
 }
 function plans(f){
  const id=f.id,b=g.b,slot=(b.turn-1)%3;
- if(f.poison>=f.hp)return {name:'잔불',skip:true,d:0};
+ if(dotDue(f)>=f.hp)return {name:'지속 정화',skip:true,d:0};
  let d=beasts[id][2][slot],heal=id===11&&!d,shield=(id===9||id===13||id===14)&&!d,team=id===16&&!d;
  let strikes=id===15&&slot===0?3:id===10&&slot!==1?2:1,ink=id===12&&!slot;
- if(d)d+=(g.lap||0)+Math.floor(g.stage/3)+(g.hard?1:0)+Math.floor((b.turn-1)/4);
+ const effect=extraMove(f,slot);
+ if(effect?.repeat)strikes=effect.repeat;
+ if(d)d+=(effect?.bonus||0)+(g.lap||0)+Math.floor(g.stage/3)+(g.hard?1:0)+Math.floor((b.turn-1)/4);
  if(d&&f.weak)d=Math.max(1,Math.floor(d*.65));
  if(strikes>1)d=Math.max(1,Math.round(d/strikes))*strikes;
- return {name:moves[id][slot],d,shield,heal,strikes,ink,team}
+ return {effect,name:effect?.name||moves[id][slot],d,shield,heal,strikes,ink,team}
 }
 function packRound(){
  const b=g.b,queue=[],foes=b.pack;
@@ -51,12 +53,16 @@ function packRound(){
  const actions=foes.map(plans);
  foes.forEach((f,i)=>{
   if(!f.hp)return;
-  if(f.poison){
-   const amount=Math.min(f.poison,f.hp);f.hp-=amount;f.poison--;
+  if(dotDue(f)){
+   const amount=resolveDots(f);
    queue.push({i,poison:amount,dead:!f.hp})
   }
   f.armor=0
  });
+ if(b.pollen&&foes.some(f=>f.hp)){
+  b.pollen--;const tick=loseHealth(2);queue.push({tick});
+  if(!g.hp)return queue
+ }
  for(const [i,f] of foes.entries()){
   if(!f.hp)continue;
   const a=actions[i],e={i,...a};
@@ -69,6 +75,7 @@ function packRound(){
   else{
    e.hits=strikesAgainstHero(a.d/a.strikes,a.strikes);
    if(a.ink&&e.hits.some(h=>h.loss))b.ink=1;
+   if(g.hp)afterImpact(f,a,e.hits.reduce((v,h)=>v+h.loss,0),e);
    if(has(8)&&e.hits.length===a.strikes&&e.hits.every(h=>h.blocked===h.per)){
     fire(8);e.counter=Math.min(5,f.hp);hurt(5,f);e.dead=!f.hp
    }
@@ -83,9 +90,9 @@ function packRound(){
 }
 function packText(f){
  let a=plans(f);
- return a.skip?'잔불로 정화 예정':a.heal?'전체 어둠 +4':a.shield?'방어 +5':a.team?'전체 방어 +3':a.name+' '+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d)
+ return a.skip?'지속 정화 예정':a.heal?'전체 어둠 +4':a.shield?'방어 +5':a.team?'전체 방어 +3':a.name+' '+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d)
 }
-const hasAim=(b,c)=>!!b.pack&&b.pack.filter(f=>f.hp).length>1&&[0,2,3,5,7,8,11,13,15].includes(c%16);
+const hasAim=(b,c)=>!!b.pack&&b.pack.filter(f=>f.hp).length>1&&[0,2,3,5,7,8,11,13,15,16,18,20,21,23].includes(c%CARD_COUNT);
 let aiming=-1;
 function opponentList(){
  const b=g.b;
@@ -93,9 +100,9 @@ function opponentList(){
  if(!b.pack){$('mobLine').innerHTML='';actor(false);return}
  $('mobLine').innerHTML=b.pack.map((f,i)=>{
   if(!f.hp)return '';
-  const a=plans(f),name=beasts[f.id][0],info=[f.armor?(f.id===13?'가시 2 · 방어 ':'방어 ')+f.armor:'',f.weak?'약화 '+f.weak:'',f.poison?'잔불 '+f.poison:''].filter(Boolean).join(' · ');
+  const a=plans(f),name=beasts[f.id][0],info=[f.armor?(f.id===13?'가시 2 · 방어 ':'방어 ')+f.armor:'',f.weak?'약화 '+f.weak:'',dotDue(f)?'지속 '+dotDue(f):''].filter(Boolean).join(' · ');
   return `<button id="mob${i}" data-do="target:${i}" class="minor pos${i} species${f.id}" aria-label="${name} 어둠 ${f.hp}, ${packText(f)}">
-    <span class="tell ${a.d?'':'buff'}" title="${packText(f)}">${a.skip?'잔불':icon(a.shield||a.team?'shield':a.heal?'heart':'sword')+'<span>'+a.name+'</span><strong>'+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d|| (a.heal?'+4':a.team?'+3':'+5'))+'</strong>'}</span>
+    <span class="tell ${a.d?'':'buff'}" title="${packText(f)}">${a.skip?'정화 예정':icon(a.shield||a.team?'shield':a.heal?'heart':'sword')+'<span>'+a.name+'</span><strong>'+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d|| (a.heal?'+4':a.team?'+3':'+5'))+'</strong>'}</span>
     <span class="unit"><img draggable="false" src="s${f.id}.webp" alt=""></span>
     <span class="miniStatus"><span class="lifeBar"><i style="width:${f.hp/f.max*100}%"></i><b>어둠 ${f.hp}/${f.max}</b></span><b>${name}</b><small>${info}</small></span>
   </button>`
@@ -106,7 +113,7 @@ function updateHint(){
  const b=g.b;if(!b.pack)return;
  const foes=b.pack.filter(f=>f.hp>0);
  const incoming=foes.reduce((n,o)=>n+plans(o).d,0);
- const label=aiming>=0?cards[b.hand[aiming]%16][0]+' · 정화 대상 선택':('적 '+foes.length+' · 총 공격 '+incoming);
+ const label=aiming>=0?cards[b.hand[aiming]%CARD_COUNT][0]+' · 정화 대상 선택':('적 '+foes.length+' · 총 공격 '+incoming);
  $('squadNote').innerHTML=label+(aiming>=0?' <b>취소 ×</b>':'');
  $('squadNote').dataset.do=aiming>=0?'cancel':'summary';
  $('squadNote').classList.toggle('active',aiming>=0)
@@ -114,7 +121,7 @@ function updateHint(){
 function packInfo(i){
  const b=g.b;
  const living=b.pack.filter(f=>f.hp);
- const line=f=>'<div class="packrow"><img src="s'+f.id+'.webp" alt=""><div><b>'+beasts[f.id][0]+' · '+packText(f)+'</b><small>'+eco[f.id][3]+'</small></div></div>';
+ const line=f=>'<div class="packrow"><img src="s'+f.id+'.webp" alt=""><div><b>'+beasts[f.id][0]+' · '+packText(f)+'</b><small>'+(plans(f).effect?.tip||eco[f.id][3])+'</small>'+dotInfo(f)+'</div></div>';
  modal(i==null?'적의 다음 행동':beasts[b.pack[i].id][0],(i==null?living:[b.pack[i]]).map(line).join('')+'<p>방어는 적의 공격 순서대로 소모돼요.<br>'+tideHint(b)+'</p>'+row(btn('상태 효과','rules:3'),btn('전투로','close','gold')),false,true)
 }
 function atMob(i){
@@ -136,10 +143,11 @@ function mobImpact(i,label,col,dead=false,beat=false){
 function playQueue(list){
  let t=0;
  for(const e of list){
+  if(e.tick){setTimeout(()=>impact('hero',e.tick.revive?'부활!':e.tick.loss?'꽃가루 −'+e.tick.loss:'흡수!','#ff9acc'),t);t+=340;continue}
   setTimeout(()=>{
    const el=$('mob'+e.i);if(!el)return;
    let [x,y]=atMob(e.i);
-   if(e.poison)return mobImpact(e.i,'잔불 −'+e.poison,'#acffab',e.dead);
+   if(e.poison)return mobImpact(e.i,'지속 정화 '+e.poison,'#acffab',e.dead);
    const species=g.b.pack[e.i].id,id=hatchlings[species-9][4];
    sound('foe',{id:species>=13?species:id});
    if(e.heal||e.shield||e.team){
@@ -157,6 +165,7 @@ function playQueue(list){
      fxNode('<svg viewBox="0 0 100 100">'+(aquaticFX[species]||motifs[id])+'</svg>','missile',x,y,300,[{transform:'scale(.6)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-42)+'px)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.9)'}],0)
     },k*beatMs);
     setTimeout(()=>{heroBeat(hit);burst(18,51,'#ffd4a1',6);
+     if(e.drained&&k===e.hits.length-1)mobImpact(e.i,'흡수 +'+e.drained,'#edb1ff');
      if(e.counter&&k===e.hits.length-1)mobImpact(e.i,'정화 '+e.counter,'#84fff2',e.dead)
     },280+beatMs*k)
    });
@@ -165,7 +174,7 @@ function playQueue(list){
  finishDelay(t+240)
 }
 function chooseCard(i){
- const b=g.b;if(!hasAim(b,b.hand[i])||cards[b.hand[i]%16][2]>b.energy)return;
+ const b=g.b;if(!hasAim(b,b.hand[i])||cards[b.hand[i]%CARD_COUNT][2]>b.energy)return;
  if(i===aiming){clearTarget();sound('close');return}
  stopAutoEnd();aiming=i;sound('flip');
  $('game').classList.add('targeting');

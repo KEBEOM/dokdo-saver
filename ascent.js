@@ -12,14 +12,13 @@ const growthStats=[
 function attribute(key){
  if(key==='max')return g.max;
  const fixed={power:has(3)?2:0,guard:has(1)?3:0,wave:has(2)?9:5};
- const extra={power:crewPower(2)?1:0,guard:crewPower(1)?3:0,wave:crewPower(5)?4:0};
- return fixed[key]+(g.stats?.[key]||0)+extra[key]
+ return fixed[key]+(g.stats?.[key]||0)
 }
 function statLine(){
- return crewCaption()+'<div class="statLine">'+growthStats.map(([key,name])=>'<span>'+name+' <b>'+attribute(key)+'</b></span>').join('')+'</div>'
+ return '<div class="statLine">'+growthStats.map(([key,name])=>'<span>'+name+' <b>'+attribute(key)+'</b></span>').join('')+'</div>'
 }
 function canRemove(i){
- return g.deck.some((c,j)=>j!==i&&[0,2,3,5,7,8,11,13,15].includes(c%16))
+ return g.deck.some((c,j)=>j!==i&&[0,2,3,5,7,8,11,13,15,16,17,18,21,23,26].includes(c%CARD_COUNT))
 }
 function growth(){
  const ascent=g.stage===8;
@@ -28,7 +27,7 @@ function growth(){
   return '<button data-do="gain:'+i+'">'+icon(symbol)+'<strong>'+name+' +'+n+'</strong><span>'+v+' → <b>'+(v+n)+'</b></span><small>'+(ascent&&key==='max'?'늘어난 체력까지 모두 회복':desc)+'</small></button>'
  }).join('');
  if(lesson)return modal('9 / 9　능력 강화','<p>덱에 '+lesson.cardName+' 카드를 넣었어요.<br>이제 원하는 능력을 하나 올려 보세요.</p><div class="growth">'+choices+'</div><div class="gainNote">화살표 오른쪽이 강화 후 수치예요.</div>'+row(btn('연습 종료','quitLesson')));
- modal(guardian()[0]+'의 성장','<p>능력 하나를 고르세요. 이번 항해가 끝날 때까지 유지돼요.</p><div class="growth">'+choices+'</div><div class="gainNote">'+(ascent?'체력을 모두 회복하고 '+(floorAt(8)+1)+'층으로 올라갑니다.':'수호자와 유물 효과를 포함해요. · 체력 '+g.hp+' / '+g.max)+'</div>')
+ modal('해랑'+'의 성장','<p>능력 하나를 고르세요. 이번 항해가 끝날 때까지 유지돼요.</p><div class="growth">'+choices+'</div><div class="gainNote">'+(ascent?'체력을 모두 회복하고 '+(floorAt(8)+1)+'층으로 올라갑니다.':'유물 효과를 포함해요. · 체력 '+g.hp+' / '+g.max)+'</div>')
 }
 function gain(i){
  if(g.phase!=='growth'||!growthStats[i])return;

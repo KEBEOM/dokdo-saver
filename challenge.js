@@ -67,12 +67,12 @@ function trialPanel(){
 }
 // Variable effect magnitudes, in printed order. Costs and repeat counts stay fixed.
 function valuesFor(c,mod){
- const id=c%16,desc=cards[id][c>=16?4:3];
- return Array.from(desc.matchAll(/(정화|방어|잔불|기력|회복|정화력|약화|뽑기) *[+]?([0-9]+)/g),m=>Number(m[2])+(mod>0?1:mod<0&&(m[1]==='방어'||m[1]==='정화'&&id!==10)?-1:0))
+ const id=c%CARD_COUNT,desc=cards[id][c>=CARD_COUNT?4:3];
+ return Array.from(desc.matchAll(/(정화|방어|잔불|침식|기력|회복|정화력|약화|뽑기) *[+]?([0-9]+)/g),m=>Number(m[2])+(mod>0?1:mod<0&&(m[1]==='방어'||m[1]==='정화'&&id!==10)?-1:0))
 }
 function battleText(c){
- const mod=g.b.boon||0,desc=cards[c%16][c>=16?4:3];
+ const mod=g.b.boon||0,desc=cards[c%CARD_COUNT][c>=CARD_COUNT?4:3];
  if(!mod)return desc;
  const values=valuesFor(c,mod);
- return desc.replace(/(정화|방어|잔불|기력|회복|정화력|약화|뽑기) *[+]?[0-9]+/g,m=>m.replace(/[0-9]+/,values.shift()))
+ return desc.replace(/(정화|방어|잔불|침식|기력|회복|정화력|약화|뽑기) *[+]?[0-9]+/g,m=>m.replace(/[0-9]+/,values.shift()))
 }

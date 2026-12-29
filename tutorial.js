@@ -38,7 +38,7 @@ function leaveLesson(proceed=false){
  sound('close');homeView()
 }
 function learnGrowth(i){
- g.deck.push(g.offers[i]);lesson.cardName=cards[g.offers[i]%16][0];
+ g.deck.push(g.offers[i]);lesson.cardName=cards[g.offers[i]%CARD_COUNT][0];
  g.phase='growth';sound('flip');growth()
 }
 function completeLesson(i){
@@ -106,8 +106,8 @@ function coach(){
    const ex=exercises[g.used];if(!ex)return;
    step=3+g.used;text=aiming>=0?ex[4]:ex[2];why=aiming>=0?ex[5]:ex[3];
    [...$('hand').children].forEach((el,i)=>{
-    el.disabled=b.hand[i]%16!==ex[0];
-    if(!el.disabled&&aiming<0&&b.hand.findIndex(c=>c%16===ex[0])===i)teachPoint(el)
+    el.disabled=b.hand[i]%CARD_COUNT!==ex[0];
+    if(!el.disabled&&aiming<0&&b.hand.findIndex(c=>c%CARD_COUNT===ex[0])===i)teachPoint(el)
    });
    if(aiming>=0)teachPoint($('mob'+ex[1]));
    if(g.used===2||g.used===3)teachPoint($('tide').firstElementChild);
@@ -149,11 +149,11 @@ function lessonAction(k,v,i){
  if(k==='cancel')return false;
  if(!b.energy||!ex)return true;
  if(k==='summary'||k==='relic'){explainStep();return true}
- if(k==='play'&&b.hand[i]%16===ex[0])return false;
+ if(k==='play'&&b.hand[i]%CARD_COUNT===ex[0])return false;
  if(k==='target'&&aiming>=0&&i===ex[1])return false;
  if(k==='cast'){
   const [slot,enemy]=v.split(',').map(Number);
-  if(b.hand[slot]%16===ex[0]&&enemy===ex[1])return false
+  if(b.hand[slot]%CARD_COUNT===ex[0]&&enemy===ex[1])return false
  }
  if(k==='cast'||k==='target'||k==='play')msg(ex[1]!=null&&(aiming>=0||k==='cast')?beasts[b.pack[ex[1]].id][0]+' 쪽을 노려 보세요.':'빛나는 카드를 먼저 눌러 보세요.');
  else msg(aiming>=0?'빛나는 적을 눌러 보세요.':cards[ex[0]][0]+' 카드를 눌러 보세요.');
