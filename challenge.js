@@ -72,38 +72,39 @@ function valuesFor(c,mod=0){
 }
 function directAmount(base,b=g.b){return Math.max(0,base+b.power-(b.ink?2:0))}
 function battleText(c){return cardLabel(c,true)}
+// Short faces are read top to bottom. The guide below uses complete sentences.
 function cardLabel(c,live=false){
  const id=c%CARD_COUNT,b=live?g.b:null,[v,w]=valuesFor(c,b?.boon);
  const hit=b?directAmount(v):v;
  switch(id){
- case 0:case 15:return '정화 '+hit;
- case 1:case 6:case 14:return '이번 턴\n방어 +'+v;
- case 2:return '정화 '+hit+'\n방어 +'+w;
- case 3:return '한 대상에\n정화 '+hit+' × 3';
- case 4:return '이번 턴\n기력 +'+v;
- case 5:return '한 대상에\n정화 '+hit+' × 2';
- case 7:return '정화 '+hit+'\n'+w+'장 뽑기';
- case 8:return '방어 +'+v+' 후\n'+(b?'정화 '+directAmount(v+b.block):'방어만큼 정화');
- case 9:return '이번 전투 동안\n정화력 +'+v;
- case 10:return b&&canUseTide(b)?'만조 '+b.surge+' → '+(b.surge+v)+'\n전투 끝까지':'이번 전투 동안\n만조 정화 +'+v;
+ case 0:case 15:return '정령 하나\n정화 '+hit;
+ case 1:case 6:case 14:return '이번 턴\n내 방어 +'+v;
+ case 2:return '정령 하나\n정화 '+hit+'\n내 방어 +'+w;
+ case 3:case 5:return '같은 정령에\n정화 '+hit+' × '+(id===3?3:2)+'회';
+ case 4:return '이번 턴\n내 기력 +'+v;
+ case 7:return '정령 하나\n정화 '+hit+'\n카드 '+w+'장 뽑기';
+ case 8:return '내 방어 +'+v+'\n'+(b?'정화 '+directAmount(v+b.block):'방어만큼 정화')+'\n방어 유지';
+ case 9:return '전투 끝까지\n직접 정화할 때\n매번 +'+v;
+ case 10:return b&&canUseTide(b)?'만조 '+b.surge+' → '+(b.surge+v)+'\n전투 끝까지':'이번 만조부터\n전투 끝까지\n만조 정화 +'+v;
  case 11:return '즉시 정화 '+hit+'\n잔불 +'+w+'\n최대 3턴';
- case 12:return '체력 +'+v+'\n방어 +'+w;
- case 13:return '정화 '+hit+'\n약화 '+w+'턴';
- case 16:return '잔불 +'+v+'\n최대 3턴\n매 턴 1 감소';
- case 17:return '전체 침식 '+v+'\n3턴 동안 지속';
+ case 12:return b&&g.hp===g.max?'내 체력 가득\n내 방어 +'+w:'내 체력 +'+(b?Math.min(g.max-g.hp,v):v)+'\n내 방어 +'+w;
+ case 13:return '정화 '+hit+'\n그 적의 공격\n'+w+'턴간 약화';
+ case 16:return '잔불 +'+v+'\n매 턴 1 감소\n최대 3턴';
+ case 17:return '전체 침식\n3턴 동안\n매 턴 정화 '+v;
  case 18:{
   const foes=b?living(b):[],embers=foes[0]?.poison||0;
-  if(foes.length&&foes.every(f=>f.poison===embers))return !embers?'잔불 없음\n정화 '+hit:'잔불 다 쓰고\n정화 '+directAmount(v+3*embers);
-  return '정화 '+hit+'\n잔불 소모\n+ 잔불 ×3'
+  if(foes.length&&foes.every(f=>f.poison===embers))return !embers?'잔불 없음\n정화 '+hit:'잔불 '+embers+' 소모\n정화 '+directAmount(v+3*embers);
+  if(foes.length){const hits=foes.map(f=>directAmount(v+3*f.poison));return '잔불 전부 소모\n대상에 따라\n정화 '+Math.min(...hits)+'~'+Math.max(...hits)}
+  return '잔불 전부 소모\n정화 '+v+'\n+ 잔불 × 3'
  }
- case 19:return '방어 +'+v+'\n먹물·꽃가루\n적의 힘 제거';
- case 20:return b&&g.hp<=5?'체력 부족\n6 이상 필요':'내 체력 −5\n정화 '+hit;
- case 21:return b?'방어 다 쓰고\n정화 '+directAmount(v+2*b.block):'정화 '+v+'\n방어 소모\n+ 방어 ×2';
- case 22:return '지금 기력 +'+v+'\n다음 기력 −1';
- case 23:return b&&g.hp*2<=g.max?'정화 '+hit+' × 3\n체력 절반 이하':'정화 '+hit+'\n내 체력 절반\n이하일 때 3회';
- case 24:return '다음 턴부터\n3턴간 매번\n체력 +'+v;
- case 25:return '방어 +'+v+'\n전체 약화 '+w+'턴';
- case 26:return '전체 정화 '+hit;
- case 27:return '최대 3턴\n매 턴 전체에\n잔불 +'+v
+ case 19:return '내 방어 +'+v+'\n내 먹물·꽃가루\n별기린 공격 강화\n모두 해제';
+ case 20:return b&&g.hp<=5?'체력 부족\n6 이상 필요\n정화 '+hit:'체력 6 이상\n내 체력 −5\n정화 '+hit;
+ case 21:return b?'내 방어 '+b.block+' 소모\n정화 '+directAmount(v+2*b.block):'방어 전부 소모\n정화 '+v+'\n+ 방어 × 2';
+ case 22:return '지금 기력 +'+v+'\n다음 턴\n내 기력 −1';
+ case 23:return b?'정화 '+hit+' × '+(g.hp*2<=g.max?3:1)+'회\n'+(g.hp*2<=g.max?'내 체력\n절반 이하':'체력 '+Math.floor(g.max/2)+' 이하\n3회 정화'):'정화 '+hit+'\n체력 절반 이하\n3회 정화';
+ case 24:return '다음 턴부터\n3턴 동안\n매 턴 체력 +'+v;
+ case 25:return '내 방어 +'+v+'\n모든 적의 공격\n'+w+'턴간 약화';
+ case 26:return '모든 정령\n각각 정화 '+hit;
+ case 27:return '모든 정령에\n매 턴 잔불 +'+v+'\n최대 3턴'
  }
 }

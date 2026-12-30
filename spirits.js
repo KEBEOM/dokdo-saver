@@ -24,13 +24,14 @@ function showPulses(){
 }
 function ailmentView(){
  const b=g.b;
- let text=[b.debt?'다음 기력 −'+b.debt:'',b.regen?.length?'재생':'',b.ink?'먹물 · 정화 −2':'',b.pollen?'꽃가루 '+b.pollen+'턴':''].filter(Boolean).join(' ');
- return text?'<button class="intent ailment" data-do="rules:3">'+text+'</button>':''
+ const tags=[b.ink?'먹물 · 정화 −2':'',b.pollen?'꽃가루 '+b.pollen+'턴':'',b.debt?'다음 턴 기력 −'+b.debt:''].filter(Boolean).map(t=>'<i>'+t+'</i>');
+ if(b.regen?.length)tags.push('<i class="good">회복 +'+b.regen.reduce((n,r)=>n+r.rate,0)+' · '+Math.max(...b.regen.map(r=>r.left))+'턴</i>');
+ return tags.length?'<button class="intent ailment" data-do="rules:3" aria-label="내게 걸린 효과">'+tags.join('')+'</button>':''
 }
 function intentView(a){
  let b=g.b,freeze=b.weak&&a.d;
  if(dotDue(b)>=b.hp)return '<button class="intent intentV" data-do="intent">지속 정화 예정</button>';
- let data=[a.trait,a.rage&&a.effect?'격노 +3':'',freeze?'약화 '+b.weak+'턴':'',b.fury?'힘 +'+b.fury:'',b.id===4&&b.armor?'가시 2':''].filter(Boolean);
+ let data=[a.trait,a.rage&&a.effect?'격노 +3':'',freeze?'약화 '+b.weak+'턴':'',b.fury?'공격력 +'+b.fury:'',b.id===4&&b.armor?'가시 2':''].filter(Boolean);
  return '<button class="intent intentV" data-do="intent"><span>'+icon(a.d?'sword':a.r?'heart':'shield')+a.name+' <strong>'+(a.count>1?a.per+'×'+a.count:a.d||a.a||Math.min(a.r,b.max-b.hp+dotDue(b)))+'</strong></span>'+(data.length?'<small>'+data.join(' · ')+'</small>':'')+'</button>'
 }
 function explainMove(){

@@ -1490,3 +1490,87 @@ header{padding:0 3%}
 #game #foe .names{flex-wrap:wrap;justify-content:center}
 #game .minor .miniStatus small{white-space:normal;word-break:keep-all;text-align:center;line-height:1.15}
 @media(max-height:490px){.card .tideFlag{font-size:10px;line-height:1.2;padding:0}}
+
+/* Card descriptions stay readable in the hand and in the guide. */
+#game #hand .card[aria-disabled="true"]:not(.tideLock){filter:saturate(.52) brightness(.84);cursor:help}
+.card .guardFlag{position:absolute;z-index:1;right:0;bottom:0;border-radius:6px 0 0 0;background:#123e56;color:#fff;padding:.1em .35em;font-size:clamp(10px,10.6cqw,17px);font-weight:850;line-height:1.25}
+#game #hand .card .face small.effectLines,#veil .cards .card .face small.effectLines{white-space:pre;min-width:0;font-variant-numeric:tabular-nums}
+#game #hand .card[data-type="19"] .face small.effectLines,#veil .cards .card[data-type="19"] .face small.effectLines{font-size:min(11.8cqw,17px);letter-spacing:-.045em;line-height:1.14}
+#readCard{word-break:keep-all;overflow-wrap:anywhere;top:clamp(5px,13dvh,145px);width:min(94vw,510px);background:#102734;border-color:#d6c193;line-height:1.5}
+#readCard b{padding-bottom:4px}
+#readCard span{padding:5px 0;margin-bottom:6px;border-block:1px solid #69959d70;font-weight:750}
+#rules .cardBody,#rules .nowCard,#rules .emberNote{margin:4px 0 10px;line-height:1.55;overflow-wrap:anywhere}
+#rules .nowCard{background:#0c383e;padding:9px 12px;border-left:3px solid #74d5c4;color:#ecfffd}
+#rules details small.compare{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;padding:9px 12px;background:#0a1c29;border-radius:8px;color:#f5f8f9}
+#rules .compare b{color:#bad4eb}
+#rules .compare b:last-of-type{color:#9df6d0}
+#rules .compare span{overflow-wrap:anywhere}
+@media(max-width:480px),(max-height:540px){
+ #game #hand .card .face small.effectLines{font-size:min(13cqw,15px);letter-spacing:-.052em;line-height:1.12}
+ #game #hand .card .face small.lines3{font-size:min(12.8cqw,14px)}
+ #game #hand .card[data-type="19"] .face small.effectLines{font-size:12.1cqw}
+ #game #hand .card .guardFlag{font-size:min(11.5cqw,13px)}
+ #readCard{font-size:15px;top:12dvh;padding:10px 13px;line-height:1.42}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #readCard{top:3dvh;width:min(95vw,665px);font-size:14px;line-height:1.35}
+ #readCard b,#readCard span{font-size:15px;padding:2px 0;margin:0 0 3px}
+ #readCard small{font-size:13px;margin:2px 0 0}
+ #game #hand .card .face small.lines3{font-size:min(11.9cqw,14px)}
+}
+
+/* v21. Status chips, larger hand text on phones and reachable dialog buttons. */
+#game .minor .miniStatus small,#game .foeTags{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 3px;background:none;padding:0;width:max-content;max-width:min(200px,16vw)}
+#game .minor .miniStatus small:empty{display:none}
+#game .miniStatus small i,#game .foeTags i,#game .ailment i{font-style:normal;font-weight:850;white-space:nowrap;line-height:1.25;letter-spacing:-.04em;padding:1px 6px;border-radius:7px;color:#c4fbf3;background:#0d2434f2;border:1px solid #57898f;text-shadow:none}
+#game .miniStatus small i,#game .foeTags i{font-size:clamp(12px,.98vw,16px)}
+#game #foe .status{display:flex;flex-direction:column}
+#game #foe .hp{order:1;width:100%}#game #foe .names{order:2}
+#game #foe .foeTags{position:absolute;bottom:calc(100% + 3px);left:50%;transform:translateX(-50%);max-width:none}
+#game #hero .ailment{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;width:max-content;max-width:min(300px,24vw);padding:0;background:none;white-space:normal}
+#game #hero .ailment i{font-size:clamp(12px,1.05vw,17px);color:#ffe0d4;background:#3a2029f2;border-color:#b9786b}
+#game #hero .ailment i.good{color:#d3ffe6;background:#15392ff2;border-color:#6db698}
+#readCard small.readOnly{color:#b9d2dc;font-size:13px;font-weight:650}
+.panel>.row:last-child{position:sticky;bottom:0;z-index:3;background:#132634;box-shadow:0 20px 0 15px #132634,0 -7px 9px #132634cc}
+@media(orientation:landscape) and (max-height:570px){
+ #game .minor .miniStatus small{top:auto;transform:none;bottom:calc(100% + 3px);max-width:19vw}
+ #game .miniStatus small i,#game .foeTags i,#game #hero .ailment i{font-size:11.5px;padding:0 4px;line-height:1.3}
+ #game #hero .ailment{max-width:25vw;gap:2px}
+ #game #hand .card .face small.effectLines,#game #hand .card .face small.lines3{font-size:clamp(11px,12.6cqw,15px);line-height:1.1}
+ #veil .panel:not(:has(.trial,.slotGroup,.growth,.shelter)){padding:12px 18px}
+ #veil .panel:not(:has(.trial,.slotGroup,.growth,.shelter))>h2{font-size:19px;margin-bottom:6px}
+ #veil .panel:not(:has(.trial,.slotGroup,.growth,.shelter))>p{margin:5px 0;line-height:1.4}
+ .panel>.row{margin-top:8px}
+ .panel>.row:last-child{margin-bottom:0;box-shadow:0 10px 0 6px #132634,0 -5px 7px #132634cc}
+ .panel>.row .btn{padding:8px 15px}
+ .panel>.reward{margin:3px 0}
+ .panel>.item{padding:6px 12px}.panel>.item img{width:32px;height:32px}
+ #veil .panel:not(.wide) .cards{--cw:104px;margin:8px 0;gap:14px}
+ #veil .panel:not(.wide) .cards .card .face small.effectLines{font-size:12.5px}
+ .panel .gifts .treasure{padding:7px}
+ .panel .scene.beaconEnd{height:84px;margin-bottom:0}
+ .panel:has(.beaconEnd){padding:12px 18px}
+ .panel:has(.beaconEnd) :is(h2,p,.gainNote){margin:5px 0;line-height:1.35}
+ .panel:has(.beaconEnd) h2{font-size:19px}
+ .panel:has(.beaconEnd) .row{margin:7px auto 2px}
+ .panel:has(.beaconEnd) .btn{padding:7px 14px}
+ #veil .panel:has(.shelter) .shelter{height:72px;object-fit:cover}
+}
+@media(orientation:portrait),(max-width:590px){
+ #game .minor .miniStatus small{position:absolute;bottom:calc(100% + 2px);max-width:33vw;gap:1px 2px}
+ #game[data-size="3"] .minor.pos1 .miniStatus small{top:auto;bottom:0;right:auto;left:calc(100% + 4px);width:max-content;max-width:none;flex-direction:column;align-items:flex-start;gap:1px}
+ #game .miniStatus small i,#game .foeTags i,#game #hero .ailment i{font-size:12px;padding:0 4px;line-height:1.35}
+ #game #hero .ailment{left:50%;max-width:33vw;gap:2px}
+}
+@media(max-width:480px) and (orientation:portrait){
+ #game #hand .card .face small.effectLines,#game #hand .card .face small.lines3,#game #hand .card[data-type] .face small.effectLines{white-space:pre-line;word-break:keep-all;font-size:clamp(11px,16.4cqw,14px);line-height:1.16;letter-spacing:-.065em;padding:0 1px}
+ #game #hand .card .face .art,#game #hand .card:has(.lines3) .face .art{height:28%}
+ #game #hand .card .face b{height:20%}
+}
+@media(max-width:480px) and (max-height:700px) and (orientation:portrait){
+ #game #hand .card[data-type="19"] .face .art{height:19%}
+}
+@media(max-height:570px),(max-width:380px){
+ #game #hand .card[data-type="10"] .exhaust{font-size:10px;line-height:1.1;padding:0 3px}
+ #game #hand .card[data-type="10"] .tideFlag{line-height:1.1;padding:0}
+}

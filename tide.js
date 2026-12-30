@@ -57,6 +57,16 @@ function dotName(f){
  if(f.erosion?.length)a.push('침식 '+f.erosion.reduce((sum,r)=>sum+r.rate,0));
  return a.join(' / ')
 }
+// Each status is its own chip, so a number never breaks away from its name.
+function foeTags(f,armor=f.armor){
+ const tags=[];
+ if(armor)tags.push('방어 '+armor);
+ if(armor&&[4,13].includes(f.id))tags.push('가시 2');
+ if(f.weak)tags.push('약화 '+f.weak+'턴');
+ if(f.poison)tags.push('잔불 '+f.poison+' · '+emberLeft(f)+'턴');
+ if(f.erosion?.length)tags.push('침식 '+f.erosion.reduce((sum,r)=>sum+r.rate,0)+' · '+Math.max(...f.erosion.map(r=>r.left))+'턴');
+ return tags.map(t=>'<i>'+t+'</i>').join('')
+}
 function resolveDots(f){
  const amount=Math.min(f.hp,dotDue(f));
  f.hp-=amount;

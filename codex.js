@@ -1,5 +1,5 @@
 "use strict";
-const topics=['물결과 만조','턴과 방어','카드 읽기','상태 효과'];
+const topics=['물결과 만조','턴과 방어','카드 설명','상태 효과'];
 function tideHint(b){
  if(b.tideReady)return '만조 상태 · 첫 카드로 전체 정화 '+b.surge;
  if(b.tide===3)return '충전 완료 · 다음 내 턴에 만조 상태가 돼요.';
@@ -20,7 +20,7 @@ function tidePage(live){
  (practice?rule('이번 턴 · 파도 몰이','콩집게의 어둠을 4만큼 정화하면 3/3이 돼요. 다음 턴 첫 카드인 삼연참에 만조 정화 5가 더해져요.'):rule('만조 상태에서 방패를 쓰면?','태극 방패로 방어 '+(5+(b.boon||0))+'를 얻고, 모든 정령의 어둠을 '+d+'씩 정화해요. 적의 방어가 있으면 먼저 깎아요.'))+
  rule('만조 전용 · 벼락과 등대의 빛','물결 3/3으로 턴을 마치면 손에 든 전용 카드는 다음 턴에도 남아요. <b>만조 상태에서 첫 카드로 한 장만</b> 쓸 수 있어요. 다른 카드를 먼저 쓰면 만조가 끝나요.')+
  rule('남은 물결과 만조','3/3이 되면 더 쌓이지 않아요. 턴이 바뀌어도 물결은 남고, 만조는 카드를 쓸 때까지 유지돼요. 발동 후에는 0/3이 돼요.')+
- rule('충전과 해제','비용이 0인 카드도, 여러 번 정화하는 카드도 한 칸씩 채워요. 만조는 먹물, 꽃가루, 별기린의 힘을 지워요. 퀴즈 쇠약은 남아요. 기본 정화량은 5예요.')
+ rule('충전과 해제','비용이 0인 카드도, 여러 번 정화하는 카드도 한 칸씩 채워요. 만조는 내 먹물과 꽃가루, 별기린의 공격력 증가를 없애요. 퀴즈 쇠약과 보스의 격노는 남아요. 기본 정화량은 5예요.')
 }
 function turnPage(live){
  const b=g.b;
@@ -35,84 +35,170 @@ function turnPage(live){
  rule('정화할 대상 고르기','정화 카드를 누르고 정령을 고르거나 정령에게 카드를 끌어 놓으세요. 골랐던 카드를 다시 누르면 취소돼요. 적이 하나면 바로 써요.')+
  rule('항로와 유물','점선으로 연결된 지점에서 다음 길을 고르세요. ×2는 두 정령을 구하는 곳이에요. 유물은 가진 동안 조건에 맞으면 자동으로 발동해요. 정화를 마칠 때마다 능력 하나를 올려요. 9층에서 강치를 구한 뒤에는 끝없이 올라갈 수 있어요.')
 }
-const emberExample='잔불 4는 이번 턴부터 4 → 3 → 2, 총 9를 정화하고 꺼져요. 잔불을 더해도 남은 턴은 늘지 않아요.';
-const exhaustNote='쓴 카드 한 장만 이번 전투에서 빠져요. 다음 전투에는 다시 쓸 수 있어요.';
+const emberExample='잔불 4는 이번 턴부터 4 → 3 → 2 순서로 총 9를 정화해요. 잔불을 더해도 남은 턴은 늘지 않아요.';
+const exhaustNote='이 카드 한 장은 쓰면 이번 전투에서 빠져요. 다음 전투에 돌아와요.';
+const protect=v=>'이번 턴에 내 방어가 '+v+' 늘어요. 적의 공격을 방어 수치만큼 막고, 남은 방어는 다음 내 턴이 시작될 때 사라져요.';
+const directOne=v=>'정령 하나를 골라 어둠을 '+v+'만큼 줄여요. 정령에게 방어가 있으면 방어부터 줄여요.';
+const weaken=w=>'이번 적 차례부터 '+w+'턴 동안 공격이 약 35% 약해져요. 공격하지 않는 턴도 세요.';
+const emberRule='이번 턴부터 최대 3턴 동안 적이 행동하기 전에 잔불만큼 정화해요. 방어를 무시하고 매번 1 줄어요. 더 붙여도 기간은 그대로예요.';
+const onlyFirst='물결 3/3을 채우고 다음 턴에 만조가 되면 첫 카드로만 쓸 수 있어요.';
 const cardDetails=[
- (v)=>'정령 한 마리의 어둠을 '+v+'만큼 정화해요. 방어가 있으면 먼저 깎아요.',
- (v)=>'지금 방어를 '+v+' 얻어요. 적의 공격을 막고 남은 방어는 다음 내 턴이 시작될 때 사라져요.',
- (v,w)=>'정령 하나를 '+v+'만큼 정화하고 내 방어를 '+w+' 올려요. 방어는 다음 내 턴이 시작되면 사라져요.',
- (v)=>'같은 정령을 '+v+'씩 세 번 정화해요. 정화력과 먹물은 매번 적용돼요. 남은 횟수는 다른 정령에게 넘어가지 않아요.',
- (v)=>'기력을 쓰지 않고 이번 턴에 쓸 기력을 '+v+' 얻어요. 남은 기력은 다음 턴으로 넘어가지 않아요.',
- (v)=>'만조 상태에서 첫 카드로만 쓸 수 있어요. 한 정령을 '+v+'씩 두 번 정화한 뒤, 만조로 모든 정령을 한 번 더 정화해요.',
- (v)=>'지금 방어를 '+v+' 얻어요. 여러 정령의 공격을 차례로 막을 수 있어요. 남은 방어는 다음 내 턴에 사라져요.',
- (v,w)=>'정령 하나를 '+v+'만큼 정화하고 카드 '+w+'장을 뽑아요. 손에 든 카드는 최대 5장이에요.',
- (v)=>'방어를 '+v+' 얻은 뒤, 내 방어 전체만큼 정령 하나를 정화해요. 방어는 그대로 남아요. 원래 방어가 3이면 '+(3+v)+'만큼 정화해요.',
- (v)=>'이번 전투에서 카드로 직접 정화할 때마다 '+v+'씩 더 정화해요. 삼연참에는 세 번 적용돼요. 물결을 채워 발동한 전체 정화와 잔불, 침식에는 적용되지 않아요.',
- (v)=>'만조 상태에서 첫 카드로만 쓸 수 있어요. 이번 만조부터 전투가 끝날 때까지 만조의 전체 정화량이 '+v+'만큼 높아져요.',
- (v,w)=>'한 정령을 즉시 '+v+'만큼 정화하고 잔불 '+w+'를 더해요. 이번 턴부터 최대 3턴 동안 적이 행동하기 전에 잔불만큼 방어를 무시하고 정화해요. 정화할 때마다 잔불이 1 줄어요.',
- (v,w)=>'즉시 내 체력을 최대 '+v+' 회복하고 이번 턴 방어를 '+w+' 얻어요. 체력이 가득 차 있어도 방어는 얻어요.',
- (v,w)=>'정령 하나를 '+v+'만큼 정화하고 그 정령의 공격을 약하게 만들어요. 이번 적 차례부터 '+w+'턴 동안 공격이 약 35% 줄어요. 공격하지 않은 턴도 세요.',
- (v)=>'기력을 쓰지 않고 이번 턴 방어를 '+v+' 얻어요. 물결도 다른 카드처럼 한 칸 채워요.',
- (v)=>'정령 하나를 한 번에 '+v+'만큼 정화해요. 적의 방어가 있으면 먼저 깎아요.',
- (v)=>'한 정령에게 잔불 '+v+'를 더해요. 이번 턴부터 최대 3턴 동안 적이 행동하기 전에 잔불만큼 방어를 무시하고 정화해요. 정화할 때마다 잔불이 1 줄어요.',
- (v)=>'이번 턴부터 3턴 동안 적이 움직이기 직전에 모든 정령을 '+v+'씩 정화해요. 방어를 무시하고 매번 같은 양을 정화해요. 한 마리당 최대 '+(v*3)+'이에요.',
- (v)=>'고른 정령의 잔불을 모두 써서 기본 정화 '+v+'에 잔불 수치의 3배를 더해요. 잔불이 4라면 정화 '+(v+12)+'이 돼요. 잔불이 없어도 쓸 수 있고 해당 정령의 등대불도 꺼져요. 침식은 남아요.',
- (v)=>'이번 턴 방어를 '+v+' 얻고, 내게 묻은 먹물과 꽃가루, 별기린이 쌓은 힘을 지워요. 퀴즈 쇠약과 벼락돛의 다음 턴 기력 감소는 남아요.',
- (v)=>'내 체력이 6 이상일 때만 쓸 수 있어요. 방어와 관계없이 체력 5를 내고 정령 하나를 '+v+'만큼 정화해요.',
- (v)=>'남은 방어를 전부 써요. 정령 하나에 기본 정화 '+v+'와 쓴 방어의 두 배를 더해요. 방어가 8이면 '+(v+16)+'만큼 정화하고 내 방어는 0이 돼요.',
- (v)=>'이번 턴에 쓸 기력을 '+v+' 얻어요. 그 대신 다음 내 턴에만 기력이 1 줄어요. 전투가 끝나면 다음 전투로 넘어가지 않아요.',
- (v)=>'카드를 쓸 때 내 체력이 최대 체력의 절반 이하면 같은 정령을 '+v+'씩 세 번 정화해요. 절반을 넘으면 한 번만 정화해요.',
- (v)=>'지금은 회복하지 않아요. 다음 내 턴부터 세 번, 내 턴이 시작될 때마다 체력을 '+v+'씩 회복해요. 최대 '+(v*3)+' 회복하고, 전투가 끝나면 남은 회복도 사라져요.',
- (v,w)=>'이번 턴 내 방어를 '+v+' 올려요. 이번 적 차례부터 '+w+'턴 동안 모든 정령의 공격이 약 35% 줄어요. 공격하지 않은 턴도 세요.',
- (v)=>'지금 모든 정령을 각각 '+v+'만큼 정화해요. 정령마다 자기 방어부터 줄어들어요.',
- (v)=>'이번 턴부터 최대 3턴 동안 모든 정령에게 매 턴 잔불 '+v+'씩을 더해요. 잔불이 없던 정령은 '+v+' → '+(2*v-1)+' → '+(3*v-2)+' 순서로 정화돼요. 이미 잔불이 있다면 남은 턴 동안만 더해요. 잔불이 꺼지면 등대불도 꺼져요.'
+ directOne,
+ protect,
+ (v,w)=>'정령 하나를 '+v+'만큼 정화하고 내 방어를 '+w+' 올려요. 정령이 전부 막아도 나는 방어를 얻어요.',
+ v=>'정령 하나를 골라 '+v+'씩 3번, 최대 '+(3*v)+'만큼 정화해요. 도중에 구출해도 남은 횟수는 다른 정령에게 넘어가지 않아요.',
+ v=>'이번 턴에 쓸 수 있는 기력이 '+v+' 늘어요. 남은 기력은 다음 턴으로 넘어가지 않아요.',
+ v=>onlyFirst+' 같은 정령을 '+v+'씩 2번 정화한 뒤 만조로 모든 정령을 한 번 더 정화해요.',
+ protect,
+ (v,w)=>'정령 하나를 '+v+'만큼 정화한 뒤 카드 '+w+'장을 뽑아요. 손에는 최대 5장까지 들 수 있어요.',
+ v=>'내 방어를 '+v+' 올린 다음, 모인 방어만큼 정령 하나를 정화해요. 정화한 뒤에도 내 방어는 그대로 남아요.',
+ v=>'이번 전투가 끝날 때까지 카드로 직접 정화할 때마다 '+v+'씩 더 정화해요. 연속 정화는 매번 늘어요. 잔불, 침식, 만조의 정화량은 그대로예요.',
+ v=>onlyFirst+' 이번 만조부터 전투가 끝날 때까지 만조가 올 때마다 모든 정령을 '+v+'씩 더 정화해요.',
+ (v,w)=>'정령 하나를 지금 '+v+'만큼 정화하고 그 정령의 잔불을 '+w+'만큼 늘려요. '+emberRule,
+ (v,w)=>'내 체력을 최대 '+v+'만큼 회복하고 이번 턴 방어를 '+w+' 얻어요. 체력이 가득 차 있어도 방어는 얻어요.',
+ (v,w)=>'정령 하나를 '+v+'만큼 정화해요. 그 정령은 이번 적 차례부터 '+w+'턴 동안 공격이 약 35% 약해져요. 공격하지 않는 턴도 세요.',
+ v=>'기력을 쓰지 않고 이번 턴 내 방어를 '+v+' 올려요. 남은 방어는 다음 내 턴이 시작될 때 사라져요.',
+ directOne,
+ v=>'정령 하나의 잔불을 '+v+'만큼 늘려요. '+emberRule,
+ v=>'모든 정령에게 침식을 걸어요. 이번 턴부터 3턴 동안 적이 행동하기 전에 방어를 무시하고 매번 '+v+'씩 정화해요. 정령 하나당 총 '+(3*v)+'만큼 정화해요.',
+ v=>'선택한 정령의 잔불을 전부 써요. 기본 정화 '+v+'에 잔불 수치의 3배를 더해 한 번에 정화해요. 그 정령의 등대불도 꺼져요. 침식은 남아요.',
+ v=>'이번 턴 내 방어가 '+v+' 늘어요. 내 정화량을 줄이는 먹물과 내 체력을 깎는 꽃가루를 없애요. 별기린이 올린 공격력도 원래대로 돌려요.',
+ v=>'내 체력이 6 이상일 때만 쓸 수 있어요. 내 체력을 5 써서 정령 하나를 '+v+'만큼 정화해요. 내 방어로 체력 소모를 막을 수 없어요.',
+ v=>'내 방어를 전부 써서 정령 하나를 정화해요. 기본 정화 '+v+'에 쓴 방어의 2배를 더해요. 쓰고 나면 내 방어는 0이 돼요.',
+ v=>'이번 턴에 기력을 '+v+' 얻고, 다음 턴은 기력이 1 줄어든 채로 시작해요. 기력은 최소 1로 시작해요. 전투가 끝나면 다음 전투에는 영향이 없어요.',
+ v=>'내 체력이 절반을 넘으면 한 정령을 '+v+'만큼 한 번 정화해요. 절반 이하면 같은 정령을 '+v+'씩 3번, 총 '+(v*3)+'만큼 정화해요.',
+ v=>'다음 내 턴부터 3번, 내 턴이 시작될 때마다 체력을 최대 '+v+'씩 회복해요. 이번 턴에는 회복하지 않아요. 전투가 끝나면 남은 회복도 사라져요.',
+ (v,w)=>'이번 턴 내 방어를 '+v+' 올리고 모든 적의 공격을 약화해요. '+weaken(w),
+ v=>'모든 정령을 한 번에 '+v+'씩 정화해요. 정령마다 자기 방어부터 줄어들어요.',
+ v=>'이번 턴부터 최대 3턴 동안 모든 정령에게 매 턴 잔불을 '+v+'씩 더해요. 적이 행동하기 전에 방어를 무시하고 잔불만큼 정화해요. 이미 잔불이 있다면 남은 턴 동안만 더하고, 잔불이 꺼지면 등대불도 꺼져요.'
 ];
 function explainCard(c,live=false){
  const id=c%CARD_COUNT,[a,b]=valuesFor(c,live?g.b.boon:0);
  const direct=live&&[0,2,3,5,7,11,13,15,20,23,26].includes(id);
- let line=cardDetails[id](direct?directAmount(a):a,b);
- if(live&&id===8)line='지금 방어 '+g.b.block+'에 '+a+'을 더한 뒤, 쌓인 방어만큼 정령 하나를 정화해요. 방어는 그대로 남아요.';
- if(live&&id===21)line='지금 방어 '+g.b.block+'을 전부 써요. 기본 정화 '+a+'에 방어의 두 배를 더하고 정화력과 먹물을 적용해요.';
- if(live&&id===18)line='선택한 정령의 잔불을 모두 써요. 기본 정화 '+a+'에 잔불의 세 배를 더하고 정화력과 먹물을 적용해요. 해당 정령의 등대불도 꺼져요. 침식은 남아요.';
- if(live&&id===10)line+=' 만조 정화량이 '+g.b.surge+'에서 '+(g.b.surge+a)+'으로 올라가요.';
- if(live&&id===9)line+=' 정화력이 '+g.b.power+'에서 '+(g.b.power+a)+'으로 올라가요.';
- if(live&&id===23)line+=' 현재 기준으로 체력 '+Math.floor(g.max/2)+' 이하일 때 한 번에 세 번 정화해요.';
- if(live&&id===18&&living(g.b).length>1)line+=' '+living(g.b).map(f=>beasts[f.id][0]+' 정화 '+directAmount(a+3*f.poison)).join(' · ');
- return line
+ return cardDetails[id](direct?directAmount(a):a,b)
 }
-function cardSummary(c){return (tideOnly(c)?'만조 전용 · ':'')+cardLabel(c).replaceAll('\n',' · ')}
+function cardExample(c){
+ const [v,w]=valuesFor(c);
+ switch(c%CARD_COUNT){
+ case 1:case 6:case 14:return '적의 공격이 '+(v+3)+'이고 내 방어가 '+v+'이면 체력이 3 줄어요.';
+ case 3:return '정화력 +2가 있으면 한 번에 '+(v+2)+'씩, 3번에 총 '+(3*(v+2))+'만큼 정화해요.';
+ case 5:return '만조 정화가 5라면 선택한 정령은 최대 '+(2*v+5)+', 나머지는 각각 5만큼 정화돼요.';
+ case 7:return '이 카드를 쓰면 손에 한 자리가 생겨요. 뽑을 카드가 없으면 버린 카드를 섞어 다시 뽑아요.';
+ case 8:return '방어가 3이면 3 + '+v+' = '+(3+v)+'만큼 정화하고, 방어도 '+(3+v)+' 남아요.';
+ case 9:return '삼연참의 정화 5 × 3회가 '+(5+v)+' × 3회로 바뀌어요.';
+ case 10:return '기본 만조가 5라면 이번 만조부터 매번 '+(5+v)+'씩 정화해요. 매 턴 더 커지지는 않아요.';
+ case 11:case 16:{const n=c%CARD_COUNT===11?w:v;return '처음 붙인 잔불이 '+n+'이면 '+n+' → '+(n-1)+' → '+(n-2)+' 순서로 총 '+(n*3-3)+'만큼 정화하고 꺼져요.'}
+ case 13:return '내가 쓴 먹물 분사는 적의 공격을 줄여요. 적이 내게 묻힌 먹물은 내 직접 정화량을 줄여요.';
+ case 17:return '침식은 3턴 내내 정화량이 같아요. 잔불과 함께 걸어도 각각 정화해요.';
+ case 18:return '잔불이 4라면 '+v+' + 4 × 3 = '+(v+12)+'만큼 정화해요. 잔불이 없어도 기본 정화는 쓸 수 있어요.';
+ case 19:return '지울 효과가 없어도 방어는 얻어요. 퀴즈 쇠약과 보스의 격노, 적에게 건 약화와 잔불, 침식은 남아요.';
+ case 20:return '내 체력이 6이면 쓰고 나서 1이 남아요. 체력이 5 이하면 쓸 수 없어요.';
+ case 21:return '방어가 8이면 '+v+' + 8 × 2 = '+(v+16)+'만큼 정화해요. 적의 공격을 막으려면 방어를 다시 쌓아야 해요.';
+ case 22:return '기력이 3일 때 쓰면 지금 '+(3+v)+'까지 늘어나고 다음 턴은 2로 시작해요.';
+ case 23:return '최대 체력이 64라면 체력 32까지는 3번, 33부터는 1번 정화해요.';
+ case 24:return '3번 모두 회복하면 최대 '+(3*v)+'까지 회복해요. 최대 체력을 넘길 수 없어요.';
+ case 25:return '약화는 적의 공격을 줄여요. 적의 방어와 어둠은 그대로예요.';
+ case 27:return '잔불이 없었다면 '+v+' → '+(2*v-1)+' → '+(3*v-2)+' 순서로 정화해요. 매번 잔불이 1 줄고 다음 정화 전에 '+v+'만큼 더 붙어요.';
+ default:return ''
+ }
+}
+// Only the three effects cleared in play(). Do not include weakness, rage or ongoing purifications.
+function cleanseNames(b){
+ return [b.ink&&'내 먹물',b.pollen&&'내 꽃가루',b.fury&&'별기린의 공격력 +'+b.fury].filter(Boolean)
+}
+function previewCard(c){
+ const id=c%CARD_COUNT,b=g.b,[v,w]=valuesFor(c,b.boon);
+ const foes=living(b),after=b.block+v;
+ const result=[];
+ if(tideLocked(b,c))return tideNotice(b);
+ if(id===20&&g.hp<=5)return '체력이 6 이상이어야 해요. 지금은 쓸 수 없어요.';
+ if(cards[id][2]>b.energy)return '기력이 '+(cards[id][2]-b.energy)+' 더 필요해요.';
+ switch(id){
+ case 1:case 6:case 14:case 19:case 25:
+  result.push('내 방어 '+b.block+' → '+after);
+  if(id===19){
+   const list=cleanseNames(b);
+   result.push(list.length?'지금 해제할 효과　'+list.join(', '):'지금 해제할 효과는 없어요.')
+  }break;
+ case 2:result.push('내 방어 '+b.block+' → '+(b.block+w));break;
+ case 4:case 22:result.push('내 기력 '+b.energy+' → '+(b.energy+v));break;
+ case 7:result.push('카드 '+Math.min(w,6-b.hand.length,b.draw.length+b.discard.length)+'장 뽑기');break;
+ case 8:result.push('내 방어 '+b.block+' → '+after+' 유지 · 정화 '+directAmount(after));break;
+ case 9:result.push('내 정화력 '+b.power+' → '+(b.power+v));break;
+ case 12:result.push('내 체력 '+g.hp+' → '+Math.min(g.max,g.hp+v)+' · 방어 '+b.block+' → '+(b.block+w));break;
+ case 18:result.push(foes.map((f,i)=>(foes.length>1?(i+1)+'. ':'')+beasts[f.id][0]+' 잔불 '+f.poison+' → 정화 '+directAmount(v+3*f.poison)).join(' / '));break;
+ case 20:result.push('내 체력 '+g.hp+' → '+(g.hp-5));break;
+ case 21:result.push('내 방어 '+b.block+' → 0 · 정화 '+directAmount(v+2*b.block));break;
+ case 23:result.push('내 체력 '+g.hp+'/'+g.max+' · '+Math.floor(g.max/2)+' 이하면 3회 · 지금 '+(g.hp*2<=g.max?'3회':'1회'));break;
+ case 24:result.push((b.turn+1)+'~'+(b.turn+3)+'턴 시작 때 회복');break;
+ case 11:case 16:case 27:
+  result.push(foes.map((f,i)=>{
+   const copy={...f};ignite(copy,id===11?w:v,id===27);
+   return (foes.length>1?(i+1)+'. '+beasts[f.id][0]+' ':'')+'잔불 '+emberSequence(copy)
+  }).join(' / '));break;
+ }
+ if(id===19&&(b.boon<0||foes.some(f=>f.weak||f.poison||f.erosion?.length))){
+  const keep=[b.boon<0&&'내 쇠약',foes.some(f=>f.weak)&&'적의 약화',foes.some(f=>f.poison)&&'잔불',foes.some(f=>f.erosion?.length)&&'침식'].filter(Boolean);
+  result.push(keep.join(', ')+' 유지')
+ }
+ if(canUseTide(b))result.push(id===10?'만조 정화 '+b.surge+' → '+(b.surge+v):'이어서 만조로 전체 정화 '+b.surge);
+ return result.join(' · ')
+}
+function cardSummary(c){
+ const id=c%CARD_COUNT,[v,w]=valuesFor(c);
+ const full={
+  8:'내 방어 +'+v+' 후 내 방어만큼 한 정령 정화 · 방어 유지',
+  9:'전투가 끝날 때까지 직접 정화량 +'+v,
+  11:'한 정령을 '+v+'만큼 정화 · 잔불 +'+w+' (최대 3턴)',
+  13:'한 정령을 '+v+'만큼 정화 · 그 적의 공격을 '+w+'턴간 약화',
+  16:'한 정령에게 잔불 +'+v+' · 최대 3턴 동안 적 행동 전 정화',
+  17:'모든 정령에게 침식 · 방어를 무시하고 3턴간 매 턴 '+v+'씩 정화',
+  18:'한 정령의 잔불 전부 소모 · 정화 '+v+' + 잔불의 3배',
+  19:'내 방어 +'+v+' · 내 먹물과 꽃가루 해제 · 별기린의 공격력 증가 해제',
+  21:'내 방어 전부 소모 · 정화 '+v+' + 쓴 방어의 2배',
+  23:'한 정령을 '+v+'만큼 정화 · 내 체력이 절반 이하면 3회',
+  25:'내 방어 +'+v+' · 모든 적의 공격을 '+w+'턴간 약화',
+  27:'모든 정령에게 매 턴 잔불 +'+v+' (최대 3턴)'
+ };
+ return (tideOnly(c)?'만조 전용 · ':'')+(full[id]||cardLabel(c).replaceAll('\n',' · '))
+}
 function cardPage(live){
- const choices=sub==='gift'?[]:sub==='deck'?g.deck:sub==='draw'?g.b.draw:sub==='discard'?g.b.discard:g.phase==='reward'&&!atHome?g.offers:g.phase==='shop'&&!atHome?g.shop.filter(c=>c!=null):live?g.b.hand:[];
+ const hand=live&&!sub;
+ const choices=sub==='gift'?[]:sub==='deck'||sub==='upgrade'||sub==='remove'?g.deck:sub==='draw'?g.b.draw:sub==='discard'?g.b.discard:g.phase==='reward'&&!atHome?g.offers:g.phase==='shop'&&!atHome?g.shop.filter(c=>c!=null):hand?g.b.hand:[];
  const ids=[...new Set([...choices.map(c=>c%CARD_COUNT),...cards.map((_,i)=>i)])];
- return '<p>카드 이름을 누르면 사용 조건과 강화 효과가 보여요. <b>소멸</b>은 '+exhaustNote+'</p>'+
+ return '<p>'+(hand?'카드를 길게 누르면 전투 중에도 효과를 볼 수 있어요. ':'')+'이름을 눌러 <b>사용 방법과 강화 효과</b>를 확인하세요.</p>'+
  ids.map((id,i)=>{
-  const [name,,cost]=cards[id],plus=id+CARD_COUNT;
-  return '<details '+(i===0?'open':'')+'><summary><img src="c'+id+'.webp" alt="">'+name+'<span>기력 '+cost+'</span></summary><div>'+explainCard(id)+
-    ([11,16].includes(id)?'<p class="emberNote">'+emberExample+'</p>':'')+
-    (id===10?'<p class="emberNote">기본 만조가 5라면 이 카드를 쓴 순간부터 10씩 정화해요. 다음 만조도 10이에요.</p>':'')+
-    '<small>기본　'+cardSummary(id)+'<br>강화　'+cardSummary(plus)+'</small>'+
-    (exhausts(id)?'<small>소멸 · 다음 전투에 돌아와요.</small>':'')+'</div></details>'
+  const [name,,cost]=cards[id],plus=id+CARD_COUNT,example=cardExample(id);
+  const held=hand?[...new Set(choices.filter(c=>c%CARD_COUNT===id))]:[];
+  const now=held.map(c=>{const preview=previewCard(c);return '<p class="nowCard"><b>현재 손패'+(c>=CARD_COUNT?' · 강화':'')+'</b> '+battleText(c).replaceAll('\n',' · ')+(preview?'<br>'+preview:'')+'</p>'}).join('');
+  return '<details '+(i===0?'open':'')+'><summary><img src="c'+id+'.webp" alt="">'+name+'<span>기력 '+cost+'</span></summary><div>'+now+
+   '<p class="cardBody"><b>기본 효과</b> '+explainCard(id)+'</p>'+
+   (example?'<p class="emberNote">'+example+'</p>':'')+
+   '<small class="compare"><b>기본</b><span>'+cardSummary(id)+'</span><b>강화</b><span>'+cardSummary(plus)+'</span></small>'+
+   (exhausts(id)?'<small>소멸 · '+exhaustNote+'</small>':'')+'</div></details>'
  }).join('')+
- rule('손에 든 카드','잠긴 만조 전용 카드를 누르면 사용 조건이 보여요. 카드를 길게 누르면 효과를 읽을 수 있어요. 정화력과 먹물은 손패 숫자에 이미 반영돼요. 정령의 방어와 만조 추가 정화는 따로 계산해요.')+
+ rule('카드를 길게 눌러 보세요','지금 쓸 때의 효과를 볼 수 있어요. 손패 숫자는 정화력, 먹물, 퀴즈 결과를 반영해요. 적의 방어와 만조로 더해지는 전체 정화는 따로 계산해요.')+
  rule('덱과 손패','내 카드 전체가 덱, 지금 손에 든 카드가 손패예요. 턴이 끝나면 남은 손패를 버려요. 단, 물결이 3/3이면 만조 전용 카드는 손에 남아요. 뽑을 카드가 없으면 버린 카드를 섞어 다시 뽑아요.')+
  rule('강화와 제거','쉼터에서 강화한 카드는 이름에 +가 붙어요. 상점에서 제거한 카드는 이번 항해 동안 덱에서 빠져요.')
 }
 function effectsPage(live){
  const b=g.b,active=live?[
- b.debt&&'다음 기력 −'+b.debt,...(b.regen||[]).map(r=>'회복 '+r.rate+' · '+r.left+'턴'),b.boon&&(b.boon>0?'축복 +1':'쇠약 −1'),b.power&&'내 정화력 +'+b.power,b.ink&&'먹물 1턴',b.pollen&&'꽃가루 '+b.pollen+'턴',b.fury&&'적의 힘 +'+b.fury,
+ b.debt&&'다음 턴 내 기력 −'+b.debt,...(b.regen||[]).map(r=>'회복 '+r.rate+' · '+r.left+'턴'),b.boon&&(b.boon>0?'축복 +1':'쇠약 −1'),b.power&&'내 정화력 +'+b.power,b.ink&&'내 먹물 1턴',b.pollen&&'내 꽃가루 '+b.pollen+'턴',b.fury&&'별기린 공격력 +'+b.fury,
  ...(b.pack||[b]).filter(f=>f.hp).flatMap(f=>[f.weak&&beasts[f.id][0]+' 약화 '+f.weak+'턴',...(f.erosion||[]).map(r=>beasts[f.id][0]+' 침식 '+r.rate+' · '+r.left+'턴'),f.poison&&beasts[f.id][0]+' 잔불 '+f.poison+' · '+emberLeft(f)+'턴 남음',[4,13].includes(f.id)&&f.armor&&'가시 2'])].filter(Boolean):[];
  return (live?'<h3>'+(active.join(' · ')||'지금 걸린 상태 효과가 없어요')+'</h3>':'')+
+ rule('조개결계와 만조로 지우는 효과','<b>내게 걸린 효과</b>　먹물, 꽃가루<br><b>적이 얻은 효과</b>　별기린의 공격력 증가<br>내 퀴즈 쇠약과 적의 격노는 남아요. 적에게 걸어 둔 약화, 잔불, 침식도 그대로예요.')+
  rule('퀴즈 · 축복과 쇠약','축복은 카드의 정화량, 방어, 회복, 기력 획득, 뽑기, 잔불, 침식, 약화 기간과 강화량을 1씩 높여요. 비용과 정화 횟수는 같고 손패는 최대 5장이에요. 쇠약은 직접 정화량과 카드 방어를 1씩 낮춰요. 손패에 바뀐 수치가 표시되고 전투가 끝나면 사라져요.')+
- rule('정화력과 힘','내 정화력이 2 오르면 정화 5 × 3이 7 × 3이 돼요. 만조와 잔불은 그대로예요. 별기린이 어둠을 늘리며 쌓은 힘은 만조로 지울 수 있어요.')+
+ rule('내 정화력 · 직접 정화할 때마다 적용','정화력이 2 오르면 정화 5 × 3회가 7 × 3회가 돼요. 만조, 잔불, 침식은 그대로예요.')+
+ rule('별기린의 공격력 증가','별기린이 별빛 개화를 쓰면 공격력이 2 올라요. 조개결계나 만조로 그동안 올라간 공격력을 없앨 수 있어요.')+
  rule('잔불 · 최대 3턴','이번 턴부터 적이 행동하기 전에 방어를 무시하고 잔불만큼 정화해요. 매번 잔불이 1 줄고, 0이 되거나 3턴이 지나면 꺼져요. '+emberExample+' 어둠이 0이 된 정령은 공격하지 않아요.')+
  rule('침식 · 3턴 지속','침식 2는 방어를 무시하고 3턴 동안 매 턴 2씩 정화해요. 잔불과 침식이 함께 있으면 둘 다 적용돼요.')+
  rule('위험과 보상','붉은 맹세는 내 체력 5를 쓰고, 방패쇄도는 방어를 모두 소모해요. 벼락돛은 다음 턴의 기력 1을 미리 써요.')+
  rule('한기 · 흡수 · 가시꽃','찬물살은 다음 기력을 1 줄이고 그림자 흡수는 잃은 체력만큼 어둠을 최대 8 늘려요. 가시꽃은 꽃가루를 남겨요. 공격을 완전히 막으면 셋 모두 피할 수 있어요.')+
- rule('약화 · 적의 공격 감소','적이 주는 공격 피해가 약 35% 줄어요. 약화 2턴은 이번 적 차례와 다음 적 차례에 적용돼요. 공격 표시에 이미 반영돼요.')+
- rule('먹물 · 정화량 감소','이번 턴 직접 정화량이 2씩 줄어요. 만조가 터지면 씻겨 나가요.')+
- rule('꽃가루 · 지속 피해','내 턴이 끝날 때 방어를 무시하고 체력을 2씩 잃어요. 만조로 남은 꽃가루를 지울 수 있어요.')+
+ rule('약화 · 적에게 걸려요','먹물 분사 카드와 강치의 숨으로 적의 공격을 약 35% 줄여요. 약화 2턴은 이번 적 차례와 다음 적 차례에 적용돼요. 공격 표시에 이미 반영돼요.')+
+ rule('먹물 · 내 정화량 감소','적이 내게 먹물을 묻힌 뒤 한 턴 동안 직접 정화할 때마다 정화량이 2 줄어요. 조개결계나 만조로 지울 수 있어요.')+
+ rule('꽃가루 · 내 체력 감소','다음 두 번의 내 턴이 끝날 때마다 방어를 무시하고 체력을 2씩 잃어요. 조개결계나 만조로 지울 수 있어요.')+
  rule('가시 · 반격','고비깨비나 가시복실에게 방어가 남아 있을 때 직접 정화하면 카드 한 장당 피해 2를 돌려받아요. 내 방어로 막을 수 있어요.')+
- rule('격노 · 강치 수호령과 잔영','어둠이 절반 이하가 되면 공격이 3 강해져요. 만조로도 사라지지 않아요.')+
+ rule('격노 · 강치 수호령과 잔영','어둠이 절반 이하가 되면 공격이 3 강해져요. 조개결계와 만조를 써도 격노는 남아요.')+
  rule('물결 감소','바람괭이의 날갯바람으로 체력이 줄면 물결을 한 칸 잃어요. 방어로 전부 막거나 3칸을 채웠다면 유지돼요.')
 }
 function showRules(page=0){
@@ -135,7 +221,11 @@ function readHandCard(el){
  const handIndex=Number(el.dataset.do.split(':')[1]),c=g.b.hand[handIndex];
  if(c==null)return;
  const id=c%CARD_COUNT,[name,,cost]=cards[id],panel=$('readCard');
- panel.innerHTML='<b>'+name+(c>=CARD_COUNT?'+':'')+'　·　기력 '+cost+'</b><span>'+(tideLocked(g.b,c)?tideNotice(g.b)+'<br>효과　':'지금　')+battleText(c).replaceAll('\n',' · ')+'</span><strong>사용 방법</strong> '+explainCard(c,true)+(exhausts(id)?'<small>소멸 · 다음 전투에 다시 쓸 수 있어요.</small>':'');
+ const now=previewCard(c);
+ panel.innerHTML='<b>'+name+(c>=CARD_COUNT?'+':'')+'　·　기력 '+cost+'</b>'+
+  (now?'<span>'+now+'</span>':'')+explainCard(c,true)+
+  (exhausts(id)?'<small>소멸 · 다음 전투에 돌아와요.</small>':'')+
+  '<small class="readOnly">손을 떼면 설명이 닫혀요. 카드는 쓰지 않아요.</small>';
  panel.hidden=false
 }
 function cardText(c,inHand=false){return cardLabel(c,inHand)}

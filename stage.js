@@ -62,11 +62,12 @@ function castCard(i){
   el.setPointerCapture(e.pointerId);
   stopAutoEnd();
   drag={el,id:e.pointerId,x:e.clientX,y:e.clientY};
-  drag.timer=setTimeout(()=>{if(drag&&!drag.moved){drag.peek=true;readHandCard(el);el.classList.add('peek');sound('tap')}},280)
+  drag.timer=setTimeout(()=>{if(drag&&!drag.moved){drag.peek=true;readHandCard(el);el.classList.add('peek');sound('tap')}},350)
  });
  hand.addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.id)return;
-  if(drag.el.classList.contains('tideLock'))return;
+  // Once the description is open this gesture only reads. Sliding the finger must not play the card.
+  if(drag.peek||drag.el.hasAttribute('aria-disabled'))return;
   let d=drag,x=e.clientX-d.x,y=e.clientY-d.y;
   if(!d.moved&&Math.hypot(x,y)<10)return;
   d.moved=true;document.getElementById("readCard").hidden=true;clearTimeout(d.timer);

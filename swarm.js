@@ -4,7 +4,7 @@ const hatchlings=[
  ['콩집게',18,[4,0,7],['톡 집기','집게 방패','돌진'],1,'집게 방패로 방어를 5 얻고, 다음 턴에 돌진해요.'],
  ['솜괭이',13,[4,5,6],['쌍부리','날개치기','쌍부리'],2,'쌍부리는 두 번 물어요. 두 타격의 합만큼 방어를 준비하세요.'],
  ['이슬송이',12,[3,0,5],['꽃씨탄','이슬 나눔','줄기 채찍'],3,'두 번째 턴부터 세 턴마다 아직 정화되지 않은 동료들의 어둠을 4씩 늘려요.'],
- ['먹방울',14,[3,4,5],['먹물 방울','촉수치기','물총'],6,'먹물 방울에 체력이 줄면 다음 턴에 직접 정화량이 2씩 줄어요. 만조로 씻어낼 수 있어요.'],
+ ['먹방울',14,[3,4,5],['먹물 방울','촉수치기','물총'],6,'먹물 방울에 체력이 줄면 다음 턴에 직접 정화량이 2씩 줄어요. 조개결계나 만조로 씻어낼 수 있어요.'],
  ['가시복실',15,[3,0,7],['물방울','가시 팽창','몸통박치기'],8,'가시 팽창으로 방어를 5 얻어요. 방어가 남아 있을 때 직접 정화하면 가시 피해 2를 받아요.','복어','독도 주변 바다에서 볼 수 있는 물고기예요. 위협을 느끼면 몸을 부풀려요.'],
  ['금꼬리',17,[0,9,4],['물살 모으기','급류 돌진','꼬리치기'],2,'첫 턴에 방어를 5 쌓고 다음 턴에 세게 돌진해요.','방어','날렵한 몸과 노란 꼬리를 가진 바닷물고기예요. 독도 주변 바다에서 볼 수 있어요.'],
  ['노을잠이',11,[6,3,3],['삼단 찌르기','바람침','바람침'],2,'삼단 찌르기로 세 번 연속 공격해요. 어둠이 적으니 먼저 정화해 보세요.','된장잠자리','황갈색 몸을 가진 잠자리예요. 바다를 가로지를 만큼 먼 거리를 날 수 있어요.'],
@@ -99,7 +99,7 @@ function opponentList(){
  if(!b.pack){$('mobLine').innerHTML='';actor(false);return}
  $('mobLine').innerHTML=b.pack.map((f,i)=>{
   if(!f.hp)return '';
-  const a=plans(f),name=beasts[f.id][0],info=[f.armor?(f.id===13?'가시 2 · 방어 ':'방어 ')+f.armor:'',f.weak?'약화 '+f.weak:'',dotDue(f)?dotName(f):''].filter(Boolean).join(' · ');
+  const a=plans(f),name=beasts[f.id][0],info=foeTags(f);
   return `<button id="mob${i}" data-do="target:${i}" class="minor pos${i} species${f.id}" aria-label="${name} 어둠 ${f.hp}, ${packText(f)}">
     <span class="tell ${a.d?'':'buff'}" title="${packText(f)}">${a.skip?'정화 예정':icon(a.shield||a.team?'shield':a.heal?'heart':'sword')+'<span>'+a.name+'</span><strong>'+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d|| (a.heal?'+4':a.team?'+3':'+5'))+'</strong>'}</span>
     <span class="unit"><img draggable="false" src="s${f.id}.webp" alt=""></span>
