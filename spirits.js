@@ -208,7 +208,7 @@ function showHazard(h,kind){
 }
 function showDots(e){
  const who=e.i==null?'foe':'mob'+e.i;
- const caption=[e.embers?'잔불 정화 '+e.embers:'',e.water?'침식 정화 '+e.water:''].filter(Boolean).join('\n');
+ const caption=[e.embers?'잔불 정화 '+e.embers:'',e.water?'침식 정화 '+e.water:'',e.expired?'잔불 종료':''].filter(Boolean).join('\n');
  const kind=e.embers?'ember':'rain',color=strikeSigns[kind][0];
  sound(kind);
  if(e.embers&&e.water){const [x,y]=strikePoint(who);strikeMark(x+3,y+3,'rain')}

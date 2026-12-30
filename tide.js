@@ -1,7 +1,9 @@
 "use strict";
 // Only the original sixteen cards used the old +16 upgrade marker.
 function upgradeSave(run){
- if(!run||run.cardVersion===16)return;
+ if(!run)return;
+ migrateEmbers(run.b);
+ if(run.cardVersion===16)return;
  for(const pack of [run.deck,run.offers,run.shop,run.b?.hand,run.b?.draw,run.b?.discard,run.b?.gone]){
   if(!Array.isArray(pack))continue;
   for(let i=0;i<pack.length;i++)if(pack[i]>=16)pack[i]+=CARD_COUNT-16
@@ -16,26 +18,86 @@ function offerCards(n){
  return mix([old.shift(),added.shift(),...mix([...old,...added]).slice(0,n-2)])
 }
 const living=b=>(b.pack||[b]).filter(f=>f.hp>0);
-const dotDue=f=>(f.poison||0)+(g.b.lamp||0)+(f.erosion||[]).reduce((sum,r)=>sum+r.rate,0);
+// The first application starts a three-action window. Adding strength cannot restart it.
+const EMBER_LIMIT=3;
+function clearEmbers(f){
+ f.poison=0;f.emberTurns=0;f.emberFuel=0
+}
+function ignite(f,n,continuous=false){
+ if(f.hp<=0||n<=0)return;
+ f.emberTurns=f.poison?emberLeft(f):EMBER_LIMIT;
+ f.poison=(f.poison||0)+n;
+ if(continuous)f.emberFuel=(f.emberFuel||0)+n
+}
+function migrateEmbers(b){
+ if(!b)return;
+ for(const f of b.pack||[b]){
+  if(!f.hp){clearEmbers(f);continue}
+  if(b.lamp)ignite(f,b.lamp,true);
+  if(f.poison>0){
+   if(!Number.isInteger(f.emberTurns)||f.emberTurns<1||f.emberTurns>EMBER_LIMIT)f.emberTurns=EMBER_LIMIT
+  }else clearEmbers(f)
+ }
+ delete b.lamp
+}
+function emberLeft(f){
+ if(!f.poison)return 0;
+ const cap=f.emberTurns??EMBER_LIMIT;
+ return f.emberFuel?cap:Math.min(cap,f.poison)
+}
+const dotDue=f=>(f.poison||0)+(f.erosion||[]).reduce((sum,r)=>sum+r.rate,0);
 function dotEvent(f){
- const oldArmor=f.armor,embers=Math.min(f.hp,(f.poison||0)+(g.b.lamp||0));
+ const oldArmor=f.armor,embers=Math.min(f.hp,f.poison||0);
  const poison=resolveDots(f);
- return {poison,embers,water:poison-embers,remaining:f.hp,max:f.max,oldArmor,dead:!f.hp}
+ return {poison,embers,water:poison-embers,remaining:f.hp,max:f.max,oldArmor,dead:!f.hp,expired:embers>0&&!f.poison&&f.hp>0}
 }
 function dotName(f){
- const amount=Math.min(f.hp,dotDue(f));
- return ((f.erosion||[]).length?(f.poison||g.b.lamp?'지속 ':'침식 '):'잔불 ')+amount
+ const a=[];
+ if(f.poison)a.push('잔불 '+f.poison+' · '+emberLeft(f)+'턴');
+ if(f.erosion?.length)a.push('침식 '+f.erosion.reduce((sum,r)=>sum+r.rate,0));
+ return a.join(' / ')
 }
 function resolveDots(f){
  const amount=Math.min(f.hp,dotDue(f));
  f.hp-=amount;
- f.poison=Math.max(0,(f.poison||0)+(g.b.lamp||0)-1);
+ if(f.poison>0){
+  f.emberTurns=(f.emberTurns??EMBER_LIMIT)-1;
+  if(!f.hp||f.emberTurns<=0)clearEmbers(f);
+  else{
+   f.poison=f.poison-1+(f.emberFuel||0);
+   if(f.poison<=0)clearEmbers(f)
+  }
+ }
  f.erosion=(f.erosion||[]).filter(r=>--r.left>0);
  return amount
 }
+function emberSequence(f){
+ return Array.from({length:emberLeft(f)},(_,i)=>f.poison+i*((f.emberFuel||0)-1)).join(' → ')
+}
 function dotInfo(f){
- const fragments=[f.poison&&'잔불 '+f.poison,g.b.lamp&&'등대불 +'+g.b.lamp,...(f.erosion||[]).map(e=>'침식 '+e.rate+' · '+e.left+'턴')].filter(Boolean);
- return fragments.length?'<div class="dotRead">'+fragments.join(' / ')+'<br>적 행동 전 방어를 무시하고 '+Math.min(f.hp,dotDue(f))+' 정화'+(f.poison||g.b.lamp?'<br>잔불은 정화한 뒤 1씩 줄어요.':'')+'</div>':''
+ const lines=[];
+ if(f.poison){
+  lines.push('잔불 '+emberLeft(f)+'턴 남음 · 이번 턴부터 '+emberSequence(f));
+  if(f.emberFuel)lines.push('등대불이 더하는 잔불 '+f.emberFuel+' 포함');
+  lines.push('잔불을 더해도 남은 턴은 그대로예요.')
+ }
+ for(const r of f.erosion||[])lines.push('침식 '+r.left+'턴 남음 · 매 턴 '+r.rate);
+ return lines.length?'<div class="dotRead">'+lines.join('<br>')+'<br>이번 적 행동 전 방어를 무시하고 '+Math.min(f.hp,dotDue(f))+' 정화</div>':''
+}
+// A charged meter is not yet high tide. Only the next turn's first play qualifies.
+const tideOnly=c=>c%CARD_COUNT===5||c%CARD_COUNT===10;
+const canUseTide=b=>b.tide===3&&b.tideReady===true;
+const tideLocked=(b,c)=>tideOnly(c)&&!canUseTide(b);
+function tideNotice(b){
+ return b.tide===3?'충전 완료 · 다음 턴 첫 카드로 쓰세요.':'만조 전용 · 물결 3/3을 채운 다음 턴에 먼저 쓰세요.'
+}
+function finishHand(b){
+ const keep=[];
+ for(const c of b.hand){
+  if(b.tide===3&&tideOnly(c))keep.push(c);
+  else b.discard.push(c)
+ }
+ b.hand=keep;b.turn++;beginTurn()
 }
 // Determine variants only from saved combat state, never reroll an announced attack.
 function extraMove(f,slot){

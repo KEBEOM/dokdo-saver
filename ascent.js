@@ -18,7 +18,7 @@ function statLine(){
  return '<div class="statLine">'+growthStats.map(([key,name])=>'<span>'+name+' <b>'+attribute(key)+'</b></span>').join('')+'</div>'
 }
 function canRemove(i){
- return g.deck.some((c,j)=>j!==i&&[0,2,3,5,7,8,11,13,15,16,17,18,21,23,26].includes(c%CARD_COUNT))
+ return g.deck.some((c,j)=>j!==i&&[0,2,3,7,8,11,13,15,16,17,18,21,23,26].includes(c%CARD_COUNT))
 }
 function growth(){
  const ascent=g.stage===8;

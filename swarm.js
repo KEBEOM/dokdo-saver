@@ -84,7 +84,7 @@ function packRound(){
   if(!g.hp){b.id=f.id;return queue}
  }
  if(!foes.some(f=>f.hp))victory();
- else{b.discard.push(...b.hand);b.hand=[];b.turn++;beginTurn()}
+ else{finishHand(b)}
  return queue
 }
 function packText(f){
@@ -172,7 +172,7 @@ function playQueue(list){
  finishDelay(t+240)
 }
 function chooseCard(i){
- const b=g.b;if(!hasAim(b,b.hand[i])||cards[b.hand[i]%CARD_COUNT][2]>b.energy)return;
+ const b=g.b;if(tideLocked(b,b.hand[i])||!hasAim(b,b.hand[i])||cards[b.hand[i]%CARD_COUNT][2]>b.energy)return;
  if(i===aiming){clearTarget();sound('close');return}
  stopAutoEnd();aiming=i;sound('flip');
  $('game').classList.add('targeting');
@@ -193,7 +193,7 @@ function requestPlay(i,ix){
 }
 function aimAt(d,e){
  const cardIndex=+d.el.dataset.do.split(':')[1];
- if(!hasAim(g.b,g.b.hand[cardIndex]))return;
+ if(tideLocked(g.b,g.b.hand[cardIndex])||!hasAim(g.b,g.b.hand[cardIndex]))return;
  if(aiming!==cardIndex)chooseCard(cardIndex);
  $('game').classList.add('tracking');
  const z=$('game').getBoundingClientRect(),x=e.clientX-z.left,y=e.clientY-z.top;

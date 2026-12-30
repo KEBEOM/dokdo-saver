@@ -66,6 +66,7 @@ function castCard(i){
  });
  hand.addEventListener('pointermove',e=>{
   if(!drag||e.pointerId!==drag.id)return;
+  if(drag.el.classList.contains('tideLock'))return;
   let d=drag,x=e.clientX-d.x,y=e.clientY-d.y;
   if(!d.moved&&Math.hypot(x,y)<10)return;
   d.moved=true;document.getElementById("readCard").hidden=true;clearTimeout(d.timer);

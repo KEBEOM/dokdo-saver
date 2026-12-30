@@ -81,19 +81,19 @@ function cardLabel(c,live=false){
  case 2:return '정화 '+hit+'\n방어 +'+w;
  case 3:return '한 대상에\n정화 '+hit+' × 3';
  case 4:return '이번 턴\n기력 +'+v;
- case 5:return b?.tideReady?'만조 상태\n정화 '+hit+' × 2':'정화 '+hit+'\n만조 때 2회';
+ case 5:return '한 대상에\n정화 '+hit+' × 2';
  case 7:return '정화 '+hit+'\n'+w+'장 뽑기';
  case 8:return '방어 +'+v+' 후\n'+(b?'정화 '+directAmount(v+b.block):'방어만큼 정화');
  case 9:return '이번 전투 동안\n정화력 +'+v;
- case 10:return '이번 전투 동안\n만조 정화 +'+v;
- case 11:return '즉시 정화 '+hit+'\n잔불 +'+w;
+ case 10:return b&&canUseTide(b)?'만조 '+b.surge+' → '+(b.surge+v)+'\n전투 끝까지':'이번 전투 동안\n만조 정화 +'+v;
+ case 11:return '즉시 정화 '+hit+'\n잔불 +'+w+'\n최대 3턴';
  case 12:return '체력 +'+v+'\n방어 +'+w;
  case 13:return '정화 '+hit+'\n약화 '+w+'턴';
- case 16:return '잔불 +'+v+'\n행동 전 정화\n매 턴 1 감소';
+ case 16:return '잔불 +'+v+'\n최대 3턴\n매 턴 1 감소';
  case 17:return '전체 침식 '+v+'\n3턴 동안 지속';
  case 18:{
   const foes=b?living(b):[],embers=foes[0]?.poison||0;
-  if(foes.length&&foes.every(f=>f.poison===embers))return '잔불 다 쓰고\n정화 '+directAmount(v+3*embers);
+  if(foes.length&&foes.every(f=>f.poison===embers))return !embers?'잔불 없음\n정화 '+hit:'잔불 다 쓰고\n정화 '+directAmount(v+3*embers);
   return '정화 '+hit+'\n잔불 소모\n+ 잔불 ×3'
  }
  case 19:return '방어 +'+v+'\n먹물·꽃가루\n적의 힘 제거';
@@ -104,6 +104,6 @@ function cardLabel(c,live=false){
  case 24:return '다음 턴부터\n3턴간 매번\n체력 +'+v;
  case 25:return '방어 +'+v+'\n전체 약화 '+w+'턴';
  case 26:return '전체 정화 '+hit;
- case 27:return '전투 끝까지\n매 턴 전체에\n잔불 +'+v
+ case 27:return '최대 3턴\n매 턴 전체에\n잔불 +'+v
  }
 }
