@@ -369,7 +369,8 @@ function overlay(){
    mapView(true);inMap=false;$('atlas').inert=true
  }
  if(atHome&&!sub)return homeView();
- if(sub==='newrun')return modal('새 항해','<p>진행 중인 항해는 메인 화면의 ‘이전 기록’에 남아요.</p>'+row(btn('돌아가기','close'),btn('출항하기','fresh','gold')),false,true);
+ if(sub==='homeMore')return atHome?homeMore():(sub='',overlay());
+ if(sub==='newrun')return modal('새 항해','<p>진행 중인 항해는 ‘불러오기’의 이전 기록에 남아요.</p>'+row(btn('돌아가기','close'),btn('출항하기','fresh','gold')),false,true);
  if(sub==='settings'&&atHome)return modal('설정','<div class="list">'+Seasound.controls()+btn('전투 방법','help')+btn('항로 안내','guide')+'</div>'+row(btn('닫기','close')),false,true);
  let b=g.b;
  if(sub){
@@ -523,6 +524,7 @@ function act(action){
  if(aiming>=0)clearTarget();
  if(k==='gain')return gain(i);
  if(k==='ascend'&&g.phase==='won'){sub='';g.phase='growth';sound('draw');return render()}
+ if(k==='homeMore'&&atHome){sub='homeMore';return overlay()}
  if(k==='wonMore'&&g.phase==='won'){sub='wonMore';return overlay()}
  if(k==='replayRescue'&&g.phase==='won')return showRescue();
 

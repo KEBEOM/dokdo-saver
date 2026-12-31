@@ -8,8 +8,6 @@ function homeView(){
  const sparks=Array.from({length:36},(_,i)=>'<i style="left:'+rand(100)+'%;top:'+(34+rand(66))+'%;animation-delay:-'+rand(130)/10+'s;animation-duration:'+(6+rand(7))+'s"></i>').join('');
  home.innerHTML=`
  <div class="morning"></div><div class="mist">${sparks}</div>
- <button class="replayStory" data-prologue aria-label="프롤로그 다시 보기">${icon('book')}프롤로그</button>
- <button class="settingRound helpRound" data-do="help" aria-label="게임 방법">?</button>
  <button class="settingRound" data-do="settings" aria-label="설정">${icon('gear')}</button>
  <section class="front">
  <div class="logo">
@@ -18,11 +16,12 @@ function homeView(){
  </div>
  <div class="menu">
  <button class="sail" data-do="${again?'resume':'new'}"><span>${again?'이어하기':'새 항해'}</span></button>
- ${again?'<div class="saved">'+roundAt()+'라운드 · '+(g.phase==='map'?floorAt(g.stage+1)+'층 출발 전 · '+placeAt(g.stage+1):placeAt(g.stage)+' · '+floorAt(g.stage)+'층')+'</div>':''}
- <button class="loadVoyage" data-do="loadSlots">불러오기</button>
- <div class="options">${again?'<button data-do="new">'+compassArt()+'새 항해</button><i></i>':''}<button data-do="book">${icon('book')}정령 도감</button><i></i><button data-do="practice">${icon('sword')}튜토리얼</button></div>
- ${suspended&&suspended.phase!=='lost'?'<button class="backup" data-do="restore">이전 기록 · '+(floorAt(suspended.stage+(suspended.phase==='map'?1:0),suspended)+'층 · '+placeAt(suspended.stage+(suspended.phase==='map'?1:0),suspended))+'</button>':''}
+ ${again?'<div class="saved">'+roundAt()+'라운드 '+floorAt(g.stage+(g.phase==='map'?1:0))+'층</div>':''}
+ <div class="options">${again?'<button data-do="new">새 항해</button>':'<button data-do="practice">튜토리얼</button>'}<i></i><button data-do="loadSlots">불러오기</button><i></i><button data-do="homeMore">더 보기</button></div>
  </div></section>`;
+}
+function homeMore(){
+ modal('더 보기','<div class="moreList">'+btn('튜토리얼','practice')+btn('게임 방법','help')+btn('정령 도감','book')+'<button class="btn" data-prologue>프롤로그</button></div>'+row(btn('닫기','close','gold')),false,true)
 }
 function compassArt(){
  return '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m16 0 2 13 14 3-14 2-2 14-2-14-14-2 14-3z" fill="currentColor" stroke="none"/><path d="m23 8-4 11-10 5 4-11z" fill="#13283b"/><path d="m23 8-4 11-6-6z" fill="currentColor"/></svg>'

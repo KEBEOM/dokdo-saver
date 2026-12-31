@@ -1634,3 +1634,11 @@ header{padding:0 3%}
  #chart .floorTag{font-size:12px}
  .panel:has(.beaconEnd) .fullHeal{margin:6px auto;padding:4px 12px}
 }
+
+/* v24. A quieter title screen. */
+#home .saved{font-size:clamp(15px,1.25vw,19px);margin-top:1.3dvh}
+#home .options{margin-top:1.6dvh;gap:clamp(12px,1.4vw,24px);padding:2px 18px}
+#home .options button{min-height:44px;padding:0 4px}
+#veil .slotGroup .slot.backup{margin-top:4px;border-style:dashed}
+@media(orientation:portrait){#home .saved{font-size:16px}#home .options{font-size:17px;gap:14px}}
+@media(max-height:570px) and (orientation:landscape){#home .saved{font-size:14px;margin-top:4px}#home .options{font-size:15px;margin-top:4px}#home .options button{min-height:38px}}

@@ -252,7 +252,7 @@ function slotSummary(record){
  const r=record.g;
  const title={map:'항로',battle:'전투 '+r.b.turn+'턴',growth:'성장',challenge:'전투 퀴즈',lost:'항해 종료',won:'보스 정화',shop:'상점',rest:'쉼터',answer:'기록',quiz:'기록',reward:'보상',cache:'보물'};
  const floor=floorAt(r.stage,r);
- const when=record.time?new Date(record.time).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):'이전 버전 기록';
+ const when=record.time?new Date(record.time).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):record.label||'이전 버전 기록';
  return roundAt(r)+'라운드 '+(r.phase==='map'?(floor+1)+'층 출발 전':floor+'층')+' · '+(title[r.phase]||'항해')+' · 체력 '+r.hp+'/'+r.max+'<small>'+when+'</small>'
 }
 function slotPanel(writing,notice=''){
@@ -260,12 +260,13 @@ function slotPanel(writing,notice=''){
   const r=slotRead(n),lockedOut=!writing&&(!r||r.error||r.g.phase==='lost');
   return '<button class="slot '+(n?'':'auto')+'" data-do="'+(writing?'writeSlot':'readSlot')+':'+n+'" '+(lockedOut?'disabled':'')+'><strong>'+(n?'수동 저장 '+n:'자동 저장')+'</strong><span>'+slotSummary(r)+'</span><b>'+(lockedOut?'':writing?'저장':'열기')+'</b></button>'
  }).join('');
+ const before=!writing&&atHome&&suspended&&suspended.phase!=='lost'?'<button class="slot backup" data-do="restore"><strong>이전 기록</strong><span>'+slotSummary({g:suspended,label:'새 항해나 불러오기 전에 하던 항해'})+'</span><b>열기</b></button>':'';
  const tabs=atHome||g.phase==='lost'?'':'<nav class="slotTabs" aria-label="항해 기록"><button data-do="saveSlots" aria-pressed="'+writing+'">저장하기</button><button data-do="loadSlots" aria-pressed="'+(!writing)+'">불러오기</button></nav>';
- modal(atHome||g.phase==='lost'?'불러오기':'항해 기록',tabs+'<div class="slotGroup">'+entries+'</div><p class="localTip" role="status">'+(notice||autoHint())+'</p>'+row(btn('돌아가기','close','gold')),false,true)
+ modal(atHome||g.phase==='lost'?'불러오기':'항해 기록',tabs+'<div class="slotGroup">'+entries+before+'</div><p class="localTip" role="status">'+(notice||autoHint())+'</p>'+row(btn('돌아가기','close','gold')),false,true)
 }
 function slotConfirm(){
  const writing=sub==='overwrite';
- modal(writing?'덮어쓸까요?':'이어서 할까요?','<p>'+(slotNumber?'수동 저장 '+slotNumber:'자동 저장')+'<br>'+slotSummary(slotRead(slotNumber))+'</p><p>'+(writing?'이 칸에 있던 기록은 사라지고 지금 항해가 저장돼요.':autoProblem==='conflict'&&slotNumber?'이 탭의 자동 저장이 멈춰 있어요. 수동 저장을 써 주세요.':'지금 항해는 ‘이전 기록’에 남기고, 고른 기록에서 이어서 해요.')+'</p>'+row(btn('취소','close'),btn(writing?'덮어쓰기':'불러오기',writing?'writeConfirmed':'loadConfirmed','gold')))
+ modal(writing?'덮어쓸까요?':'이어서 할까요?','<p>'+(slotNumber?'수동 저장 '+slotNumber:'자동 저장')+'<br>'+slotSummary(slotRead(slotNumber))+'</p><p>'+(writing?'이 칸에 있던 기록은 사라지고 지금 항해가 저장돼요.':autoProblem==='conflict'&&slotNumber?'이 탭의 자동 저장이 멈춰 있어요. 수동 저장을 써 주세요.':'지금 항해는 이전 기록에 남기고, 고른 기록에서 이어서 해요.')+'</p>'+row(btn('취소','close'),btn(writing?'덮어쓰기':'불러오기',writing?'writeConfirmed':'loadConfirmed','gold')))
 }
 function slotAction(k,n){
  if(lesson)return false;

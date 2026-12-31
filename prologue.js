@@ -57,7 +57,7 @@ let showRescue;
   Seasound.sync();sound('arrival')
  };
  function openStory(){
-  if(story.open||!atHome||sub||lesson)return;
+  if(story.open||!atHome||sub&&sub!=='homeMore'||lesson)return;
   if(scenes!==opening)prepare(opening);
   display(0);story.showModal();next.focus({preventScroll:true});
   Seasound.sync()
@@ -65,7 +65,8 @@ let showRescue;
  function finish(){
   if(!story.open)return;
   if(scenes===rescue){g.storySeen=true;save()}else try{localStorage.setItem(key,'seen')}catch{}
-  story.close();Seasound.sync();sound(index===3?'arrival':'close')
+  story.close();if(sub==='homeMore'){sub='';overlay()}
+  Seasound.sync();sound(index===3?'arrival':'close')
  }
  function step(offset){
   if(!story.open||index+offset<0)return;
@@ -82,7 +83,7 @@ let showRescue;
   if(e.repeat){e.preventDefault();return}
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
  });
- byId('home').addEventListener('click',e=>{
+ for(const id of ['home','veil'])byId(id).addEventListener('click',e=>{
   if(e.target.closest('[data-prologue]'))openStory()
  });
  let watched=false;
