@@ -9,8 +9,9 @@ function pileButtons(){
  return ['draw','discard'].map((id,i)=>'<button class="pile" data-do="'+id+'" aria-label="'+(i?'버린 카드 ':'뽑을 카드 ')+g.b[id].length+'"><span>'+icon(i?'wave':'star')+'</span><b>'+g.b[id].length+'</b></button>').join('')
 }
 glyphs.quiz='<path d="M10 14A10 10 0 1 1 26 21Q20 24 20 28" stroke-width="5"/><circle cx="20" cy="35" r="2" fill="currentColor"/>';
-glyphs.fight='<path d="M5 6 16 11Q20 9 24 11L35 6 33 18Q39 30 24 35L20 37 16 35Q1 30 7 18Z" fill="currentColor"/><path d="M10 19 17 22 15 25 10 23ZM30 19 23 22 25 25 30 23Z" stroke="none" fill="#f7e5bf"/><path d="M17 30l3-2 3 2" stroke="#f7e5bf" stroke-width="2"/>';
-glyphs.elite='<path d="m4 4 10 10 6-8 6 8L36 4 34 19 38 23 31 25 30 31 20 37 10 31 9 25 2 23 6 19Z" fill="currentColor"/><path d="m10 19 6 3M30 19l-6 3M15 30l3-3 2 2 2-2 3 3" stroke="#f5dfb6" stroke-width="2.5"/>';
+glyphs.fight='<g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M12 5Q20-.8 28 5L35 11Q36.5 12.5 37 20Q37 22.5 35 24L24 33L21 37Q20 38.6 19 37L16 33L5 24Q3 22.5 3 20Q3.5 12.5 5 11ZM8 13L16.8 17.4L15 20Q8.2 18 8 13ZM32 13L23.2 17.4L25 20Q31.8 18 32 13ZM15.7 23Q20 22 24.3 23L20 34Z"/></g>';
+glyphs.elite='<g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M6 24C-1 22-1 9 10 6L7.8 13.5L13 10Q14 13 12 17L15 15H25L28 17Q26 13 27 10L32.2 13.5L30 6C41 9 41 22 34 24L30 32Q29.5 33 28 33H12Q10.5 33 10 32ZM10.6 19.6L18 22.6L16.7 25.2Q10.6 24.5 10.6 19.6ZM29.4 19.6L22 22.6L23.3 25.2Q29.4 24.5 29.4 19.6Z"/></g>';
+glyphs.boss='<g fill="currentColor" stroke="none"><path fill-rule="evenodd" d="M6 14C11.5 2 28.5 2 34 14Q39 15 36 20C46 32 32 35 20 35C8 35-6 32 4 20Q1 15 6 14ZM10 14L17.2 17.4L16 19.4Q10 18.2 10 14ZM30 14L22.8 17.4L24 19.4Q30 18.2 30 14ZM20 20C9 20 10.5 34 20 28C29.5 34 31 20 20 20ZM16.8 22Q20 21.5 23.2 22Q23.3 23.6 20 26.7Q16.7 23.6 16.8 22ZM3.5 26.5Q6 23 10.7 22.4L11 24.6ZM36.5 26.5Q34 23 29.3 22.4L29 24.6Z"/></g>';
 let marked='',legendOpen=false;
 function mapLegend(){
  return '<aside class="legend '+(legendOpen?'expanded':'')+'"><button class="lhead" data-do="legend" aria-expanded="'+legendOpen+'">'+compassArt()+'범례</button><div>'+['quiz','shop','cache','rest','fight','elite','boss'].map(t=>'<button data-do="symbol:'+t+'" aria-pressed="'+(marked===t)+'">'+medallion(t)+types[t][0]+'</button>').join('')+'</div></aside>'
