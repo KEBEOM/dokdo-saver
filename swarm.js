@@ -3,11 +3,11 @@
 const hatchlings=[
  ['콩집게',18,[4,0,7],['톡 집기','집게 방패','돌진'],1,'집게 방패로 방어를 5 얻고, 다음 턴에 돌진해요.'],
  ['솜괭이',13,[4,5,6],['쌍부리','날개치기','쌍부리'],2,'쌍부리로 두 번 연속 쪼아요. 두 번을 합친 만큼 방어를 준비하세요.'],
- ['이슬송이',12,[3,0,5],['꽃씨탄','이슬 나눔','줄기 채찍'],3,'이슬 나눔으로 남아 있는 정령 모두의 어둠을 4씩 늘려요. 두 번째 턴부터 세 턴마다 써요.'],
+ ['이슬송이',12,[3,0,5],['꽃씨탄','이슬 나눔','줄기 채찍'],3,'이슬 나눔으로 남아 있는 정령 모두의 체력을 4씩 회복해요. 두 번째 턴부터 세 턴마다 써요.'],
  ['먹방울',14,[3,4,5],['먹물 방울','촉수치기','물총'],6,'먹물 방울에 체력이 줄면 다음 턴에 카드 피해가 2씩 줄어요. 조개결계나 만조로 없앨 수 있어요.'],
  ['가시복실',15,[3,0,7],['물방울','가시 팽창','몸통박치기'],8,'가시 팽창으로 방어를 5 얻어요. 방어가 남아 있을 때 카드로 피해를 주면 가시 피해 2를 받아요.','복어','독도 주변 바다에서 볼 수 있는 물고기예요. 위협을 느끼면 몸을 부풀려요.'],
  ['금꼬리',17,[0,9,4],['물살 모으기','급류 돌진','꼬리치기'],2,'첫 턴에 물살 모으기로 방어를 5 쌓고, 다음 턴에 세게 돌진해요.','방어(물고기)','날렵한 몸과 노란 꼬리를 가진 바닷물고기예요. 독도 주변 바다에서 볼 수 있어요.'],
- ['노을잠이',11,[6,3,3],['삼단 찌르기','바람침','바람침'],2,'삼단 찌르기로 세 번 연속 공격해요. 어둠이 적으니 먼저 공격해 보세요.','된장잠자리','황갈색 몸을 가진 잠자리예요. 바다를 가로지를 만큼 먼 거리를 날 수 있어요.'],
+ ['노을잠이',11,[6,3,3],['삼단 찌르기','바람침','바람침'],2,'삼단 찌르기로 세 번 연속 공격해요. 체력이 적으니 먼저 공격해 보세요.','된장잠자리','황갈색 몸을 가진 잠자리예요. 바다를 가로지를 만큼 먼 거리를 날 수 있어요.'],
  ['꽃비나래',12,[2,0,4],['날갯가루','비단 장막','꽃잎바람'],3,'비단 장막으로 자기편 모두에게 방어를 3씩 더해요.','작은멋쟁이나비','독도에서 관찰된 나비예요. 주황빛 날개 끝에 검은색과 흰색 무늬가 있어요.']
 ];
 function addPackData(){
@@ -89,7 +89,7 @@ function packRound(){
 }
 function packText(f){
  let a=plans(f);
- return a.skip?'행동 전에 풀려나요':a.heal?'전체 어둠 +4':a.shield?'방어 +5':a.team?'전체 방어 +3':a.name+' '+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d)
+ return a.skip?'행동 전에 풀려나요':a.heal?'전체 체력 +4':a.shield?'방어 +5':a.team?'전체 방어 +3':a.name+' '+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d)
 }
 const hasAim=(b,c)=>!!b.pack&&b.pack.filter(f=>f.hp).length>1&&[0,2,3,5,7,8,11,13,15,16,18,20,21,23].includes(c%CARD_COUNT);
 let aiming=-1;
@@ -100,10 +100,10 @@ function opponentList(){
  $('mobLine').innerHTML=b.pack.map((f,i)=>{
   if(!f.hp)return '';
   const a=plans(f),name=beasts[f.id][0],info=foeTags(f);
-  return `<button id="mob${i}" data-do="target:${i}" class="minor pos${i} species${f.id}" aria-label="${name} 어둠 ${f.hp}, ${packText(f)}">
+  return `<button id="mob${i}" data-do="target:${i}" class="minor pos${i} species${f.id}" aria-label="${name} 체력 ${f.hp}, ${packText(f)}">
     <span class="tell ${a.d?'':'buff'}" title="${packText(f)}">${a.skip?'곧 쓰러짐':icon(a.shield||a.team?'shield':a.heal?'heart':'sword')+'<span>'+a.name+'</span><strong>'+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d|| (a.heal?'+4':a.team?'+3':'+5'))+'</strong>'}</span>
     <span class="unit"><img draggable="false" src="s${f.id}.webp" alt=""></span>
-    <span class="miniStatus"><span class="lifeBar"><i style="width:${f.hp/f.max*100}%"></i><b>어둠 ${f.hp}/${f.max}</b></span><b>${name}</b><small>${info}</small></span>
+    <span class="miniStatus"><span class="lifeBar"><i style="width:${f.hp/f.max*100}%"></i><b>체력 ${f.hp}/${f.max}</b></span><b>${name}</b><small>${info}</small></span>
   </button>`
  }).join('');
  updateHint()
@@ -152,7 +152,7 @@ function playQueue(list){
     sound(e.heal?'heal':'guard');
     if(e.team)g.b.pack.forEach((o,k)=>{if($('mob'+k)?.style.visibility==='')mobImpact(k,'방어 +3','#9deaff',false,false,'guard')});
     else if(e.shield)mobImpact(e.i,'방어 +5','#9deaff',false,false,'guard');
-    else e.healed.forEach((v,j)=>{if(v)mobImpact(j,'어둠 +'+v,'#edb1ff',false,false,'drain')});
+    else e.healed.forEach((v,j)=>{if(v)mobImpact(j,'체력 +'+v,'#edb1ff',false,false,'drain')});
     return
    }
    const z=$('field').getBoundingClientRect(),h=$('hero').getBoundingClientRect();
@@ -163,7 +163,7 @@ function playQueue(list){
      fxNode('<svg viewBox="0 0 100 100">'+(aquaticFX[species]||motifs[id])+'</svg>','missile',x,y,300,[{transform:'scale(.6)'},{transform:'translate('+dx*.5+'px,'+(dy*.5-42)+'px)'},{transform:'translate('+dx+'px,'+dy+'px) scale(.9)'}],0)
     },k*beatMs);
     setTimeout(()=>{heroBeat(hit,e.effect,k===e.hits.length-1?e.status:'');burst(18,51,'#ffd4a1',6);
-     if(e.drained&&k===e.hits.length-1)mobImpact(e.i,'어둠 흡수 +'+e.drained,'#edb1ff',false,false,'drain');
+     if(e.drained&&k===e.hits.length-1)mobImpact(e.i,'체력 흡수 +'+e.drained,'#edb1ff',false,false,'drain');
      if(e.counter&&k===e.hits.length-1)mobImpact(e.i,'반격 피해 '+e.counter,'#84fff2',e.dead,false,'thorn')
     },280+beatMs*k)
    });

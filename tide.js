@@ -112,7 +112,7 @@ function finishHand(b){
 function extraMove(f,slot){
  const b=g.b;if(lesson)return null;
  const alt=((b.pattern||0)+Math.floor((b.turn-1)/beasts[f.id][2].length))%2;
- const drain={name:'그림자 흡수',label:'흡수',drain:true,tip:'줄어든 내 체력만큼 정령의 어둠이 최대 8 늘어요. 방어로 막을 수 있어요.'};
+ const drain={name:'그림자 흡수',label:'흡수',drain:true,tip:'줄어든 내 체력만큼 정령이 체력을 최대 8 회복해요. 방어로 막을 수 있어요.'};
  const frost={name:'찬물살',label:'한기',cold:true,tip:'내 체력이 줄면 다음 턴 기력이 1 줄어요. 방어로 막으세요.'};
  const rash={name:'가시꽃',label:'꽃가루',rash:true,tip:'내 체력이 줄면 다음 두 번의 내 턴이 끝날 때마다 체력을 2씩 잃어요. 조개결계나 만조로 없앨 수 있어요.'};
  const double={name:'겹물결',label:'2연타',repeat:2,tip:'두 번 연속 공격해요. 방어는 공격마다 줄어들어요.'};

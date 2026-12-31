@@ -104,11 +104,11 @@ function enemyMove(e){
     if(id===1||id===2||id===5)arc(24,i%2?48:-14,hue,0)
    },t+318)
   });
-  if(e.drained)setTimeout(()=>impact('foe','어둠 흡수 +'+e.drained,'#edb1ff',false,false,'drain'),330);
+  if(e.drained)setTimeout(()=>impact('foe','체력 흡수 +'+e.drained,'#edb1ff',false,false,'drain'),330);
   if(e.retaliate)setTimeout(()=>{impact('foe','반격 피해 '+e.counter,'#8bfff1',false,false,'thorn');burst(76,49,'#9dfcfa');motion('foe','hurt')},520+(e.hits.length-1)*beatMs)
  }else{
   const col=e.r?'#86ffc6':'#80e0ff';
-  sound(e.r?'heal':'guard');impact('foe',e.r?'어둠 +'+(e.restored??e.r):'방어 +'+e.a,e.r?'#edb1ff':col,false,false,e.r?'drain':'guard');
+  sound(e.r?'heal':'guard');impact('foe',e.r?'체력 +'+(e.restored??e.r):'방어 +'+e.a,e.r?'#edb1ff':col,false,false,e.r?'drain':'guard');
   fxNode('<svg viewBox="0 0 100 100">'+motifs[id]+'</svg>','boon',76,52,620,[{transform:'scale(.3)',opacity:0},{transform:'scale(1)',opacity:.92},{transform:'scale(1.4)',opacity:0}]);
   burst(76,55,col,13)
  }
@@ -216,7 +216,7 @@ function showDots(e){
  if(e.i!=null){
   const m=$(who);
   m.querySelector('.lifeBar i').style.width=e.remaining*100/e.max+'%';
-  m.querySelector('.lifeBar b').textContent='어둠 '+e.remaining+'/'+e.max;
+  m.querySelector('.lifeBar b').textContent='체력 '+e.remaining+'/'+e.max;
   mobImpact(e.i,caption,color,e.dead,false,kind)
  }else{
   $('foe').querySelector('.status').outerHTML=status(false,{hp:e.remaining,armor:e.oldArmor});
