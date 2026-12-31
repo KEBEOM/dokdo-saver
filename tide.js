@@ -88,11 +88,10 @@ function dotInfo(f){
  const lines=[];
  if(f.poison){
   lines.push('잔불 '+emberLeft(f)+'턴 남음 · 이번 턴부터 '+emberSequence(f));
-  if(f.emberFuel)lines.push('등대불이 더하는 잔불 '+f.emberFuel+' 포함');
-  lines.push('잔불을 더해도 남은 턴은 그대로예요.')
+  if(f.emberFuel)lines.push('등대불로 매 턴 잔불 '+f.emberFuel+'씩 추가')
  }
  for(const r of f.erosion||[])lines.push('침식 '+r.left+'턴 남음 · 매 턴 '+r.rate);
- return lines.length?'<div class="dotRead">'+lines.join('<br>')+'<br>이번 적 행동 전 방어를 무시하고 '+Math.min(f.hp,dotDue(f))+' 정화</div>':''
+ return lines.length?'<div class="dotRead">'+lines.join('<br>')+'<br>행동 전에 방어를 무시하고 '+Math.min(f.hp,dotDue(f))+' 정화</div>':''
 }
 // A charged meter is not yet high tide. Only the next turn's first play qualifies.
 const tideOnly=c=>c%CARD_COUNT===5||c%CARD_COUNT===10;
@@ -115,7 +114,7 @@ function extraMove(f,slot){
  const alt=((b.pattern||0)+Math.floor((b.turn-1)/beasts[f.id][2].length))%2;
  const drain={name:'그림자 흡수',label:'흡수',drain:true,tip:'줄어든 내 체력만큼 정령의 어둠이 최대 8 늘어요. 방어로 막을 수 있어요.'};
  const frost={name:'찬물살',label:'한기',cold:true,tip:'내 체력이 줄면 다음 턴 기력이 1 줄어요. 방어로 막으세요.'};
- const rash={name:'가시꽃',label:'꽃가루',rash:true,tip:'내 체력이 줄면 다음 두 턴 종료 시 체력이 2씩 줄어요. 만조나 조개결계로 해제하세요.'};
+ const rash={name:'가시꽃',label:'꽃가루',rash:true,tip:'내 체력이 줄면 다음 두 번의 내 턴이 끝날 때마다 체력을 2씩 잃어요. 조개결계나 만조로 없앨 수 있어요.'};
  const double={name:'겹물결',label:'2연타',repeat:2,tip:'두 번 연속 공격해요. 방어는 공격마다 줄어들어요.'};
  const charged={name:'밀어붙이기',label:'방어 비례',bonus:Math.floor(f.armor/2),tip:'남은 방어 2마다 공격이 1 강해져요. 정화 카드로 방어를 먼저 줄여 보세요.'};
  switch(f.id){
@@ -175,7 +174,7 @@ let slotNumber=0,autoProblem='',lastAutoRaw=null,overwriteRaw=null;
 const slotKey=n=>n?'dokdo.manual.v1.'+n:key;
 function autoHint(){
  return autoProblem==='conflict'?'다른 탭에서 기록이 바뀌어 자동 저장을 멈췄어요. 지금 항해를 수동 저장한 뒤 자동 저장 칸에서 최신 기록을 열어 주세요.':
- autoProblem?'자동 저장 실패 · 브라우저 저장 공간과 사이트 설정을 확인하세요.':'이 기기의 현재 브라우저에 저장돼요.'
+ autoProblem?'자동 저장 실패 · 브라우저 저장 공간과 사이트 설정을 확인하세요.':'이 기기에서 지금 쓰는 브라우저에 저장돼요.'
 }
 function autoWarning(problem){
  const changed=autoProblem!==problem;autoProblem=problem;
@@ -266,7 +265,7 @@ function slotPanel(writing,notice=''){
 }
 function slotConfirm(){
  const writing=sub==='overwrite';
- modal(writing?'덮어쓸까요?':'이어서 할까요?','<p>'+(slotNumber?'수동 저장 '+slotNumber:'자동 저장')+'<br>'+slotSummary(slotRead(slotNumber))+'</p><p>'+(writing?'이 칸의 기록을 현재 항해로 바꿉니다.':autoProblem==='conflict'&&slotNumber?'현재 탭의 자동 저장이 멈춰 있어요. 수동 저장을 사용하세요.':'현재 항해를 이전 기록에 남기고 선택한 지점에서 이어갑니다.')+'</p>'+row(btn('취소','close'),btn(writing?'덮어쓰기':'불러오기',writing?'writeConfirmed':'loadConfirmed','gold')))
+ modal(writing?'덮어쓸까요?':'이어서 할까요?','<p>'+(slotNumber?'수동 저장 '+slotNumber:'자동 저장')+'<br>'+slotSummary(slotRead(slotNumber))+'</p><p>'+(writing?'이 칸에 있던 기록은 사라지고 지금 항해가 저장돼요.':autoProblem==='conflict'&&slotNumber?'이 탭의 자동 저장이 멈춰 있어요. 수동 저장을 써 주세요.':'지금 항해는 ‘이전 기록’에 남기고, 고른 기록에서 이어서 해요.')+'</p>'+row(btn('취소','close'),btn(writing?'덮어쓰기':'불러오기',writing?'writeConfirmed':'loadConfirmed','gold')))
 }
 function slotAction(k,n){
  if(lesson)return false;

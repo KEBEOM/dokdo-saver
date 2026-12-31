@@ -2,11 +2,11 @@
 // Battle data stays in g.b.pack. Selection is transient and never spends energy.
 const hatchlings=[
  ['콩집게',18,[4,0,7],['톡 집기','집게 방패','돌진'],1,'집게 방패로 방어를 5 얻고, 다음 턴에 돌진해요.'],
- ['솜괭이',13,[4,5,6],['쌍부리','날개치기','쌍부리'],2,'쌍부리는 두 번 물어요. 두 타격의 합만큼 방어를 준비하세요.'],
- ['이슬송이',12,[3,0,5],['꽃씨탄','이슬 나눔','줄기 채찍'],3,'두 번째 턴부터 세 턴마다 아직 정화되지 않은 동료들의 어둠을 4씩 늘려요.'],
- ['먹방울',14,[3,4,5],['먹물 방울','촉수치기','물총'],6,'먹물 방울에 체력이 줄면 다음 턴에 직접 정화량이 2씩 줄어요. 조개결계나 만조로 씻어낼 수 있어요.'],
+ ['솜괭이',13,[4,5,6],['쌍부리','날개치기','쌍부리'],2,'쌍부리로 두 번 연속 쪼아요. 두 번을 합친 만큼 방어를 준비하세요.'],
+ ['이슬송이',12,[3,0,5],['꽃씨탄','이슬 나눔','줄기 채찍'],3,'이슬 나눔으로 남아 있는 정령 모두의 어둠을 4씩 늘려요. 두 번째 턴부터 세 턴마다 써요.'],
+ ['먹방울',14,[3,4,5],['먹물 방울','촉수치기','물총'],6,'먹물 방울에 체력이 줄면 다음 턴에 직접 정화량이 2씩 줄어요. 조개결계나 만조로 없앨 수 있어요.'],
  ['가시복실',15,[3,0,7],['물방울','가시 팽창','몸통박치기'],8,'가시 팽창으로 방어를 5 얻어요. 방어가 남아 있을 때 직접 정화하면 가시 피해 2를 받아요.','복어','독도 주변 바다에서 볼 수 있는 물고기예요. 위협을 느끼면 몸을 부풀려요.'],
- ['금꼬리',17,[0,9,4],['물살 모으기','급류 돌진','꼬리치기'],2,'첫 턴에 방어를 5 쌓고 다음 턴에 세게 돌진해요.','방어','날렵한 몸과 노란 꼬리를 가진 바닷물고기예요. 독도 주변 바다에서 볼 수 있어요.'],
+ ['금꼬리',17,[0,9,4],['물살 모으기','급류 돌진','꼬리치기'],2,'첫 턴에 물살 모으기로 방어를 5 쌓고, 다음 턴에 세게 돌진해요.','방어(물고기)','날렵한 몸과 노란 꼬리를 가진 바닷물고기예요. 독도 주변 바다에서 볼 수 있어요.'],
  ['노을잠이',11,[6,3,3],['삼단 찌르기','바람침','바람침'],2,'삼단 찌르기로 세 번 연속 공격해요. 어둠이 적으니 먼저 정화해 보세요.','된장잠자리','황갈색 몸을 가진 잠자리예요. 바다를 가로지를 만큼 먼 거리를 날 수 있어요.'],
  ['꽃비나래',12,[2,0,4],['날갯가루','비단 장막','꽃잎바람'],3,'비단 장막으로 자기편 모두에게 방어를 3씩 더해요.','작은멋쟁이나비','독도에서 관찰된 나비예요. 주황빛 날개 끝에 검은색과 흰색 무늬가 있어요.']
 ];
@@ -37,7 +37,7 @@ function deployPack(){
 }
 function plans(f){
  const id=f.id,b=g.b,slot=(b.turn-1)%3;
- if(dotDue(f)>=f.hp)return {name:'지속 정화',skip:true,d:0};
+ if(dotDue(f)>=f.hp)return {name:'정화 예정',skip:true,d:0};
  let d=beasts[id][2][slot],heal=id===11&&!d,shield=(id===9||id===13||id===14)&&!d,team=id===16&&!d;
  let strikes=id===15&&slot===0?3:id===10&&slot!==1?2:1,ink=id===12&&!slot;
  const effect=extraMove(f,slot);
@@ -89,7 +89,7 @@ function packRound(){
 }
 function packText(f){
  let a=plans(f);
- return a.skip?'지속 정화 예정':a.heal?'전체 어둠 +4':a.shield?'방어 +5':a.team?'전체 방어 +3':a.name+' '+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d)
+ return a.skip?'행동 전에 풀려나요':a.heal?'전체 어둠 +4':a.shield?'방어 +5':a.team?'전체 방어 +3':a.name+' '+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d)
 }
 const hasAim=(b,c)=>!!b.pack&&b.pack.filter(f=>f.hp).length>1&&[0,2,3,5,7,8,11,13,15,16,18,20,21,23].includes(c%CARD_COUNT);
 let aiming=-1;
@@ -112,7 +112,7 @@ function updateHint(){
  const b=g.b;if(!b.pack)return;
  const foes=b.pack.filter(f=>f.hp>0);
  const incoming=foes.reduce((n,o)=>n+plans(o).d,0);
- const label=aiming>=0?cards[b.hand[aiming]%CARD_COUNT][0]+' · 정화 대상 선택':('적 '+foes.length+' · 총 공격 '+incoming);
+ const label=aiming>=0?cards[b.hand[aiming]%CARD_COUNT][0]+' · 정화할 정령을 고르세요':('적 '+foes.length+'마리 · '+(incoming?'총 공격 '+incoming:'공격 없음'));
  $('squadNote').innerHTML=label+(aiming>=0?' <b>취소 ×</b>':'');
  $('squadNote').dataset.do=aiming>=0?'cancel':'summary';
  $('squadNote').classList.toggle('active',aiming>=0)
@@ -120,8 +120,8 @@ function updateHint(){
 function packInfo(i){
  const b=g.b;
  const living=b.pack.filter(f=>f.hp);
- const line=f=>'<div class="packrow"><img src="s'+f.id+'.webp" alt=""><div><b>'+beasts[f.id][0]+' · '+packText(f)+'</b><small>'+(plans(f).effect?.tip||eco[f.id][3])+'</small>'+dotInfo(f)+'</div></div>';
- modal(i==null?'적의 다음 행동':beasts[b.pack[i].id][0],(i==null?living:[b.pack[i]]).map(line).join('')+'<p>방어는 적의 공격 순서대로 소모돼요.<br>'+tideHint(b)+'</p>'+row(btn('상태 효과','rules:3'),btn('전투로','close','gold')),false,true)
+ const line=f=>'<div class="packrow"><img src="s'+f.id+'.webp" alt=""><div><b>'+beasts[f.id][0]+' · '+packText(f)+'</b><small>'+(plans(f).effect?.tip||'<em>특징</em> '+eco[f.id][3])+'</small>'+dotInfo(f)+'</div></div>';
+ modal(i==null?'적의 다음 행동':beasts[b.pack[i].id][0],(i==null?living:[b.pack[i]]).map(line).join('')+'<p>공격을 받을 때마다 내 방어가 먼저 줄어요.<br>'+tideHint(b)+'</p>'+row(btn('상태 효과','rules:3'),btn('전투로','close','gold')),false,true)
 }
 function atMob(i){
  const r=$('mob'+i).getBoundingClientRect(),z=$('field').getBoundingClientRect();

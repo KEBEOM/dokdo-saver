@@ -46,18 +46,18 @@ function proceedTrial(){
 function trialPanel(){
  const t=g.trial,n=t.ids.length,j=t.index,[topic,q,right,a,b,why]=trials[t.ids[j]],answered=t.answers.length>j;
  const picked=t.answers[j],correct=picked===0,final=answered&&j+1===n,answers=[right,a,b];
- const label=lesson?'연습 문제':n===3?topic:t.review?'다시 도전':t.kind==='elite'?'정예전':'일반전';
+ const label=lesson?'연습 문제':n===3?topic:t.review?'복습 문제':t.kind==='elite'?'정예전':'일반전';
  const header='<div class="trialTop"><b>'+label+' · '+(j+1)+' / '+n+'</b><span>'+t.ids.map((_,i)=>'<i class="'+(i<t.answers.length?(t.answers[i]===0?'yes':'no'):j===i?'now':'')+'">'+(i<t.answers.length?(t.answers[i]===0?'✓':'×'):i+1)+'</i>').join('')+'</span></div>';
- const rules=lesson?'연습에서는 능력치가 바뀌지 않아요.':n===3?'0~1개 쇠약　·　2개 유지　·　3개 카드 효과 +1':'정답 시 30% 확률로 카드 효과 +1　·　오답 시 쇠약';
+ const rules=lesson?'연습에서는 능력치가 바뀌지 않아요.':n===3?'3개 맞히면 카드 효과 +1　·　2개는 그대로　·　1개 이하는 쇠약':'맞히면 30% 확률로 카드 효과 +1　·　틀리면 쇠약';
  let body;
  if(!answered){
-  body='<h3>'+q+'</h3><div class="answers">'+t.orders[j].map((x,k)=>'<button data-do="trialAnswer:'+x+'"><span>'+(k+1)+'</span>'+answers[x]+'</button>').join('')+'</div><div class="quizNote">'+rules+'</div>'+(lesson?'<div class="quizNote">실전은 정답 시 30% 확률로 카드 효과 +1, 오답 시 쇠약이에요.</div>':'<small>쇠약 시 직접 정화량과 카드 방어 −1 · 이번 전투만 적용</small>')
+  body='<h3>'+q+'</h3><div class="answers">'+t.orders[j].map((x,k)=>'<button data-do="trialAnswer:'+x+'"><span>'+(k+1)+'</span>'+answers[x]+'</button>').join('')+'</div><div class="quizNote">'+rules+'</div>'+(lesson?'<div class="quizNote">실제 항해에서는 맞히면 30% 확률로 카드 효과가 1 오르고, 틀리면 쇠약에 걸려요.</div>':'<small>쇠약 · 이번 전투 동안 직접 정화량과 카드 방어 −1</small>')
  }else{
   const source='6학년 사회과 학습 보완 자료 '+trials[t.ids[j]][6]+'쪽';
-  body='<h3 class="'+(correct?'good':'bad')+'">'+(correct?'정답이에요!':'아쉬워요!')+'</h3><div class="explanation"><strong>정답　'+right+'</strong><p>'+why+'</p><small>'+source+'</small></div>';
+  body='<h3 class="'+(correct?'good':'bad')+'">'+(correct?'정답이에요!':'아쉬워요!')+'</h3><div class="explanation"><p class="asked">'+q+'</p><strong>정답　'+right+'</strong>'+(correct?'':'<p class="myPick">내가 고른 답　'+answers[picked]+'</p>')+'<p>'+why+'</p><small>'+source+'</small></div>';
   if(final){
-   const outcome=lesson?'연습 완료 · 능력치 유지':t.effect===1?'축복 · 모든 카드 효과 +1':t.effect===-1?'쇠약 · 직접 정화량과 카드 방어 −1':'능력치 유지';
-   const note=lesson?'이제 카드로 두 마리를 상대해 봐요.':n===3?n+'문제 중 '+t.score+'개 정답':t.effect===0?'정답이지만 이번에는 축복이 발동하지 않았어요.':t.effect>0?'30% 확률로 축복이 발동했어요.':'다음 전투에서는 쇠약이 사라져요.';
+   const outcome=lesson?'연습 완료 · 능력치는 그대로':t.effect===1?'축복 · 모든 카드 효과 +1':t.effect===-1?'쇠약 · 직접 정화량과 카드 방어 −1':'능력치는 그대로';
+   const note=lesson?'이제 카드로 정령 두 마리를 구해 봐요.':n===3?n+'문제 중 '+t.score+'개 정답':t.effect===0?'정답이에요. 이번에는 축복이 나오지 않았어요.':t.effect>0?'30% 확률의 축복을 받았어요!':'쇠약은 이번 전투가 끝나면 사라져요.';
    body+='<div class="verdict v'+t.effect+'"><small>'+note+'</small><b>'+outcome+'</b></div>'
   }else body+='<div class="quizNote">현재 '+t.score+'개 정답 · '+(n-j-1)+'문제 남음</div>';
   body+=row(btn(final?'전투 시작':'다음 문제','trialContinue','gold'))

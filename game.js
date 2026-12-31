@@ -53,18 +53,18 @@ const cards=[
 const exhausts=id=>cards[id][6];
 const CARD_COUNT=cards.length;
 const relics=[
- ['해돋이 부적','매 전투 첫 턴에만 기력 +1'],
- ['몽돌','매 턴 시작 시 방어 +3'],
- ['푸른 진주','만조가 터질 때마다 모든 정령을 4씩 더 정화해요.'],
- ['먹빛 벼루','카드로 직접 정화할 때마다 +2. 연타는 매번 적용돼요.'],
+ ['해돋이 부적','전투의 첫 턴에 기력을 1 더 얻어요.'],
+ ['몽돌','내 턴이 시작될 때마다 방어를 3 얻어요.'],
+ ['푸른 진주','만조가 발동할 때마다 모든 정령을 4씩 더 정화해요.'],
+ ['먹빛 벼루','카드로 직접 정화할 때마다 2씩 더 정화해요. 여러 번 정화하는 카드는 매번 늘어요.'],
  ['등대 조각','전투에서 이길 때마다 체력을 최대 6 회복해요.'],
- ['파도 깃털','전투 시작 시 물결 2칸 충전'],
- ['황동 닻','매 전투 처음으로 체력이 줄 때 최대 7을 막아요. 붉은 맹세의 비용은 그대로예요.'],
- ['비취 매듭','매 전투 첫 만조가 터진 직후 기력 +1'],
- ['가시 소라','한 정령의 공격을 방어로 모두 막으면 그 정령을 5만큼 정화해요. 연타도 한 번만 반격해요.'],
- ['뱃길 나침반','전투에서 이길 때마다 금화 12개 추가'],
- ['붉은 산호','전투 시작 시 모든 정령에게 잔불 4를 남겨요. 3턴 동안 4 → 3 → 2씩 정화해요.'],
- ['불씨 반지','항해 중 한 번, 쓰러지면 체력 18로 부활']
+ ['파도 깃털','전투를 시작할 때 물결 2칸이 차 있어요.'],
+ ['황동 닻','전투마다 처음 체력을 잃을 때 피해를 7까지 막아요. 붉은 맹세로 쓰는 체력은 막지 않아요.'],
+ ['비취 매듭','전투의 첫 만조가 발동하면 기력을 1 얻어요.'],
+ ['가시 소라','정령의 공격을 방어로 전부 막으면 그 정령을 5만큼 정화해요. 연속 공격도 전부 막아야 하고, 정화는 한 번이에요.'],
+ ['뱃길 나침반','전투에서 이길 때마다 금화를 12개 더 얻어요.'],
+ ['붉은 산호','전투를 시작할 때 모든 정령에게 잔불 4를 붙여요. 3턴 동안 4 → 3 → 2씩 정화해요.'],
+ ['불씨 반지','항해 중 한 번, 쓰러져도 체력 18로 다시 일어나요.']
 ];
 let pulses=[];
 function fire(i){if(has(i)&&!pulses.includes(i))pulses.push(i)}
@@ -83,19 +83,19 @@ const types={fight:['전투','sword'],elite:['정예','star'],quiz:['기록','bo
 const questions=trials.slice(36).map(([topic,q,a,b,c,why,page])=>[q,[a,b,c],why,page]);
 const beasts=[null,['홍집게',32,[8,0,12,7]],['바람괭이',38,[6,9,0,15]],['해국송이',42,[10,0,12,8]],['고비깨비',49,[0,15,9,11]],['강치 수호령',144,[12,16,0,24,10,15]],['먹구름이',45,[9,0,16,8]],['별기린',42,[8,10,0,15]],['뿔소라장',46,[0,14,8,11]]];
 const eco=[null,
- ['홍게','가위치기','독도 주변 바다에 사는 게예요. 긴 다리와 한 쌍의 집게발이 있어요.','가위치기는 두 번 타격해요. 다음 턴에는 등딱지로 몸을 보호해요.'],
- ['괭이갈매기','날갯바람','고양이처럼 울어요. 날개를 펴면 꼬리 끝의 검은 띠가 보여요.','날갯바람에 체력이 줄면 물결이 1~2칸일 때 한 칸 잃어요. 상승 기류 다음엔 겹물결이나 찬물살을 써요.'],
- ['해국','꽃잎바람','바닷가 바위틈에 뿌리를 내리고 연보라색 꽃을 피워요.','꽃가루에 맞으면 다음 두 턴 종료 시 체력을 2씩 잃어요. 조개결계나 만조로 씻어낼 수 있어요.'],
- ['도깨비쇠고비','잎새치기','독도에 자라는 양치식물이에요. 윤기 나는 잎이 깃털처럼 갈라져요.','잎벽에 방어가 남아 있으면 직접 정화 카드 한 장당 가시로 2씩 반격해요. 방어로 막을 수 있어요.'],
+ ['홍게','가위치기','독도 주변 바다에 사는 게예요. 긴 다리와 한 쌍의 집게발이 있어요.','가위치기로 두 번 연속 공격해요. 다음 턴에는 등딱지로 몸을 보호해요.'],
+ ['괭이갈매기','날갯바람','고양이처럼 울어요. 날개를 펴면 꼬리 끝의 검은 띠가 보여요.','날갯바람에 체력이 줄면 물결을 한 칸 잃어요. 물결 3칸을 다 채웠다면 잃지 않아요. 상승 기류 다음에는 겹물결이나 찬물살을 써요.'],
+ ['해국','꽃가루','바닷가 바위틈에 뿌리를 내리고 연보라색 꽃을 피워요.','꽃가루 공격에 체력이 줄면 다음 두 번의 내 턴이 끝날 때마다 체력을 2씩 잃어요. 조개결계나 만조로 없앨 수 있어요.'],
+ ['도깨비쇠고비','가시 잎벽','독도에 자라는 양치식물이에요. 윤기 나는 잎이 깃털처럼 갈라져요.','가시 잎벽으로 방어를 쌓아요. 방어가 남아 있을 때 직접 정화하면 카드 한 장마다 가시 피해 2를 받아요. 내 방어로 막을 수 있어요.'],
  ['독도 강치','밀어붙이기','독도는 한때 강치의 주요 번식지였어요. 무분별한 포획으로 수가 줄어 지금은 멸종했어요.','방어가 남아 있으면 밀어붙이기가 강해져요. 어둠이 절반 이하면 공격이 3 강해져요.'],
- ['오징어','물대포','독도 주변 바다에 살아요. 위험을 느끼면 먹물을 뿜어 몸을 숨겨요.','먹물 분사에 체력이 줄면 다음 턴 직접 정화량이 2씩 줄어요. 조개결계나 만조로 해제할 수 있어요.'],
- ['섬기린초','별꽃비','독도에서도 자라는 여러해살이풀이에요. 노란 별 모양 꽃이 모여 피어요.','별빛 개화로 어둠이 10 늘고 공격력이 2씩 올라가요. 조개결계나 만조로 올라간 공격력을 원래대로 돌릴 수 있어요.'],
- ['소라','껍데기 돌진','나선형 껍데기를 지닌 바다 동물이에요. 독도 주변 바다에서도 살아요.','돌진할 때 남은 방어 2당 피해가 1 늘어요. 정화 카드로 방어를 미리 깎으세요.']
+ ['오징어','먹물 분사','독도 주변 바다에 살아요. 위험을 느끼면 먹물을 뿜어 몸을 숨겨요.','먹물 분사에 체력이 줄면 다음 턴 직접 정화량이 2씩 줄어요. 조개결계나 만조로 없앨 수 있어요.'],
+ ['섬기린초','별빛 개화','독도에서도 자라는 여러해살이풀이에요. 노란 별 모양 꽃이 모여 피어요.','별빛 개화를 쓰면 어둠이 10 늘고 공격력이 2 올라요. 올라간 공격력은 조개결계나 만조로 없앨 수 있어요.'],
+ ['소라','껍데기 돌진','나선형 껍데기를 지닌 바다 동물이에요. 독도 주변 바다에서도 살아요.','껍데기 돌진은 남은 방어 2마다 1씩 강해져요. 정화 카드로 방어를 먼저 줄여 보세요.']
 ];
 addPackData();
 beasts[17]=['강치의 잔영',151,[10,18,0,21,12,17]];
 moves[17]=['그림자 너울','잔영 삼연격','껍데기 봉합','검은 해일','허물 베기','밤의 파도'];
-eco[17]=['강치의 잔영','잔영 삼연격','정화된 강치의 형상을 본떠 어둠이 남긴 빈 껍데기예요.','두 번째 공격은 3연타예요. 껍데기를 봉합한 다음 검은 해일을 일으켜요. 어둠이 절반 이하면 공격이 3 강해져요.'];
+eco[17]=['강치의 잔영','잔영 삼연격','정화된 강치의 형상을 본떠 어둠이 남긴 빈 껍데기예요.','잔영 삼연격으로 세 번 연속 공격해요. 껍데기를 봉합해 방어를 쌓은 다음 검은 해일을 일으켜요. 어둠이 절반 이하면 공격이 3 강해져요.'];
 function sourceFor(n){
  if(n===15||n===16)return 'https://www.nibr.go.kr/aiibook/catImage/78/Dokdo.pdf';
  if(n===13||n===14)return 'https://dokdo.mofa.go.kr/kor/introduce/nature.jsp';
@@ -174,7 +174,7 @@ function strikesAgainstHero(per,count,preview=false,initial=null){
 }
 function forecast(a){
  const b=g.b;
- if(dotDue(b)>=b.hp)return '지속 정화로 행동 전에 풀려나요.';
+ if(dotDue(b)>=b.hp)return '잔불이나 침식으로 행동하기 전에 풀려나요.';
  const p=healthResult(b.pollen?2:0);
  const hits=a.d?strikesAgainstHero(a.per,a.count,true,p):[];
  const hp=hits.at(-1)?.hp??p.hp;
@@ -369,7 +369,7 @@ function overlay(){
    mapView(true);inMap=false;$('atlas').inert=true
  }
  if(atHome&&!sub)return homeView();
- if(sub==='newrun')return modal('새 항해','<p>진행 중인 항해는 이전 기록에 보관됩니다.</p>'+row(btn('돌아가기','close'),btn('출항하기','fresh','gold')),false,true);
+ if(sub==='newrun')return modal('새 항해','<p>진행 중인 항해는 메인 화면의 ‘이전 기록’에 남아요.</p>'+row(btn('돌아가기','close'),btn('출항하기','fresh','gold')),false,true);
  if(sub==='settings'&&atHome)return modal('설정','<div class="list">'+Seasound.controls()+btn('전투 방법','help')+btn('항로 안내','guide')+'</div>'+row(btn('닫기','close')),false,true);
  let b=g.b;
  if(sub){
@@ -384,13 +384,13 @@ function overlay(){
  if(sub==='saveSlots'||sub==='loadSlots')return slotPanel(sub==='saveSlots');
  if(sub==='overwrite'||sub==='restoreSlot')return slotConfirm();
  if(sub==='route')return mapView(true);
- if(sub==='settings')return modal('항해 설정','<div class="list">'+Seasound.controls()+btn('저장하기','saveSlots')+btn('불러오기','loadSlots')+btn('전투 방법','help')+btn('유물 보기 · '+g.relic.length,'relic')+btn('메인 화면','home')+'</div><p>'+(autoProblem?autoHint():'이 브라우저에 진행 상황이 자동 저장돼요.')+'</p>'+row(btn('계속하기','close','gold')),false,true);
+ if(sub==='settings')return modal('항해 설정','<div class="list">'+Seasound.controls()+btn('저장하기','saveSlots')+btn('불러오기','loadSlots')+btn('전투 방법','help')+btn('유물 보기 · '+g.relic.length,'relic')+btn('메인 화면','home')+'</div><p>'+(autoProblem?autoHint():'진행 상황은 이 브라우저에 자동으로 저장돼요.')+'</p>'+row(btn('계속하기','close','gold')),false,true);
  
  if(sub==='relic')return modal('보유 유물 · '+g.relic.length,'<div class="list">'+(g.relic.map(relicInfo).join('')||'<p>출항 선물과 상점, 보물, 정예 전투에서 얻어요.</p>')+'</div>'+row(btn('유물 도감','collection'),btn('닫기','close')),false,true);
- if(sub==='guide')return modal('항로 안내',statLine()+'<div class="help"><div>아래에서 위로 이동해요. 진하게 표시된 지점을 눌러 목적지를 살펴본 뒤 이동하세요.</div><div><b>전투</b>　정령의 어둠을 0으로 줄이면 금화를 얻고 카드를 고른 뒤 능력 하나를 올려요.</div><div><b>지속 정화</b>　정령이 움직이기 전에 방어를 무시하고 정화해요. 잔불은 매 턴 1씩 줄고 최대 3턴 뒤에 꺼져요. 침식은 3턴 동안 같은 양을 정화해요.</div><div><b>전투 전 퀴즈</b>　일반·정예는 정답 시 30% 확률로 축복, 오답 시 쇠약이에요. 보스는 3문제 중 2개를 맞히면 쇠약을 피하고 모두 맞히면 축복을 받아요.</div><div><b>정예</b>　정예 정령을 구하면 유물도 얻어요.</div><div><b>기록</b>　독도 문제를 풀면 추가 보상을 받아요.</div><div><b>상점</b>　카드와 유물을 사고 덱을 정리해요.</div><div><b>쉼터</b>　체력을 회복하거나 카드를 강화해요.</div><div><b>보물</b>　유물이나 금화를 얻어요.</div><div><b>수호령</b>　9층에서 강치를 구하고, 이후 9층마다 잔영과 싸워요. 오를수록 정령의 어둠과 공격력이 높아져요. 새 항해를 시작하면 성장이 초기화돼요.</div></div>'+row(btn('닫기','close')),false,true);
+ if(sub==='guide')return modal('항로 안내',statLine()+'<div class="help"><div>아래에서 위로 이동해요. 진하게 표시된 지점을 눌러 목적지를 살펴본 뒤 이동하세요.</div><div><b>전투</b>　정령의 어둠을 0으로 줄이면 금화를 얻어요. 그다음 카드를 고르고 능력 하나를 올려요.</div><div><b>잔불과 침식</b>　정령이 행동하기 전에 방어를 무시하고 정화해요. 잔불은 매 턴 1씩 줄고 최대 3턴 뒤에 꺼져요. 침식은 3턴 동안 같은 양을 정화해요.</div><div><b>전투 전 퀴즈</b>　일반전과 정예전은 문제를 맞히면 30% 확률로 축복을 받고, 틀리면 쇠약에 걸려요. 보스전은 3문제 중 2개를 맞히면 쇠약을 피하고, 모두 맞히면 축복을 받아요.</div><div><b>정예</b>　정예 정령을 구하면 유물도 얻어요.</div><div><b>기록</b>　독도 문제를 풀면 추가 보상을 받아요.</div><div><b>상점</b>　카드와 유물을 사고 덱을 정리해요.</div><div><b>쉼터</b>　체력을 회복하거나 카드를 강화해요.</div><div><b>보물</b>　유물이나 금화를 얻어요.</div><div><b>수호령</b>　9층에서 강치를 구하고, 이후 9층마다 잔영과 싸워요. 오를수록 정령의 어둠과 공격력이 높아져요. 새 항해를 시작하면 성장이 초기화돼요.</div></div>'+row(btn('닫기','close')),false,true);
  let deck=sub==='draw'?b.draw.slice().sort((a,b)=>a-b):sub==='discard'?b.discard:g.deck;
  let title={draw:'뽑을 카드',discard:'버린 카드',deck:'내 덱',remove:'제거할 카드 선택',upgrade:'강화할 카드 선택'}[sub];
- if(title)return modal(title+' · '+deck.length,(sub==='deck'?statLine():'')+(sub==='draw'?'<p>실제 뽑는 순서와 다르게 표시돼요.</p>':sub==='upgrade'?'<p>카드를 눌러 강화 결과를 확인하세요.</p>':sub==='remove'?'<p>만조 없이 반복해서 쓸 수 있는 정화 카드 한 장은 남겨야 해요.</p>':'')+'<div class="cards">'+deck.map((c,i)=>card(c,sub==='remove'||sub==='upgrade'?sub+'pick:'+i:'',sub==='upgrade'&&c>=CARD_COUNT||sub==='remove'&&!canRemove(i))).join('')+'</div>'+row(btn('카드 설명','rules:2'),btn('닫기','close')),true,true);
+ if(title)return modal(title+' · '+deck.length,(sub==='deck'?statLine():'')+(sub==='draw'?'<p>실제로 뽑는 순서와는 달라요.</p>':sub==='upgrade'?'<p>카드를 눌러 강화 결과를 확인하세요.</p>':sub==='remove'?'<p>언제든 다시 쓸 수 있는 정화 카드가 적어도 한 장은 남아야 해요. 흐린 카드는 제거할 수 없어요.</p>':'')+'<div class="cards">'+deck.map((c,i)=>card(c,sub==='remove'||sub==='upgrade'?sub+'pick:'+i:'',sub==='upgrade'&&c>=CARD_COUNT||sub==='remove'&&!canRemove(i))).join('')+'</div>'+row(btn('카드 설명','rules:2'),btn('닫기','close')),true,true);
  if(sub==='confirmup'||sub==='confirmrm'){
  let c=g.deck[chosen],up=sub==='confirmup';
  return modal(up?'카드 강화':'카드 제거','<div class="cards">'+card(c)+(up?card(c+CARD_COUNT):'')+'</div><p class="explainUp">'+explainCard(up?c+CARD_COUNT:c)+(exhausts(c%CARD_COUNT)?' '+exhaustNote:'')+'</p>'+row(btn('다시 선택',up?'upgrade':'remove'),btn(up?'강화하기':'제거 · 35 금화',up?'doUp':'doRm','gold')),false,true)
@@ -402,13 +402,13 @@ function overlay(){
  case 'map':return mapView(false);
  case 'cache':return modal('파도에 실려 온 상자',g.find==null?'<p>금화 60개를 발견했어요.</p>'+row(btn('가져가기','claim','gold')):relicInfo(g.find)+row(btn('금화 45개','cash'),btn('유물 얻기','claim','gold')));
  case 'reward':if(lesson)return lessonReward();return modal('정화 완료','<div class="reward">'+icon('coin')+' 금화 +'+g.money+(has(4)?'　·　등대 조각 발동':'')+(has(9)?'　·　나침반 +12 포함':'')+'</div>'+(g.prize!=null?relicInfo(g.prize):'')+'<p>덱에 넣을 카드 한 장을 선택하세요.</p><div class="cards">'+g.offers.map((c,i)=>card(c,'take:'+i)).join('')+'</div>'+row(btn('카드 설명','rules:2'),btn('내 덱','deck'),btn('건너뛰기','next')));
- case 'shop':return modal('해상 상점',scenery('shop')+'<div class="reward">'+icon('coin')+' '+g.coins+' 금화</div><div class="list">'+g.shop.map((c,i)=>c==null?'':'<button data-do="buy:'+i+'" '+(g.coins<35?'disabled':'')+'><img src="c'+c+'.webp"><div>'+cards[c][0]+' · 기력 '+cards[c][2]+'<small>'+cardSummary(c)+(exhausts(c)?' · 소멸':'')+'</small></div><em>35 금화</em></button>').join('')+(g.stock==null?'':'<button data-do="get" '+(g.coins<65?'disabled':'')+'><img src="media/r'+g.stock+'.webp"><div>'+relics[g.stock][0]+' · 유물<small>'+relics[g.stock][1]+'</small></div><em>65 금화</em></button>')+(g.removed?'':'<button data-do="remove" '+(g.coins<35?'disabled':'')+'>카드 1장 제거<em>35 금화</em></button>')+'</div>'+row(btn('카드 설명','rules:2'),btn('내 덱','deck'),btn('출항','next','gold')));
- case 'rest':return modal('바닷가 쉼터',scenery('rest')+'<p>'+icon('heart')+' 체력 '+g.hp+' / '+g.max+'　·　하나를 선택하세요.</p>'+row(btn('체력 22 회복','sleep','',g.hp>=g.max),btn('카드 강화','upgrade','gold',g.deck.every(c=>c>=CARD_COUNT)),btn('그냥 출발','next')));
+ case 'shop':return modal('해상 상점',scenery('shop')+'<div class="reward">'+icon('coin')+' '+g.coins+' 금화</div><div class="list">'+g.shop.map((c,i)=>c==null?'':'<button data-do="buy:'+i+'" '+(g.coins<35?'disabled':'')+'><img src="c'+c+'.webp"><div>'+cards[c][0]+' · 기력 '+cards[c][2]+'<small>'+cardSummary(c)+(exhausts(c)?' · 소멸':'')+'</small></div><em>35 금화</em></button>').join('')+(g.stock==null?'':'<button data-do="get" '+(g.coins<65?'disabled':'')+'><img src="media/r'+g.stock+'.webp"><div>'+relics[g.stock][0]+' · 유물<small>'+relics[g.stock][1]+'</small></div><em>65 금화</em></button>')+(g.removed?'':'<button data-do="remove" '+(g.coins<35?'disabled':'')+'>카드 1장 제거<em>35 금화</em></button>')+'</div>'+row(btn('카드 설명','rules:2'),btn('내 덱','deck'),btn('항해 계속하기','next','gold')));
+ case 'rest':return modal('바닷가 쉼터',scenery('rest')+'<p>'+icon('heart')+' 체력 '+g.hp+' / '+g.max+'　·　하나를 선택하세요.</p>'+row(btn('체력 22 회복','sleep','',g.hp>=g.max),btn('카드 강화','upgrade','gold',g.deck.every(c=>c>=CARD_COUNT)),btn('지나가기','next')));
  case 'quiz':return modal('독도 기록 발견','<p>'+questions[g.q][0]+'</p><div class="list">'+g.options.map(i=>btn(questions[g.q][1][i],'answer:'+i)).join('')+'</div>');
- case 'answer':return modal(g.correct?'정답이에요!':'기록을 확인해 봐요','<p>'+questions[g.q][2]+'</p><p class="reward">'+(g.correct?'금화 +30'+(g.recovered?' · 체력 '+g.recovered+' 회복':''):'금화 +10')+'</p><div class="gainNote">6학년 사회과 학습 보완 자료 '+questions[g.q][3]+'쪽</div>'+row(btn('계속','next','gold')));
+ case 'answer':return modal(g.correct?'정답이에요!':'아쉬워요!','<div class="explanation"><p class="asked">'+questions[g.q][0]+'</p><strong>정답　'+questions[g.q][1][0]+'</strong>'+(!g.correct&&g.chose?'<p class="myPick">내가 고른 답　'+questions[g.q][1][g.chose]+'</p>':'')+'<p>'+questions[g.q][2]+'</p></div><p class="reward">'+(g.correct?'금화 +30'+(g.recovered?' · 체력 '+g.recovered+' 회복':''):'금화 +10')+'</p><div class="gainNote">6학년 사회과 학습 보완 자료 '+questions[g.q][3]+'쪽</div>'+row(btn('계속','next','gold')));
  case 'growth':return growth();
  case 'won':return chapter();
- case 'lost':return modal('항해가 끝났습니다','<p>'+placeAt(g.stage)+'에서 '+beasts[b.id][0]+'에게 패했어요.</p>'+recap()+row(btn('불러오기','loadSlots'),btn('내 덱','deck'),btn('다시 출항',g.hard?'hard':'fresh','gold'),...(g.hard?[btn('일반 모드','fresh')]:[]),btn('메인 화면','home')))
+ case 'lost':return modal('항해가 끝났어요','<p>'+placeAt(g.stage)+'에서 '+beasts[b.id][0]+'에게 쓰러졌어요.</p>'+recap()+row(btn('불러오기','loadSlots'),btn('내 덱','deck'),btn('다시 출항',g.hard?'hard':'fresh','gold'),...(g.hard?[btn('일반 모드','fresh')]:[]),btn('메인 화면','home')))
  }
 }
 function heroBeat(hit,effect,applied=''){
@@ -565,12 +565,12 @@ function act(action){
  if(b.hand[i]==null||g.phase!=='battle')return;
  let castId=b.hand[i],id=castId%CARD_COUNT;let result=play(i,target);if(!result)return;
  let {damage,shield,heal,surge,absorbed}=result;castCard(i);
- if(id===9)msg('전투 끝까지 내 정화력 +'+b.power+' · 매번 적용');
+ if(id===9)msg('내 정화력 '+b.power+' · 전투가 끝날 때까지 유지돼요.');
  
  if(id===20)impact('hero','맹세 · 체력 −5','#ffa788',false,false,'cost');
  if(id===21&&result.spent)impact('hero','방어 소모 '+result.spent,'#a4eeff',false,false,'guard');
  if(id===22)msg('다음 턴 내 기력 −1');
- if(id===24)msg('다음 3턴 시작 시 체력을 회복해요.');
+ if(id===24)msg('다음 턴부터 3턴 동안 체력을 회복해요.');
  if(id===27)msg('등대불 · 최대 3턴 동안 매 턴 잔불 +'+valuesFor(castId,b.boon)[0]);
  if([16,17,25,27].includes(id)&&!surge){
   const [a,d]=valuesFor(castId,b.boon);
@@ -625,7 +625,7 @@ function act(action){
  case 'next':g.phase=g.phase==='reward'?'growth':'map';break;
 
  case 'take':if(g.phase!=='reward')return;g.deck.push(g.offers[i]);g.phase='growth';break;
- case 'answer':g.recovered=Math.min(10,g.max-g.hp);g.correct=i===0;g.coins+=g.correct?30:10;if(g.correct)heal(10);g.phase='answer';break;
+ case 'answer':g.recovered=Math.min(10,g.max-g.hp);g.correct=i===0;g.chose=i;g.coins+=g.correct?30:10;if(g.correct)heal(10);g.phase='answer';break;
  case 'buy':g.deck.push(g.shop[i]);g.shop[i]=null;g.coins-=35;msg('덱에 카드를 넣었어요.');break;
  case 'get':g.coins-=65;g.relic.push(g.stock);g.stock=null;msg(relics[g.relic.at(-1)][0]+' 획득!');break;
  case 'sleep':heal(22);g.phase='map';break;

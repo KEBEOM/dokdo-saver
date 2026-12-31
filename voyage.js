@@ -31,7 +31,7 @@ function previewNode(j,i){
  const ids=formation(j,i);
  if(ids)return ['무리 전투 · '+ids.length+'마리',ids.map(id=>beasts[id][0]).join(' · ')];
  let kind=g.route[j][i],foe=beasts[foeAt(j,i)][0];
- return {fight:['전투 · '+foe,'금화 획득 · 카드 선택 · 능력 강화'],elite:['정예 · '+foe,'정화하면 유물과 강화 카드 선택지 획득'],quiz:['독도 기록','문제를 맞히면 체력과 금화 획득'],rest:['쉼터','체력 22 회복 또는 카드 한 장 강화'],shop:['해상 상점','카드와 유물 구매 또는 카드 제거'],cache:['보물 상자','유물 또는 금화 획득'],boss:g.lap?['강치의 잔영','어둠이 남긴 빈 껍데기 파괴']:['강치 수호령','강치를 뒤덮은 안개를 베고 불씨 되찾기']}[kind];
+ return {fight:['전투 · '+foe,'금화 획득 · 카드 선택 · 능력 강화'],elite:['정예 · '+foe,'금화와 유물 획득 · 강화된 카드도 고를 수 있어요'],quiz:['독도 기록','문제를 맞히면 체력과 금화 획득'],rest:['쉼터','체력 22 회복과 카드 한 장 강화 중 하나'],shop:['해상 상점','카드와 유물 구매 또는 카드 제거'],cache:['보물 상자','유물과 금화 중 하나'],boss:g.lap?['강치의 잔영','어둠이 남긴 빈 껍데기 파괴']:['강치 수호령','강치를 뒤덮은 안개를 베고 불씨 되찾기']}[kind];
 }
 const glyphs={
  fight:'<path d="M7 5l5 1 17 18-5 5L6 11zM33 5l-5 1-17 18 5 5 18-18z" fill="currentColor" stroke="#452a2a" stroke-width="1.4"/><path d="m8 21 10 10M22 31l10-10M13 26l-8 8m22-8 8 8" stroke-width="3.6"/>',
@@ -96,7 +96,7 @@ function paintMap(read){
  chart.innerHTML='<svg class="roads" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">'+links+'</svg>'+pins;highlightStops(null);
  let p=read?g.stage:next,info=(read||picked==null)?null:previewNode(p,picked);
  $('dock').innerHTML=`<div class="place"><small>${(read?'현재 ':'')+floorAt(p)+'층 · '+(g.lap?'잔영 추적':'독도 항로')}</small><b>${placeAt(p)}</b></div>
- <div class="details">${read?'<b>항해 중</b><span>현재 만남을 마치면 이동할 수 있어요.</span>':!info?'<b>다음 항로 선택</b><span>진한 원 안의 지점을 선택하세요.</span>':'<b>'+info[0]+'</b><span>'+info[1]+'</span>'}</div>
+ <div class="details">${read?'<b>항해 중</b><span>지금 하는 일을 마치면 이동할 수 있어요.</span>':!info?'<b>다음 항로 선택</b><span>진한 동그라미 가운데 하나를 고르세요.</span>':'<b>'+info[0]+'</b><span>'+info[1]+'</span>'}</div>
  ${read?btn('돌아가기','returnMap','gold'):btn(p===0?(g.lap?'올라가기':'출항하기'):p===8?'도전하기':'이동하기','visit:'+picked,'gold',picked==null)}`
  if(lesson)coach()
 }

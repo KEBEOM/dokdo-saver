@@ -4,10 +4,10 @@ const floorAt=(j,run=g)=>(run.lap||0)*9+j+1;
 const placeAt=(j,run=g)=>(run.lap?heights:places)[j];
 const foeScale=()=>1+(g.lap||0)*.55;
 const growthStats=[
- ['power','정화력',1,'직접 정화할 때마다 적용','sword'],
- ['guard','방어',1,'매 턴 시작 시 획득','shield'],
- ['wave','만조 정화',3,'만조 때마다 전체에 적용','wave'],
- ['max','최대 체력',10,'현재 체력도 10 회복','heart']
+ ['power','정화력',1,'직접 정화할 때마다 더해져요','sword'],
+ ['guard','방어',1,'내 턴이 시작될 때마다 얻어요','shield'],
+ ['wave','만조 정화',3,'만조 때마다 모든 정령에게','wave'],
+ ['max','최대 체력',10,'지금 체력도 10 회복해요','heart']
 ];
 function attribute(key){
  if(key==='max')return g.max;
@@ -24,10 +24,10 @@ function growth(){
  const ascent=g.stage===8;
  const choices=growthStats.map(([key,name,n,desc,symbol],i)=>{
   const v=attribute(key);
-  return '<button data-do="gain:'+i+'">'+icon(symbol)+'<strong>'+name+' +'+n+'</strong><span>'+v+' → <b>'+(v+n)+'</b></span><small>'+(ascent&&key==='max'?'늘어난 체력까지 모두 회복':desc)+'</small></button>'
+  return '<button data-do="gain:'+i+'">'+icon(symbol)+'<strong>'+name+' +'+n+'</strong><span>'+v+' → <b>'+(v+n)+'</b></span><small>'+(ascent&&key==='max'?'늘어난 체력까지 모두 회복해요':desc)+'</small></button>'
  }).join('');
  if(lesson)return modal('9 / 9　능력 강화','<p>덱에 '+lesson.cardName+' 카드를 넣었어요.<br>이제 원하는 능력을 하나 올려 보세요.</p><div class="growth">'+choices+'</div><div class="gainNote">화살표 오른쪽이 강화 후 수치예요.</div>'+row(btn('연습 종료','quitLesson')));
- modal('해랑'+'의 성장','<p>능력 하나를 고르세요. 이번 항해가 끝날 때까지 유지돼요.</p><div class="growth">'+choices+'</div><div class="gainNote">'+(ascent?'체력을 모두 회복하고 '+(floorAt(8)+1)+'층으로 올라갑니다.':'유물 효과를 포함해요. · 체력 '+g.hp+' / '+g.max)+'</div>')
+ modal('해랑'+'의 성장','<p>능력 하나를 고르세요. 이번 항해가 끝날 때까지 유지돼요.</p><div class="growth">'+choices+'</div><div class="gainNote">'+(ascent?'체력을 모두 회복하고 '+(floorAt(8)+1)+'층으로 올라가요.':'유물 효과까지 더한 수치예요. · 체력 '+g.hp+' / '+g.max)+'</div>')
 }
 function gain(i){
  if(g.phase!=='growth'||!growthStats[i])return;
@@ -90,8 +90,8 @@ function chartRun(){
 }
 function chapter(){
  const first=!g.lap,level=floorAt(8);
- const title=first?'독도 등대가 다시 빛납니다':level+'층 · 잔영을 깨뜨렸다';
+ const title=first?'독도 등대가 다시 빛난다':level+'층 · 잔영을 깨뜨렸다';
  const lines=first?'강치는 자유를 되찾았다. 그러나 어둠이 남긴 빈 껍데기가 구름 위로 달아났다.':'껍데기가 부서지자 갇혔던 정령들이 바다로 돌아갔다. 검은 조각 하나가 안개 위로 달아났다.';
- modal(title,'<img class="scene beaconEnd" src="media/rescue3.webp" alt="파도 계단"><p>'+lines+'</p>'+(first?'<div class="gainNote">실제 강치는 지금은 멸종한 바다사자의 한 종류예요.<br>게임 속 강치는 그 기억을 담은 수호령이에요. · 13쪽</div>':'')+recap()+row(btn((first?'잔영 추적':'계속 오르기')+' · '+(level+1)+'층','ascend','gold'))+'<div class="gainNote">능력 강화 · 체력 전부 회복 · 덱과 유물 유지</div>'+row(btn('컷씬 다시 보기','replayRescue'),btn('메인 화면','home'),btn('새 항해','new'),btn('어려움 도전','hard')));
+ modal(title,'<img class="scene beaconEnd" src="media/rescue3.webp" alt="파도 계단"><p>'+lines+'</p>'+(first?'<div class="gainNote">실제 강치는 지금은 멸종한 바다사자의 한 종류예요.<br>게임 속 강치는 그 기억을 담은 수호령이에요. (자료 13쪽)</div>':'')+recap()+row(btn((first?'잔영 추적':'계속 오르기')+' · '+(level+1)+'층','ascend','gold'))+'<div class="gainNote">능력 강화와 체력 회복 · 덱과 유물은 그대로</div>'+row(btn('컷씬 다시 보기','replayRescue'),btn('메인 화면','home'),btn('새 항해','new'),btn('어려운 모드','hard')));
  if(first&&!g.storySeen)showRescue()
 }

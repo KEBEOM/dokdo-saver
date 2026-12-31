@@ -16,7 +16,7 @@ function showPulses(){
   target.style.animationDelay=n*.12+'s';
  });
  if(!queue.length)return;
- const texts=['기력 +1','방어 +3','만조 +4','정화력 +2','회복 +6','물결 +2','피해 흡수','기력 +1','가시 반격','금화 +12','잔불 4','부활!'];
+ const texts=['기력 +1','방어 +3','만조 정화 +4','정화력 +2','체력 +6','물결 +2','피해 막음','기력 +1','반격 정화','금화 +12','잔불 4','다시 일어남!'];
  const el=document.createElement('div');el.className='activated';
  el.innerHTML=queue.map(i=>'<span>'+relics[i][0]+' · '+texts[i]+'</span>').join('');
  $('sky').querySelector('.activated')?.remove();$('sky').append(el);setTimeout(()=>el.remove(),1600);
@@ -30,13 +30,13 @@ function ailmentView(){
 }
 function intentView(a){
  let b=g.b,freeze=b.weak&&a.d;
- if(dotDue(b)>=b.hp)return '<button class="intent intentV" data-do="intent">지속 정화 예정</button>';
+ if(dotDue(b)>=b.hp)return '<button class="intent intentV" data-do="intent">행동 전에 풀려나요</button>';
  let data=[a.trait,a.rage&&a.effect?'격노 +3':'',freeze?'약화 '+b.weak+'턴':'',b.fury?'공격력 +'+b.fury:'',b.id===4&&b.armor?'가시 2':''].filter(Boolean);
  return '<button class="intent intentV" data-do="intent"><span>'+icon(a.d?'sword':a.r?'heart':'shield')+a.name+' <strong>'+(a.count>1?a.per+'×'+a.count:a.d||a.a||Math.min(a.r,b.max-b.hp+dotDue(b)))+'</strong></span>'+(data.length?'<small>'+data.join(' · ')+'</small>':'')+'</button>'
 }
 function explainMove(){
  const a=intent(),b=g.b,resolve=forecast(a);
- let details=[b.pollen?'꽃가루가 '+b.pollen+'턴 남았어요. 턴을 마칠 때 체력 2를 잃어요.':'',b.ink?'먹물 때문에 이번 턴 직접 정화량이 2씩 줄어요.':'',b.weak?'적의 공격이 '+b.weak+'턴 동안 약해져요.':''].filter(Boolean).join(' ');
+ let details=[b.pollen?'꽃가루가 '+b.pollen+'턴 남았어요. 내 턴이 끝날 때 체력을 2 잃어요.':'',b.ink?'먹물이 묻어 이번 턴에는 직접 정화량이 2씩 줄어요.':'',b.weak?'적의 공격이 '+b.weak+'턴 동안 약해져요.':''].filter(Boolean).join(' ');
  modal(a.name,'<div class="moveInfo"><img src="s'+b.id+'.webp" alt=""><div><b>'+beasts[b.id][0]+'</b><div>'+resolve+'</div></div></div><p>'+(a.effect?.tip||eco[b.id][3])+'</p>'+dotInfo(b)+(details?'<p class="effects">'+details+'</p>':'')+row(btn('상태 효과','rules:3'),btn('전투로','close','gold')),false,true)
 }
 const hues=['#ffe391','#ff9e60','#b2efff','#efa9ff','#a7ef73','#83e8ff','#d49bff','#ffe774','#ffb764'];
