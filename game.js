@@ -545,7 +545,7 @@ function act(action){
   sailTo(i,()=>{locked=false;visit(i);sub='';render()});return
  }
  if(k==='home'){sub='';atHome=true;inMap=false;if(!autoProblem)save();return homeView()}
- if(k==='resume'||k==='restore'){if(k==='restore'&&!suspended)return;if(k==='restore'){[g,suspended]=[suspended,g];picked=null;mapScroll=null}picked=g.destination??null;sub='';atHome=false;started=true;sound('draw');if(!g.gift&&!g.relic.length&&g.phase==='battle')sub='gift';return render()}
+ if(k==='resume'||k==='restore'){if(k==='restore'&&!suspended)return;if(k==='restore'){[g,suspended]=[suspended,g];picked=null;mapScroll=null}picked=g.destination??null;sub='';atHome=false;started=true;sound('horn');if(!g.gift&&!g.relic.length&&g.phase==='battle')sub='gift';return render()}
  if(k==='new'){if(ongoing()){sub='newrun';return overlay()}return act('fresh')}
  if(k==='pick'){
   let [j,pos]=v.split(',').map(Number);
@@ -620,7 +620,7 @@ function act(action){
  const pause=enemyTurn(event);
  return finishDelay(pause+(event.skipped?170:795+beatMs*Math.max(0,(event.hits?.length||1)-1)))
  }
- sub='';sound(({fresh:'draw',hard:'draw',claim:'relic',cash:'buy',take:'flip',answer:i===0?'relic':'wrong',buy:'buy',get:'relic',sleep:'heal',doUp:'relic',doRm:'flip'})[k]||'tap');
+ sub='';sound(({fresh:'horn',hard:'horn',claim:'relic',cash:'buy',take:'flip',answer:i===0?'relic':'wrong',buy:'buy',get:'relic',sleep:'heal',doUp:'relic',doRm:'flip'})[k]||'tap');
  switch(k){
  case 'fresh':if(ongoing())suspended=g;atHome=false;fresh();break;
  case 'claim':if(g.find==null)g.coins+=60;else g.relic.push(g.find);g.phase='map';if(g.find!=null)msg(relics[g.find][0]+' 획득!');break;

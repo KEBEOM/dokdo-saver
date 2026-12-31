@@ -308,5 +308,5 @@ function slotAction(k,n){
  g=record.g;started=true;atHome=false;inMap=false;sub='';picked=g.destination??null;mapScroll=null;marked='';legendOpen=false;aiming=-1;pulses=[];bookPosition=null;
  $('game').classList.remove('targeting','tracking');
  if(g.phase==='battle'&&!g.gift&&!g.relic.length)sub='gift';
- render();sound('draw');return true
+ render();sound('horn');return true
 }

@@ -67,6 +67,25 @@ const Seasound=(()=>{
    osc.connect(v);osc.start(t);osc.stop(t+dur+.02);osc.onended=()=>v.disconnect()
   }
  }
+ // Ship's horn: two low reeds a third apart, a short call and a long one, with a faint echo off the cliffs.
+ function horn(){
+  const out=ctx.createBiquadFilter(),body=ctx.createBiquadFilter(),wet=gain(effects,.24),echo=ctx.createDelay(1);
+  out.type='lowpass';out.frequency.value=950;out.Q.value=.5;
+  body.type='peaking';body.frequency.value=330;body.Q.value=.9;body.gain.value=7;
+  out.connect(body);body.connect(effects);body.connect(echo);echo.delayTime.value=.42;echo.connect(wet);
+  let last;
+  for(const [at,length] of [[.02,.5],[.78,1.75]]){
+   const t=ctx.currentTime+at;
+   for(const [freq,amount] of [[116.5,.1],[117.3,.06],[146.8,.08]]){
+    const osc=ctx.createOscillator(),v=gain(out,0);
+    osc.type='sawtooth';osc.frequency.setValueAtTime(freq*.955,t);osc.frequency.exponentialRampToValueAtTime(freq,t+.16);
+    osc.frequency.setValueAtTime(freq,t+length);osc.frequency.exponentialRampToValueAtTime(freq*.965,t+length+.3);
+    v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(amount,t+.1);v.gain.setValueAtTime(amount,t+length);v.gain.exponentialRampToValueAtTime(.0001,t+length+.32);
+    osc.connect(v);osc.start(t);osc.stop(t+length+.36);osc.onended=()=>v.disconnect();last=osc
+   }
+  }
+  last.addEventListener('ended',()=>setTimeout(()=>{body.disconnect();wet.disconnect()},900))
+ }
  function dip(){
   let t=ctx.currentTime;duck.gain.cancelScheduledValues(t);duck.gain.setTargetAtTime(.54,t,.018);duck.gain.setTargetAtTime(1,t+.18,.15)
  }
@@ -75,6 +94,7 @@ const Seasound=(()=>{
   let p=.95+Math.random()*.1;
   const run=(notes,interval=.073,amp=.11)=>notes.forEach((v,i)=>ping(v,i*interval,amp,.48));
   switch(kind){
+   case 'horn':horn();sample('sea',.2,.9,.1);break;
    case 'ember':sample('snap',.35,p*1.7);sample('snap',.18,p*2.2,.075);ping(560,0,.065,.18,.25);ping(1080,.09,.035,.2,.46);break;
    case 'rain':sample('sea',.29,2.15);ping(830,0,.055,.19,.53);ping(620,.075,.045,.18,.51);break;
    case 'pollen':run([660,494,330],.055,.046);break;
