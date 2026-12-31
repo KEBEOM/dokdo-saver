@@ -18,7 +18,7 @@ function homeView(){
  </div>
  <div class="menu">
  <button class="sail" data-do="${again?'resume':'new'}"><span>${again?'이어하기':'새 항해'}</span></button>
- ${again?'<div class="saved">'+(g.phase==='map'?floorAt(g.stage+1)+'층 출발 전 · '+placeAt(g.stage+1):placeAt(g.stage)+' · '+floorAt(g.stage)+'층')+'</div>':''}
+ ${again?'<div class="saved">'+roundAt()+'라운드 · '+(g.phase==='map'?floorAt(g.stage+1)+'층 출발 전 · '+placeAt(g.stage+1):placeAt(g.stage)+' · '+floorAt(g.stage)+'층')+'</div>':''}
  <button class="loadVoyage" data-do="loadSlots">불러오기</button>
  <div class="options">${again?'<button data-do="new">'+compassArt()+'새 항해</button><i></i>':''}<button data-do="book">${icon('book')}정령 도감</button><i></i><button data-do="practice">${icon('sword')}튜토리얼</button></div>
  ${suspended&&suspended.phase!=='lost'?'<button class="backup" data-do="restore">이전 기록 · '+(floorAt(suspended.stage+(suspended.phase==='map'?1:0),suspended)+'층 · '+placeAt(suspended.stage+(suspended.phase==='map'?1:0),suspended))+'</button>':''}
@@ -51,7 +51,7 @@ function mapView(read){
  map.hidden=false;map.inert=false;$('game').inert=true;
  map.classList.toggle('above',!!g.lap);map.innerHTML=`<div class="chartsea${g.lap?' upperSea':''}"></div>
  <header class="mapbar">
- ${'<div class="chartname">'+compassArt()+'<span>'+(g.lap?'잔영 추적':'독도 항로')+'</span></div>'}
+ ${'<div class="chartname">'+compassArt()+'<span>'+(g.lap?'잔영 추적':'독도 항로')+'</span>'+(lesson?'':floorMark(read?Math.max(0,g.stage):Math.min(8,g.stage+1)))+'</div>'}
  <nav class="nav"><span class="health">${icon('heart')} ${g.hp}<small> / ${g.max}</small></span><span class="stat">${icon('coin')}${g.coins}</span>
  ${!lesson&&!read?'<button class="mapSave" data-do="saveSlots" aria-label="저장하기">'+(autoProblem?'저장 확인':'저장하기')+'</button>':''}
  <button data-do="relic" class="mapGem" aria-label="보유 유물"><img alt="" src="media/r${g.relic[0]??0}.webp"><small>${g.relic.length}</small></button><button data-do="deck" aria-label="덱 보기">${icon('deck')} 덱 ${g.deck.length}</button><button data-do="guide" aria-label="항로 안내">${icon('book')}<span>안내</span></button>
@@ -93,9 +93,9 @@ function paintMap(read){
  let group=formation(j,i),label=group?'무리 전투':types[t][0],desc=previewNode(j,i);
  pins+=`<button class="stop ${x>66?"rightside":x>34?"middle":""} pin-${t} ${open?'open':''} ${active?'selected':''} ${done?'seen':''} ${now?'here':''} ${dim?'mutedpin':''}" style="left:${x}%;top:${y}%" data-do="pick:${j},${i}" title="${placeAt(j)} · ${desc[0]}" aria-label="${floorAt(j)}층 ${desc[0]}${open?' 선택 가능':''}" ${open?'aria-pressed="'+active+'"':''}><span>${medallion(t)}</span>${group?'<b class="packSize">×'+group.length+'</b>':''}${done?'<em>✓</em>':''}${open||now?'<strong>'+(now?'현재 위치':label)+'</strong>':''}</button>`;
  }));
- chart.innerHTML='<svg class="roads" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">'+links+'</svg>'+pins;highlightStops(null);
+ chart.innerHTML='<svg class="roads" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">'+links+'</svg>'+g.route.map((_,j)=>'<span class="floorTag '+(j===(read?g.stage:next)?'current':j<=g.stage?'passed':'')+'" style="top:'+(8.4+(8-j)*10.62)+'%" aria-hidden="true">'+floorAt(j)+'층</span>').join('')+pins;highlightStops(null);
  let p=read?g.stage:next,info=(read||picked==null)?null:previewNode(p,picked);
- $('dock').innerHTML=`<div class="place"><small>${(read?'현재 ':'')+floorAt(p)+'층 · '+(g.lap?'잔영 추적':'독도 항로')}</small><b>${placeAt(p)}</b></div>
+ $('dock').innerHTML=`<div class="place"><small>${(read?'현재 ':'')+(g.lap?'잔영 추적':'독도 항로')} ${floorMark(p)}</small><b>${placeAt(p)}</b></div>
  <div class="details">${read?'<b>항해 중</b><span>지금 하는 일을 마치면 이동할 수 있어요.</span>':!info?'<b>다음 항로 선택</b><span>진한 동그라미 가운데 하나를 고르세요.</span>':'<b>'+info[0]+'</b><span>'+info[1]+'</span>'}</div>
  ${read?btn('돌아가기','returnMap','gold'):btn(p===0?(g.lap?'올라가기':'출항하기'):p===8?'도전하기':'이동하기','visit:'+picked,'gold',picked==null)}`
  if(lesson)coach()

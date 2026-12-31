@@ -2,7 +2,7 @@
 function battleBar(){
  let stage=Math.max(0,g.stage);
  return `<div class="sailstats"><strong>${'해랑'}</strong><span class="stat life">${icon('heart')}${g.hp}/${g.max}</span><span class="stat">${icon('coin')}${g.coins}</span></div>
- <div class="progress">${g.b.boon?'<button data-do="rules:3" class="quizStatus '+(g.b.boon>0?'good':'bad')+'">'+(g.b.boon>0?'축복 +1':'쇠약 −1')+'</button>':'<span>'+placeAt(stage)+'</span>'}<b>${floorAt(stage)}층</b><em>${g.b.turn}턴</em></div>
+ <div class="progress">${floorMark(stage)}${g.b.boon?'<button data-do="rules:3" class="quizStatus '+(g.b.boon>0?'good':'bad')+'">'+(g.b.boon>0?'축복 +1':'쇠약 −1')+'</button>':'<span>'+placeAt(stage)+'</span>'}<em>${g.b.turn}턴</em></div>
  <nav class="nav"><button data-do="help" aria-label="전투 도움말"><b class="hintMark">?</b></button><button data-do="book" aria-label="정령 도감">${icon('book')}</button><button data-do="route" aria-label="항로 보기">${icon('map')}<span>항로</span></button><button data-do="deck" aria-label="덱 보기">${icon('deck')}${g.deck.length}</button><button data-do="settings" aria-label="설정">${icon('gear')}</button></nav>`
 }
 function pileButtons(){

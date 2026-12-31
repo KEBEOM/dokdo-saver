@@ -253,7 +253,7 @@ function slotSummary(record){
  const title={map:'항로',battle:'전투 '+r.b.turn+'턴',growth:'성장',challenge:'전투 퀴즈',lost:'항해 종료',won:'보스 정화',shop:'상점',rest:'쉼터',answer:'기록',quiz:'기록',reward:'보상',cache:'보물'};
  const floor=floorAt(r.stage,r);
  const when=record.time?new Date(record.time).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):'이전 버전 기록';
- return (r.phase==='map'?(floor+1)+'층 출발 전':floor+'층')+' · '+(title[r.phase]||'항해')+' · 체력 '+r.hp+'/'+r.max+'<small>'+when+'</small>'
+ return roundAt(r)+'라운드 '+(r.phase==='map'?(floor+1)+'층 출발 전':floor+'층')+' · '+(title[r.phase]||'항해')+' · 체력 '+r.hp+'/'+r.max+'<small>'+when+'</small>'
 }
 function slotPanel(writing,notice=''){
  const entries=(writing?[1,2,3]:[0,1,2,3]).map(n=>{

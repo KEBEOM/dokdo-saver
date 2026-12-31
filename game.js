@@ -271,7 +271,7 @@ function relicPick(){return mix(relics.map((_,i)=>i).filter(i=>!has(i)))[0]}
 function victory(){
  g.kills++;if(has(4)){heal(6);fire(4)}
  let elite=g.b.kind==='elite';g.money=elite?48:25+rand(10);if(has(9)){g.money+=12;fire(9)}g.coins+=g.money;
- if(g.b.kind==='boss'){g.phase='won';g.storySeen=!!g.lap;return}
+ if(g.b.kind==='boss'){g.wounds=g.hp;g.hp=g.max;g.phase='won';g.storySeen=!!g.lap;return}
  g.prize=elite?relicPick():undefined;if(g.prize!=null)g.relic.push(g.prize);
  g.offers=offerCards(3).map((v,i)=>v+(elite&&i===0?CARD_COUNT:0));g.phase='reward'
 }
@@ -357,7 +357,7 @@ function modal(title,html,wide=false,close=false){
  veil.innerHTML='<section class="panel '+(wide?'wide':'')+'" role="dialog" aria-modal="true" aria-label="'+title+'">'+(close?'<button class="close" aria-label="닫기" data-do="close">×</button>':'')+'<h2>'+title+'</h2>'+html+'</section>'
 }
 const row=(...items)=>'<div class="row">'+items.join('')+'</div>';
-const recap=()=>'<p>'+floorAt(g.stage)+'층　·　정화 '+g.kills+'회　·　사용한 카드 '+g.used+'장</p>';
+const recap=()=>'<p>'+roundAt()+'라운드 '+floorAt(g.stage)+'층　·　정화 '+g.kills+'회　·　사용한 카드 '+g.used+'장</p>';
 const relicInfo=i=>'<div class="item"><img src="media/r'+i+'.webp"><div>'+relics[i][0]+'<small>'+relics[i][1]+'</small></div></div>';
 function overlay(){
  stopAutoEnd();
@@ -373,6 +373,7 @@ function overlay(){
  if(sub==='settings'&&atHome)return modal('설정','<div class="list">'+Seasound.controls()+btn('전투 방법','help')+btn('항로 안내','guide')+'</div>'+row(btn('닫기','close')),false,true);
  let b=g.b;
  if(sub){
+ if(sub==='wonMore'&&g.phase==='won')return chapter();
  if(sub==='gift')return lesson?lessonGift():giftView();
  if(sub==='pack')return packInfo(null);
  if(sub.startsWith('unit:'))return packInfo(Number(sub.split(':')[1]));
@@ -522,6 +523,7 @@ function act(action){
  if(aiming>=0)clearTarget();
  if(k==='gain')return gain(i);
  if(k==='ascend'&&g.phase==='won'){sub='';g.phase='growth';sound('draw');return render()}
+ if(k==='wonMore'&&g.phase==='won'){sub='wonMore';return overlay()}
  if(k==='replayRescue'&&g.phase==='won')return showRescue();
 
  if(k==='symbol'){highlightStops(v);return}

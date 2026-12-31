@@ -1602,3 +1602,35 @@ header{padding:0 3%}
  #veil .trial .verdict{margin:8px 0;padding:7px 10px}
  #veil .panel:has(.explanation){padding:14px}
 }
+
+/* v23. Round and floor sit beside the route name. */
+.floorMark{display:inline-flex!important;align-items:center;gap:7px;white-space:nowrap;width:auto!important;line-height:1.2;font-family:inherit;letter-spacing:0}
+#game .floorMark b,#atlas .floorMark b{padding:2px 7px;border-radius:6px;background:#a8483a;color:#fff6e4;font-size:.86em;font-weight:850}
+#game .floorMark strong,#atlas .floorMark strong{font-size:1.2em;font-weight:900;color:#ffdf96}
+.chartname .floorMark{font:800 17px/1.2 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;margin-left:6px;text-shadow:none}
+#atlas.above .chartname>span:not(.floorMark){font:850 21px/1.2 system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#dock .place .floorMark{display:none!important}
+#chart .floorTag{position:absolute;left:2.2%;transform:translateY(-50%);font-size:14px;font-weight:850;color:#6d5237;pointer-events:none;letter-spacing:-.04em}
+#chart .floorTag.passed{opacity:.55}
+#chart .floorTag.current{color:#fff6e4;background:#a8483a;padding:1px 6px;border-radius:6px;margin-left:-4px}
+.fullHeal{margin:12px auto;width:max-content;max-width:100%;padding:7px 15px;border-radius:9px;border:1px solid #6db698;background:#15392f;color:#d3ffe6;font-weight:800}
+.fullHeal b{color:#9dffd0;font-size:1.15em}
+.moreList{display:grid;gap:9px;width:min(320px,100%);margin:14px auto}
+.moreList .btn{width:100%}
+@media(orientation:portrait),(max-width:680px){
+ #dock .place .floorMark{display:inline-flex!important;gap:5px}
+ #atlas #dock .place small{font-size:14px}
+ #chart .floorTag{font-size:11px;left:.6%}
+ #chart .floorTag.current{padding:1px 4px;margin-left:0}
+}
+@media(max-width:480px) and (orientation:portrait){
+ #game #hud .progress>span:not(.floorMark){display:none}
+ #game #hud .progress{flex-wrap:nowrap;gap:7px;width:max-content;max-width:none;white-space:nowrap}
+ #chart .floorTag{font-size:10.5px;left:.3%;letter-spacing:-.06em}
+}
+@media(min-width:481px) and (max-width:900px) and (orientation:portrait){#game #hud .progress{flex-wrap:nowrap;white-space:nowrap;width:max-content;max-width:none}}
+@media(orientation:landscape) and (max-height:570px){
+ .chartname .floorMark{font-size:14px}#atlas.above .chartname>span:not(.floorMark){font-size:17px}
+ #chart .floorTag{font-size:12px}
+ .panel:has(.beaconEnd) .fullHeal{margin:6px auto;padding:4px 12px}
+}
