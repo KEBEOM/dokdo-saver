@@ -9,9 +9,9 @@ function floorMark(j){
 }
 const foeScale=()=>1+(g.lap||0)*.55;
 const growthStats=[
- ['power','정화력',1,'직접 정화할 때마다 더해져요','sword'],
+ ['power','공격력',1,'카드로 피해를 줄 때마다 더해져요','sword'],
  ['guard','방어',1,'내 턴이 시작될 때마다 얻어요','shield'],
- ['wave','만조 정화',3,'만조 때마다 모든 정령에게','wave'],
+ ['wave','만조 피해',3,'만조 때마다 모든 정령에게','wave'],
  ['max','최대 체력',10,'지금 체력도 10 회복해요','heart']
 ];
 function attribute(key){

@@ -67,7 +67,7 @@ function draw(){
  else s+='<div class="pill '+(right?'':'bad')+'">'+(right?'정답이에요!':'다시 살펴봐요. 고른 답은 ‘'+[a,b,c][picked]+'’예요.')+'</div><b>정답　'+a+'</b><p>'+why+'</p><small>학습 보완 자료 '+page+'쪽</small><div class="act"><button class="dark" onclick="advance()">'+(pos===seq.length-1?'결과 보기':'다음 문제　→')+'</button></div>';
  put(s)
 }
-function advance(){if(picked===null)return;if(++pos<seq.length)return ask();const n=seq.length-wrong.length;let msg=seq.length===3&&unit>=4&&unit<8?['쇠약 · 직접 정화량과 카드 방어 −1','쇠약 · 직접 정화량과 카드 방어 −1','능력치 유지','축복 · 모든 카드 효과 +1'][n]:'';
+function advance(){if(picked===null)return;if(++pos<seq.length)return ask();const n=seq.length-wrong.length;let msg=seq.length===3&&unit>=4&&unit<8?['쇠약 · 카드 피해와 카드 방어 −1','쇠약 · 카드 피해와 카드 방어 −1','능력치 유지','축복 · 모든 카드 효과 +1'][n]:'';
  put('<b>'+groups[unit]+'</b><h2>'+seq.length+'문제 중 '+n+'개 정답</h2>'+(msg?'<div class="pill">게임에서 받을 효과　'+msg+'</div>':'')+'<p>짝에게 설명해 볼까요?</p><strong>'+['울릉도에서 독도까지 어떻게 갈까요?','독도 주변에 물고기가 많이 사는 까닭은 무엇일까요?','옛 기록에서 독도를 뜻하는 이름 두 가지를 찾아보세요.','안용복과 홍순칠은 각각 어떻게 독도를 지켰나요?','수호령 강치와 실제 강치는 어떻게 다를까요?','칙령의 어느 부분이 독도를 다스렸다는 근거가 될까요?','옛 지도에서 나라별 색을 비교하는 까닭은 무엇인가요?','우리 반은 어떻게 독도를 알릴 수 있을까요?','독도의 가치를 한 가지 골라 설명해 보세요.'][unit]+'</strong><div class="act"><button onclick="home()">주제 선택</button>'+(wrong.length?'<button class="dark" onclick="start(unit,wrong.slice())">틀린 문제 다시 풀기</button>':'<button class="dark" onclick="start((unit+1)%9)">다음 주제</button>')+'</div>')
 }
 function review(){put('<b>교사용 자료</b><h2>독도 탐구 문항과 해설</h2><p>문항을 누르면 정답과 해설, 자료 쪽수가 나와요.</p>'+trials.map(([t,q,a,b,c,w,p],i)=>'<details><summary>'+(i+1)+'. '+q+'</summary><p><b>'+a+'</b>　·　'+p+'쪽</p>'+w+'</details>').join('')+'<div class="act"><button onclick="home()">주제 선택</button></div>')}

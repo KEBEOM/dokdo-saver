@@ -91,7 +91,7 @@ function dotInfo(f){
   if(f.emberFuel)lines.push('등대불로 매 턴 잔불 '+f.emberFuel+'씩 추가')
  }
  for(const r of f.erosion||[])lines.push('침식 '+r.left+'턴 남음 · 매 턴 '+r.rate);
- return lines.length?'<div class="dotRead">'+lines.join('<br>')+'<br>행동 전에 방어를 무시하고 '+Math.min(f.hp,dotDue(f))+' 정화</div>':''
+ return lines.length?'<div class="dotRead">'+lines.join('<br>')+'<br>행동 전에 방어를 무시하고 '+Math.min(f.hp,dotDue(f))+' 피해</div>':''
 }
 // A charged meter is not yet high tide. Only the next turn's first play qualifies.
 const tideOnly=c=>c%CARD_COUNT===5||c%CARD_COUNT===10;
@@ -116,7 +116,7 @@ function extraMove(f,slot){
  const frost={name:'찬물살',label:'한기',cold:true,tip:'내 체력이 줄면 다음 턴 기력이 1 줄어요. 방어로 막으세요.'};
  const rash={name:'가시꽃',label:'꽃가루',rash:true,tip:'내 체력이 줄면 다음 두 번의 내 턴이 끝날 때마다 체력을 2씩 잃어요. 조개결계나 만조로 없앨 수 있어요.'};
  const double={name:'겹물결',label:'2연타',repeat:2,tip:'두 번 연속 공격해요. 방어는 공격마다 줄어들어요.'};
- const charged={name:'밀어붙이기',label:'방어 비례',bonus:Math.floor(f.armor/2),tip:'남은 방어 2마다 공격이 1 강해져요. 정화 카드로 방어를 먼저 줄여 보세요.'};
+ const charged={name:'밀어붙이기',label:'방어 비례',bonus:Math.floor(f.armor/2),tip:'남은 방어 2마다 공격이 1 강해져요. 공격 카드로 방어를 먼저 줄여 보세요.'};
  switch(f.id){
   case 1:if(slot===2)return charged;break;
   case 2:if(slot===3)return alt?double:frost;break;
@@ -250,7 +250,7 @@ function slotSummary(record){
  if(record?.error)return '기록을 읽을 수 없어요';
  if(!record)return '비어 있음';
  const r=record.g;
- const title={map:'항로',battle:'전투 '+r.b.turn+'턴',growth:'성장',challenge:'전투 퀴즈',lost:'항해 종료',won:'보스 정화',shop:'상점',rest:'쉼터',answer:'기록',quiz:'기록',reward:'보상',cache:'보물'};
+ const title={map:'항로',battle:'전투 '+r.b.turn+'턴',growth:'성장',challenge:'전투 퀴즈',lost:'항해 종료',won:'보스 격파',shop:'상점',rest:'쉼터',answer:'기록',quiz:'기록',reward:'보상',cache:'보물'};
  const floor=floorAt(r.stage,r);
  const when=record.time?new Date(record.time).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}):record.label||'이전 버전 기록';
  return roundAt(r)+'라운드 '+(r.phase==='map'?(floor+1)+'층 출발 전':floor+'층')+' · '+(title[r.phase]||'항해')+' · 체력 '+r.hp+'/'+r.max+'<small>'+when+'</small>'

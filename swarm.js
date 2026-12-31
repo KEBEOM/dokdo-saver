@@ -4,10 +4,10 @@ const hatchlings=[
  ['콩집게',18,[4,0,7],['톡 집기','집게 방패','돌진'],1,'집게 방패로 방어를 5 얻고, 다음 턴에 돌진해요.'],
  ['솜괭이',13,[4,5,6],['쌍부리','날개치기','쌍부리'],2,'쌍부리로 두 번 연속 쪼아요. 두 번을 합친 만큼 방어를 준비하세요.'],
  ['이슬송이',12,[3,0,5],['꽃씨탄','이슬 나눔','줄기 채찍'],3,'이슬 나눔으로 남아 있는 정령 모두의 어둠을 4씩 늘려요. 두 번째 턴부터 세 턴마다 써요.'],
- ['먹방울',14,[3,4,5],['먹물 방울','촉수치기','물총'],6,'먹물 방울에 체력이 줄면 다음 턴에 직접 정화량이 2씩 줄어요. 조개결계나 만조로 없앨 수 있어요.'],
- ['가시복실',15,[3,0,7],['물방울','가시 팽창','몸통박치기'],8,'가시 팽창으로 방어를 5 얻어요. 방어가 남아 있을 때 직접 정화하면 가시 피해 2를 받아요.','복어','독도 주변 바다에서 볼 수 있는 물고기예요. 위협을 느끼면 몸을 부풀려요.'],
+ ['먹방울',14,[3,4,5],['먹물 방울','촉수치기','물총'],6,'먹물 방울에 체력이 줄면 다음 턴에 카드 피해가 2씩 줄어요. 조개결계나 만조로 없앨 수 있어요.'],
+ ['가시복실',15,[3,0,7],['물방울','가시 팽창','몸통박치기'],8,'가시 팽창으로 방어를 5 얻어요. 방어가 남아 있을 때 카드로 피해를 주면 가시 피해 2를 받아요.','복어','독도 주변 바다에서 볼 수 있는 물고기예요. 위협을 느끼면 몸을 부풀려요.'],
  ['금꼬리',17,[0,9,4],['물살 모으기','급류 돌진','꼬리치기'],2,'첫 턴에 물살 모으기로 방어를 5 쌓고, 다음 턴에 세게 돌진해요.','방어(물고기)','날렵한 몸과 노란 꼬리를 가진 바닷물고기예요. 독도 주변 바다에서 볼 수 있어요.'],
- ['노을잠이',11,[6,3,3],['삼단 찌르기','바람침','바람침'],2,'삼단 찌르기로 세 번 연속 공격해요. 어둠이 적으니 먼저 정화해 보세요.','된장잠자리','황갈색 몸을 가진 잠자리예요. 바다를 가로지를 만큼 먼 거리를 날 수 있어요.'],
+ ['노을잠이',11,[6,3,3],['삼단 찌르기','바람침','바람침'],2,'삼단 찌르기로 세 번 연속 공격해요. 어둠이 적으니 먼저 공격해 보세요.','된장잠자리','황갈색 몸을 가진 잠자리예요. 바다를 가로지를 만큼 먼 거리를 날 수 있어요.'],
  ['꽃비나래',12,[2,0,4],['날갯가루','비단 장막','꽃잎바람'],3,'비단 장막으로 자기편 모두에게 방어를 3씩 더해요.','작은멋쟁이나비','독도에서 관찰된 나비예요. 주황빛 날개 끝에 검은색과 흰색 무늬가 있어요.']
 ];
 function addPackData(){
@@ -37,7 +37,7 @@ function deployPack(){
 }
 function plans(f){
  const id=f.id,b=g.b,slot=(b.turn-1)%3;
- if(dotDue(f)>=f.hp)return {name:'정화 예정',skip:true,d:0};
+ if(dotDue(f)>=f.hp)return {name:'곧 쓰러짐',skip:true,d:0};
  let d=beasts[id][2][slot],heal=id===11&&!d,shield=(id===9||id===13||id===14)&&!d,team=id===16&&!d;
  let strikes=id===15&&slot===0?3:id===10&&slot!==1?2:1,ink=id===12&&!slot;
  const effect=extraMove(f,slot);
@@ -73,7 +73,7 @@ function packRound(){
   else if(a.shield)f.armor+=5;
   else{
    e.hits=strikesAgainstHero(a.d/a.strikes,a.strikes);
-   if(a.ink&&e.hits.some(h=>h.loss)){b.ink=1;e.status='먹물 · 정화 −2'}
+   if(a.ink&&e.hits.some(h=>h.loss)){b.ink=1;e.status='먹물 · 공격 −2'}
    if(g.hp)afterImpact(f,a,e.hits.reduce((v,h)=>v+h.loss,0),e);
    if(has(8)&&e.hits.length===a.strikes&&e.hits.every(h=>h.blocked===h.per)){
     fire(8);e.counter=Math.min(5,f.hp);hurt(5,f);e.dead=!f.hp
@@ -101,7 +101,7 @@ function opponentList(){
   if(!f.hp)return '';
   const a=plans(f),name=beasts[f.id][0],info=foeTags(f);
   return `<button id="mob${i}" data-do="target:${i}" class="minor pos${i} species${f.id}" aria-label="${name} 어둠 ${f.hp}, ${packText(f)}">
-    <span class="tell ${a.d?'':'buff'}" title="${packText(f)}">${a.skip?'정화 예정':icon(a.shield||a.team?'shield':a.heal?'heart':'sword')+'<span>'+a.name+'</span><strong>'+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d|| (a.heal?'+4':a.team?'+3':'+5'))+'</strong>'}</span>
+    <span class="tell ${a.d?'':'buff'}" title="${packText(f)}">${a.skip?'곧 쓰러짐':icon(a.shield||a.team?'shield':a.heal?'heart':'sword')+'<span>'+a.name+'</span><strong>'+(a.strikes>1?a.d/a.strikes+'×'+a.strikes:a.d|| (a.heal?'+4':a.team?'+3':'+5'))+'</strong>'}</span>
     <span class="unit"><img draggable="false" src="s${f.id}.webp" alt=""></span>
     <span class="miniStatus"><span class="lifeBar"><i style="width:${f.hp/f.max*100}%"></i><b>어둠 ${f.hp}/${f.max}</b></span><b>${name}</b><small>${info}</small></span>
   </button>`
@@ -112,7 +112,7 @@ function updateHint(){
  const b=g.b;if(!b.pack)return;
  const foes=b.pack.filter(f=>f.hp>0);
  const incoming=foes.reduce((n,o)=>n+plans(o).d,0);
- const label=aiming>=0?cards[b.hand[aiming]%CARD_COUNT][0]+' · 정화할 정령을 고르세요':('적 '+foes.length+'마리 · '+(incoming?'총 공격 '+incoming:'공격 없음'));
+ const label=aiming>=0?cards[b.hand[aiming]%CARD_COUNT][0]+' · 공격할 정령을 고르세요':('적 '+foes.length+'마리 · '+(incoming?'총 공격 '+incoming:'공격 없음'));
  $('squadNote').innerHTML=label+(aiming>=0?' <b>취소 ×</b>':'');
  $('squadNote').dataset.do=aiming>=0?'cancel':'summary';
  $('squadNote').classList.toggle('active',aiming>=0)
@@ -164,7 +164,7 @@ function playQueue(list){
     },k*beatMs);
     setTimeout(()=>{heroBeat(hit,e.effect,k===e.hits.length-1?e.status:'');burst(18,51,'#ffd4a1',6);
      if(e.drained&&k===e.hits.length-1)mobImpact(e.i,'어둠 흡수 +'+e.drained,'#edb1ff',false,false,'drain');
-     if(e.counter&&k===e.hits.length-1)mobImpact(e.i,'반격 정화 '+e.counter,'#84fff2',e.dead,false,'thorn')
+     if(e.counter&&k===e.hits.length-1)mobImpact(e.i,'반격 피해 '+e.counter,'#84fff2',e.dead,false,'thorn')
     },280+beatMs*k)
    });
   },t);t+=e.poison?470:480+beatMs*((e.hits?.length||1)-1)

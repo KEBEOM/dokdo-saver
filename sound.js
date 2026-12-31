@@ -151,7 +151,7 @@ const Seasound=(()=>{
   }
  }
  function controls(){
-  return '<div class="mixer">'+[['music','배경음'],['effects','효과음']].map(([key,txt])=>'<label>'+txt+'<input aria-label="'+txt+' 음량" type="range" min="0" max="100" data-volume="'+key+'" value="'+prefs[key]+'"><output>'+prefs[key]+'%</output></label>').join('')+'<div>'+btn(muted?'소리 켜기':'전체 음소거','mute')+btn('정화음 듣기','testfx','',muted||!prefs.effects)+'</div></div>'
+  return '<div class="mixer">'+[['music','배경음'],['effects','효과음']].map(([key,txt])=>'<label>'+txt+'<input aria-label="'+txt+' 음량" type="range" min="0" max="100" data-volume="'+key+'" value="'+prefs[key]+'"><output>'+prefs[key]+'%</output></label>').join('')+'<div>'+btn(muted?'소리 켜기':'전체 음소거','mute')+btn('공격 소리 듣기','testfx','',muted||!prefs.effects)+'</div></div>'
  }
  document.addEventListener('input',e=>{
   const key=e.target.dataset.volume;
