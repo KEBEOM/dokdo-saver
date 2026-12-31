@@ -79,7 +79,7 @@ const moves=[null,
  ['껍데기 잠복','껍데기 돌진','뿔 치기','회전 박치기']
 ];
 const places=['독도 앞바다','괭이갈매기 길','서도 물골','촛대바위','동도 선착장','독립문바위','동도 해안','등대 오름길','독도 등대'];
-const types={fight:['전투','sword'],elite:['정예','star'],quiz:['기록','book'],shop:['상점','shop'],rest:['쉼터','rest'],boss:['수호령','boss'],cache:['보물','cache']};
+const types={fight:['일반','sword'],elite:['정예','star'],quiz:['기록','book'],shop:['상점','shop'],rest:['쉼터','rest'],boss:['수호령','boss'],cache:['보물','cache']};
 const questions=trials.slice(36).map(([topic,q,a,b,c,why,page])=>[q,[a,b,c],why,page]);
 const beasts=[null,['홍집게',32,[8,0,12,7]],['바람괭이',38,[6,9,0,15]],['해국송이',42,[10,0,12,8]],['고비깨비',49,[0,15,9,11]],['강치 수호령',144,[12,16,0,24,10,15]],['먹구름이',45,[9,0,16,8]],['별기린',42,[8,10,0,15]],['뿔소라장',46,[0,14,8,11]]];
 const eco=[null,
@@ -389,7 +389,7 @@ function overlay(){
  if(sub==='settings')return modal('항해 설정','<div class="list">'+Seasound.controls()+btn('저장하기','saveSlots')+btn('불러오기','loadSlots')+btn('전투 방법','help')+btn('유물 보기 · '+g.relic.length,'relic')+btn('메인 화면','home')+'</div><p>'+(autoProblem?autoHint():'진행 상황은 이 브라우저에 자동으로 저장돼요.')+'</p>'+row(btn('계속하기','close','gold')),false,true);
  
  if(sub==='relic')return modal('보유 유물 · '+g.relic.length,'<div class="list">'+(g.relic.map(relicInfo).join('')||'<p>출항 선물과 상점, 보물, 정예 전투에서 얻어요.</p>')+'</div>'+row(btn('유물 도감','collection'),btn('닫기','close')),false,true);
- if(sub==='guide')return modal('항로 안내',statLine()+'<div class="help"><div>아래에서 위로 이동해요. 진하게 표시된 지점을 눌러 목적지를 살펴본 뒤 이동하세요.</div><div><b>전투</b>　정령의 어둠을 0으로 줄이면 금화를 얻어요. 그다음 카드를 고르고 능력 하나를 올려요.</div><div><b>잔불과 침식</b>　정령이 행동하기 전에 방어를 무시하고 정화해요. 잔불은 매 턴 1씩 줄고 최대 3턴 뒤에 꺼져요. 침식은 3턴 동안 같은 양을 정화해요.</div><div><b>전투 전 퀴즈</b>　일반전과 정예전은 문제를 맞히면 30% 확률로 축복을 받고, 틀리면 쇠약에 걸려요. 보스전은 3문제 중 2개를 맞히면 쇠약을 피하고, 모두 맞히면 축복을 받아요.</div><div><b>정예</b>　정예 정령을 구하면 유물도 얻어요.</div><div><b>기록</b>　독도 문제를 풀면 추가 보상을 받아요.</div><div><b>상점</b>　카드와 유물을 사고 덱을 정리해요.</div><div><b>쉼터</b>　체력을 회복하거나 카드를 강화해요.</div><div><b>보물</b>　유물이나 금화를 얻어요.</div><div><b>수호령</b>　9층에서 강치를 구하고, 이후 9층마다 잔영과 싸워요. 오를수록 정령의 어둠과 공격력이 높아져요. 새 항해를 시작하면 성장이 초기화돼요.</div></div>'+row(btn('닫기','close')),false,true);
+ if(sub==='guide')return modal('항로 안내',statLine()+'<div class="help"><div>아래에서 위로 이동해요. 진하게 표시된 지점을 눌러 목적지를 살펴본 뒤 이동하세요.</div><div><b>일반</b>　정령의 어둠을 0으로 줄이면 금화를 얻어요. 그다음 카드를 고르고 능력 하나를 올려요.</div><div><b>잔불과 침식</b>　정령이 행동하기 전에 방어를 무시하고 정화해요. 잔불은 매 턴 1씩 줄고 최대 3턴 뒤에 꺼져요. 침식은 3턴 동안 같은 양을 정화해요.</div><div><b>전투 전 퀴즈</b>　일반전과 정예전은 문제를 맞히면 30% 확률로 축복을 받고, 틀리면 쇠약에 걸려요. 보스전은 3문제 중 2개를 맞히면 쇠약을 피하고, 모두 맞히면 축복을 받아요.</div><div><b>정예</b>　정예 정령을 구하면 유물도 얻어요.</div><div><b>기록</b>　독도 문제를 풀면 추가 보상을 받아요.</div><div><b>상점</b>　카드와 유물을 사고 덱을 정리해요.</div><div><b>쉼터</b>　체력을 회복하거나 카드를 강화해요.</div><div><b>보물</b>　유물이나 금화를 얻어요.</div><div><b>수호령</b>　9층에서 강치를 구하고, 이후 9층마다 잔영과 싸워요. 오를수록 정령의 어둠과 공격력이 높아져요. 새 항해를 시작하면 성장이 초기화돼요.</div></div>'+row(btn('닫기','close')),false,true);
  let deck=sub==='draw'?b.draw.slice().sort((a,b)=>a-b):sub==='discard'?b.discard:g.deck;
  let title={draw:'뽑을 카드',discard:'버린 카드',deck:'내 덱',remove:'제거할 카드 선택',upgrade:'강화할 카드 선택'}[sub];
  if(title)return modal(title+' · '+deck.length,(sub==='deck'?statLine():'')+(sub==='draw'?'<p>실제로 뽑는 순서와는 달라요.</p>':sub==='upgrade'?'<p>카드를 눌러 강화 결과를 확인하세요.</p>':sub==='remove'?'<p>언제든 다시 쓸 수 있는 정화 카드가 적어도 한 장은 남아야 해요. 흐린 카드는 제거할 수 없어요.</p>':'')+'<div class="cards">'+deck.map((c,i)=>card(c,sub==='remove'||sub==='upgrade'?sub+'pick:'+i:'',sub==='upgrade'&&c>=CARD_COUNT||sub==='remove'&&!canRemove(i))).join('')+'</div>'+row(btn('카드 설명','rules:2'),btn('닫기','close')),true,true);
