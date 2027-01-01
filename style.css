@@ -1682,3 +1682,75 @@ header{padding:0 3%}
 @media(orientation:landscape) and (max-height:490px){#game #hand .card .tideFlag{padding:0 2px 0 23px;font-size:9.5px;letter-spacing:-.06em}}
 @media(orientation:landscape) and (max-height:400px){#game #hand .card .tideFlag{padding-left:21px;font-size:9px}.card .cardTags i{line-height:1.15!important}.card .cardTags{gap:1px}}
 @media(orientation:landscape) and (max-height:380px){#game #hand .card[data-type] .face .art{height:31%}#hand .glance strong{font-size:16px}#hand .glance strong.long{font-size:15px}}
+
+/* v30. Phones and tablets. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior:none}
+body{-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:manipulation}
+img{-webkit-user-drag:none}
+.homeHint{margin:2px 0;font-size:15px;color:#c5d8df}
+#game .energy span,#game .energy strong{white-space:nowrap}
+@media(pointer:coarse){
+ #veil,#rules::backdrop{backdrop-filter:none}
+ #veil{background:#040919c9}
+ #hud .nav,#game #hud .nav,#atlas .mapbar .nav{gap:0}
+ #hud .nav{align-self:stretch}
+ #hud .nav button,#atlas .mapbar .nav button:not(.mapSave){position:relative;min-width:44px;height:100%;min-height:40px;justify-content:center}
+ #atlas .mapbar .nav{align-self:stretch}
+ #atlas .mapbar .nav>span{margin-right:10px}
+ #atlas .mapbar .nav .mapSave{margin:0 4px;min-height:36px}
+ #hud .nav button:after,#atlas .mapbar .nav button:not(.mapSave):after{content:'';position:absolute;inset:-3px 0 -8px}
+ #sky .relics{gap:8px}
+ #sky .relics button{position:relative}
+ #sky .relics button:after{content:'';position:absolute;inset:-5px -4px}
+ #squadNote:after{content:'';position:absolute;inset:-9px -6px}
+ #game #piles .pile:after{content:'';position:absolute;inset:-5px -8px}
+ .panel .close{min-width:44px;min-height:44px}
+ .mixer input[type=range]{height:40px}
+ .legend .lhead{min-height:44px}
+ #atlas .mapbar .nav .mapGem small{top:calc(50% + 1px);left:calc(50% + 5px);right:auto;bottom:auto}
+ #atlas .mapbar .nav button[data-do=deck],#hud .nav button[data-do=route],#hud .nav button[data-do=deck]{padding:0 4px}
+ #game #tide .meter{position:relative}
+ #game #tide .meter:after{content:'';position:absolute;inset:-9px -6px}
+}
+/* All three rewards fit on a phone without scrolling. */
+@media(max-width:480px) and (orientation:portrait){
+ #veil .panel:not(.wide) .cards:has(>.card:nth-child(3)){--cw:min(27.6vw,118px);gap:7px;flex-wrap:nowrap;margin:16px -6px}
+ #veil .panel:not(.wide) .cards:has(>.card:nth-child(3)) .card{height:calc(var(--cw)*1.78);padding:2px}
+ #veil .panel:not(.wide) .cards:has(>.card:nth-child(3)) .face b{font-size:clamp(13px,14cqw,16px)}
+ #veil .panel:not(.wide) .cards:has(>.card:nth-child(3)) .face small.effectLines{font-size:clamp(11px,12.6cqw,14px);letter-spacing:-.06em}
+}
+@media(orientation:landscape) and (max-height:490px){
+ #game .energy strong{font-size:1.25em}#game .energy span{font-size:.85em;letter-spacing:-.06em}
+}
+/* Tablets are held farther away: larger labels and controls. */
+@media(pointer:coarse) and (min-width:700px) and (min-height:600px){
+ #hud .nav,.sailstats,#atlas .mapbar .nav{font-size:18px}
+ #hud .nav button,#atlas .mapbar .nav button:not(.mapSave){min-width:54px}
+ html #game #hud .progress{font-size:17px}
+ #game .finish .btn{font-size:20px;min-height:54px}
+ #game .energy{font-size:20px}
+ html #game[data-size] #squadNote{font-size:17px;padding:6px 16px}
+ html #game #tide .meter{font-size:17px;padding:7px 14px}
+ html #game #hero .names,html #game #foe .names,html #game #mobLine .miniStatus>b{font-size:16px}
+ html #game #mobLine .lifeBar b,html #game .actor .hp b{font-size:15px}
+ #game .tell{font-size:18px}
+ #sky .relics img{width:44px}
+}
+@media(pointer:coarse) and (max-width:480px) and (orientation:portrait){
+ #hud .sailstats>strong{display:none}
+ #game #hud .nav button,#atlas .mapbar .nav button:not(.mapSave){min-width:42px;padding:0}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:490px){
+ #home .sail{min-height:42px}#home .options button{min-height:42px}
+ #game .finish .btn,#atlas #dock .btn{min-height:42px}
+ #home .settingRound{width:42px;height:42px}
+ #game #hand .art:has(.tideFlag) .exhaust{display:none}
+}
+.tideFlag i{font-style:normal}
+@media(orientation:landscape) and (max-height:490px){#game #hand .card .tideFlag i{display:none}#game #hand .card .tideFlag{font-size:11px;text-align:center}}
+@media(orientation:landscape) and (max-height:330px){
+ #game #hand .card[data-type] .face .art{height:25%}#game #hand .card[data-type] .face b{height:19%}
+ #game #hand .glance em,#game #hand .glance span{line-height:1.02}
+ #game #mobLine .miniStatus>b{transform:translateY(-3px)}
+}
+@media(pointer:coarse) and (orientation:landscape) and (min-width:700px) and (min-height:600px){html #game #tide .meter{font-size:16px;padding:4px 11px}}

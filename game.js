@@ -312,7 +312,7 @@ function card(c,act='',off=false,i=0,n=1){
  const guard=!hand&&id===19?'<span class="guardFlag">'+lines.shift()+'</span>':'';
  const desc=lines.join('\n');
  const water=tideOnly(c),waiting=water&&hand&&tideLocked(g.b,c);
- const tagText=!hand?'만조 전용':waiting?(g.b.tide===3?'다음 턴 만조':'만조 전용 · 잠김'):off?'만조 전용':'지금 사용 가능';
+ const tagText=!hand?'만조 전용':waiting?(g.b.tide===3?'다음 턴 만조':'<i>만조 전용 · </i>잠김'):off?'만조 전용':'지금 사용 가능';
  const flag=water?'<span class="tideFlag">'+tagText+'</span>':'';
  const hint=water?(waiting?tideNotice(g.b):'만조 전용 · 만조 상태의 첫 카드로만 사용'):'';
  const readOnly=hand&&off&&!locked&&!lesson;
@@ -373,7 +373,7 @@ function overlay(){
  if(atHome&&!sub)return homeView();
  if(sub==='homeMore')return atHome?homeMore():(sub='',overlay());
  if(sub==='newrun')return modal('새 항해','<p>진행 중인 항해는 ‘불러오기’의 이전 기록에 남아요.</p>'+row(btn('돌아가기','close'),btn('출항하기','fresh','gold')),false,true);
- if(sub==='settings'&&atHome)return modal('설정','<div class="list">'+Seasound.controls()+btn('전투 방법','help')+btn('항로 안내','guide')+'</div>'+row(btn('닫기','close')),false,true);
+ if(sub==='settings'&&atHome)return modal('설정','<div class="list">'+Seasound.controls()+screenButton()+btn('전투 방법','help')+btn('항로 안내','guide')+'</div>'+row(btn('닫기','close')),false,true);
  let b=g.b;
  if(sub){
  if(sub==='wonMore'&&g.phase==='won')return chapter();
@@ -388,7 +388,7 @@ function overlay(){
  if(sub==='saveSlots'||sub==='loadSlots')return slotPanel(sub==='saveSlots');
  if(sub==='overwrite'||sub==='restoreSlot')return slotConfirm();
  if(sub==='route')return mapView(true);
- if(sub==='settings')return modal('항해 설정','<div class="list">'+Seasound.controls()+btn('저장하기','saveSlots')+btn('불러오기','loadSlots')+btn('전투 방법','help')+btn('유물 보기 · '+g.relic.length,'relic')+btn('메인 화면','home')+'</div><p>'+(autoProblem?autoHint():'진행 상황은 이 브라우저에 자동으로 저장돼요.')+'</p>'+row(btn('계속하기','close','gold')),false,true);
+ if(sub==='settings')return modal('항해 설정','<div class="list">'+Seasound.controls()+screenButton()+btn('저장하기','saveSlots')+btn('불러오기','loadSlots')+btn('전투 방법','help')+btn('유물 보기 · '+g.relic.length,'relic')+btn('메인 화면','home')+'</div><p>'+(autoProblem?autoHint():'진행 상황은 이 브라우저에 자동으로 저장돼요.')+'</p>'+row(btn('계속하기','close','gold')),false,true);
  
  if(sub==='relic')return modal('보유 유물 · '+g.relic.length,'<div class="list">'+(g.relic.map(relicInfo).join('')||'<p>출항 선물과 상점, 보물, 정예 전투에서 얻어요.</p>')+'</div>'+row(btn('유물 도감','collection'),btn('닫기','close')),false,true);
  if(sub==='guide')return modal('항로 안내',statLine()+'<div class="help"><div>아래에서 위로 이동해요. 진하게 표시된 지점을 눌러 목적지를 살펴본 뒤 이동하세요.</div><div><b>일반</b>　정령의 체력을 0으로 줄이면 금화를 얻어요. 그다음 카드를 고르고 능력 하나를 올려요.</div><div><b>잔불과 침식</b>　정령이 행동하기 전에 방어를 무시하고 피해를 줘요. 잔불은 매 턴 1씩 줄고 최대 3턴 뒤에 꺼져요. 침식은 3턴 동안 같은 피해를 줘요.</div><div><b>전투 전 퀴즈</b>　일반전과 정예전은 문제를 맞히면 30% 확률로 축복을 받고, 틀리면 쇠약에 걸려요. 보스전은 3문제 중 2개를 맞히면 쇠약을 피하고, 모두 맞히면 축복을 받아요.</div><div><b>정예</b>　정예 정령을 구하면 유물도 얻어요.</div><div><b>기록</b>　독도 문제를 풀면 추가 보상을 받아요.</div><div><b>상점</b>　카드와 유물을 사고 덱을 정리해요.</div><div><b>쉼터</b>　체력을 회복하거나 카드를 강화해요.</div><div><b>보물</b>　유물이나 금화를 얻어요.</div><div><b>수호령</b>　9층에서 강치를 구하고, 이후 9층마다 잔영과 싸워요. 오를수록 정령의 체력과 공격력이 높아져요. 새 항해를 시작하면 성장이 초기화돼요.</div></div>'+row(btn('닫기','close')),false,true);
@@ -532,6 +532,7 @@ function act(action){
 
  if(k==='symbol'){highlightStops(v);return}
  if(k==='legend'){toggleLegend();return}
+ if(k==='full'){toggleFull();return}
  if(k==='testfx'){sound('slash');return}
  if(k==='giftpick'){
    if(sub!=='gift'||g.gift||![0,1,2].includes(i)||g.relic.includes(i))return;
